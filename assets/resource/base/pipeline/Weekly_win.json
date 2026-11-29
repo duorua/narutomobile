@@ -427,12 +427,12 @@
             "weekly_win_preset_confirm",
             "weekly_win_switch_preset"
         ],
-        "focus": {
-            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">切换预设:选择预设页签</font>"
-        },
         "on_error": [
             "weekly_win_switch_preset_fallback"
-        ]
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">切换预设:选择预设页签</font>"
+        }
     },
     "weekly_win_switch_preset_fallback": {
         "recognition": "OCR",
