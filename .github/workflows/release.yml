@@ -138,7 +138,10 @@ jobs:
           shopt -s nullglob
           for directory in release-assets/desktop/*; do
             name=$(basename "$directory")
-            if [[ "$name" == MaaAutoNaruto-macos-* || "$name" == MaaAutoNaruto-linux-* ]]; then
+            if [[ "$name" == MaaAutoNaruto-macos-* ]]; then
+              # macOS 已在 install.yml 打包好
+              mv "$directory"/*.tar.gz .
+            elif [[ "$name" == MaaAutoNaruto-linux-* ]]; then
               (cd "$directory" && tar -czf "../../../$name.tar.gz" .)
             else
               (cd "$directory" && zip -r "../../../$name.zip" .)
