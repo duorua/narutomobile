@@ -263,16 +263,14 @@
     "first_group_award_done": {
         "recognition": "OCR",
         "roi": [
-            592,
-            216,
-            167,
-            266
+            593,
+            330,
+            234,
+            89
         ],
         "expected": [
             "奖励",
-            "功勋",
-            "轮回石",
-            "勾玉"
+            "轮回石"
         ],
         "pre_delay": 0,
         "action": "Click",
@@ -285,16 +283,14 @@
     "first_group_award_done_close_detail": {
         "recognition": "OCR",
         "roi": [
-            592,
-            216,
-            167,
-            266
+            593,
+            330,
+            234,
+            89
         ],
         "expected": [
             "奖励",
-            "功勋",
-            "轮回石",
-            "勾玉"
+            "轮回石"
         ],
         "inverse": true,
         "pre_delay": 0,
@@ -464,16 +460,14 @@
     "third_group_award_done": {
         "recognition": "OCR",
         "roi": [
-            592,
-            216,
-            167,
-            266
+            593,
+            330,
+            234,
+            89
         ],
         "expected": [
             "奖励",
-            "功勋",
-            "轮回石",
-            "勾玉"
+            "轮回石"
         ],
         "pre_delay": 0,
         "action": "Click",
@@ -486,16 +480,14 @@
     "third_group_award_done_close_detail": {
         "recognition": "OCR",
         "roi": [
-            592,
-            216,
-            167,
-            266
+            593,
+            330,
+            234,
+            89
         ],
         "expected": [
             "奖励",
-            "功勋",
-            "轮回石",
-            "勾玉"
+            "轮回石"
         ],
         "inverse": true,
         "pre_delay": 0,
