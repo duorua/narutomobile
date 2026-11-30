@@ -314,7 +314,8 @@
         "post_delay": 500,
         "next": [
             "switch_account_switch_qq",
-            "switch_account_switch_social_media_account"
+            "switch_account_switch_social_media_account",
+            "switch_account_in_start_game"
         ]
     },
     "switch_account_switch_qq": {

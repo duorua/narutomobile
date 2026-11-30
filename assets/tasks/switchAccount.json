@@ -43,7 +43,10 @@
                             "next": "switch_account_to_switch_social_media_account"
                         },
                         "check_agreement": {
-                            "next": "switch_account_switch_social_media_account"
+                            "next": [
+                                "switch_account_switch_social_media_account",
+                                "switch_account_in_start_game"
+                            ]
                         }
                     }
                 }
