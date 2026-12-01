@@ -116,6 +116,7 @@
         "tasks/eliteInstance.json",
         "tasks/asuraInstance.json",
         "tasks/miniGame.json",
+        "tasks/bettingCoin.json",
         "tasks/blackMarketMerchant.json",
         "tasks/huanZhi.json",
         "tasks/globalCommunityBan.json",

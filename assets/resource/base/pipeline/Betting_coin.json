@@ -1,0 +1,525 @@
+{
+    "betting_coin": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "ninja_guide_returning_player",
+            "ninja_guide_in_ninja_guide",
+            "[JumpBack]open_ninja_guide",
+            "[JumpBack]back_main_screen_before_task"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入赛事竞猜币任务</font>"
+        }
+    },
+    "go_into_betting_coin": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "IsInNinjaGuide"
+            }
+        },
+        "pre_delay": 0,
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "GoIntoEntryByGuide",
+                "custom_action_param": {
+                    "entry_name": "忍者大赛"
+                }
+            }
+        },
+        "post_wait_freezes": 200,
+        "post_delay": 0,
+        "next": [
+            "betting_coin_to_event_center",
+            "[JumpBack]ninja_guide_to_funtion_retry"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入忍者大赛</font>"
+        }
+    },
+    "betting_coin_to_event_center": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            1108,
+            86,
+            88,
+            85
+        ],
+        "template": "Champion_gift/event_center.png",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 300,
+        "timeout": 10000,
+        "next": [
+            "betting_coin_to_event",
+            "betting_coin_in_event",
+            "betting_coin_to_event_center"
+        ],
+        "on_error": "back_main_screen_and_stop"
+    },
+    "betting_coin_to_event": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            846,
+            0,
+            88,
+            63
+        ],
+        "template": "Champion_gift/event.png",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 300,
+        "next": [
+            "betting_coin_in_event",
+            "betting_coin_to_event"
+        ]
+    },
+    "betting_coin_in_event": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            846,
+            0,
+            88,
+            63
+        ],
+        "template": "Champion_gift/select_event.png",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "betting_coin_to_betting",
+            "betting_coin_in_betting"
+        ]
+    },
+    "betting_coin_to_betting": {
+        "recognition": "OCR",
+        "roi": [
+            46,
+            49,
+            106,
+            670
+        ],
+        "expected": "竞猜",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 300,
+            "target": [
+                46,
+                49,
+                106,
+                670
+            ]
+        },
+        "next": [
+            "betting_coin_in_betting",
+            "betting_coin_to_betting"
+        ]
+    },
+    "betting_coin_in_betting": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            46,
+            49,
+            106,
+            670
+        ],
+        "template": "Betting_coin/select_betting.png",
+        "method": 10001,
+        "threshold": 0.95,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "betting_coin_in_hotspot_betting",
+            "betting_coin_to_hotspot_betting"
+        ]
+    },
+    "betting_coin_to_hotspot_betting": {
+        "recognition": "OCR",
+        "roi": [
+            46,
+            49,
+            106,
+            670
+        ],
+        "expected": "热点",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 300,
+            "target": [
+                46,
+                49,
+                106,
+                670
+            ]
+        },
+        "next": [
+            "betting_coin_in_hotspot_betting",
+            "betting_coin_to_hotspot_betting"
+        ]
+    },
+    "betting_coin_in_hotspot_betting": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            46,
+            49,
+            106,
+            670
+        ],
+        "template": "Betting_coin/select_hotspot.png",
+        "method": 10001,
+        "threshold": 0.95,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "betting_coin_to_betting_coin"
+    },
+    "betting_coin_to_betting_coin": {
+        "recognition": "OCR",
+        "roi": [
+            797,
+            664,
+            143,
+            51
+        ],
+        "expected": "领竞猜",
+        "pre_delay": 200,
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 400,
+            "target": [
+                404,
+                251,
+                491,
+                311
+            ]
+        },
+        "post_delay": 0,
+        "next": [
+            "betting_coin_get",
+            "betting_coin_done",
+            "betting_coin_to_betting_coin"
+        ]
+    },
+    "betting_coin_get": {
+        "recognition": "ColorMatch",
+        "roi": [
+            861,
+            199,
+            167,
+            412
+        ],
+        "method": 4,
+        "lower": [
+            157,
+            56,
+            34
+        ],
+        "upper": [
+            170,
+            63,
+            45
+        ],
+        "connected": true,
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 300,
+        "next": [
+            "betting_coin_get",
+            "betting_coin_done"
+        ]
+    },
+    "betting_coin_done": {
+        "recognition": "OCR",
+        "roi": [
+            861,
+            199,
+            167,
+            412
+        ],
+        "expected": [
+            "已领取",
+            "未完成"
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "betting_coin_quit",
+            "betting_coin_without_quit"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">赛事竞猜币完成</font>"
+        }
+    },
+    "betting_coin_quit": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            876,
+            100,
+            241,
+            153
+        ],
+        "template": "SharedNode/mask_x.png",
+        "green_mask": true,
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": 500,
+        "post_delay": 200,
+        "next": [
+            "betting_coin_without_quit",
+            "betting_coin_quit"
+        ]
+    },
+    "betting_coin_without_quit": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            876,
+            100,
+            241,
+            153
+        ],
+        "template": "SharedNode/mask_x.png",
+        "green_mask": true,
+        "inverse": true,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "back_main_screen_and_stop"
+    },
+    "betting_coin_in_no_difference": {
+        "recognition": "ColorMatch",
+        "roi": [
+            276,
+            76,
+            27,
+            27
+        ],
+        "method": 4,
+        "lower": [
+            142,
+            43,
+            26
+        ],
+        "upper": [
+            150,
+            51,
+            35
+        ],
+        "count": 350,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "betting_coin_to_bet"
+    },
+    "betting_coin_to_no_difference": {
+        "recognition": "OCR",
+        "roi": [
+            261,
+            58,
+            190,
+            71
+        ],
+        "expected": "无差别",
+        "pre_delay": 200,
+        "action": "Click",
+        "post_delay": 600,
+        "next": [
+            "betting_coin_in_no_difference",
+            "betting_coin_to_no_difference"
+        ]
+    },
+    "betting_coin_in_martial_arts": {
+        "recognition": "ColorMatch",
+        "roi": [
+            587,
+            78,
+            19,
+            37
+        ],
+        "method": 4,
+        "lower": [
+            142,
+            43,
+            26
+        ],
+        "upper": [
+            150,
+            51,
+            35
+        ],
+        "count": 300,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "betting_coin_to_bet"
+    },
+    "betting_coin_to_martial_arts": {
+        "recognition": "OCR",
+        "roi": [
+            456,
+            73,
+            138,
+            51
+        ],
+        "expected": "武斗赛",
+        "pre_delay": 200,
+        "action": "Click",
+        "post_delay": 600,
+        "next": [
+            "betting_coin_in_martial_arts",
+            "betting_coin_to_martial_arts"
+        ]
+    },
+    "betting_coin_to_bet": {
+        "recognition": "ColorMatch",
+        "roi": [
+            279,
+            335,
+            916,
+            118
+        ],
+        "method": 4,
+        "lower": [
+            41,
+            37,
+            37
+        ],
+        "upper": [
+            49,
+            43,
+            43
+        ],
+        "connected": true,
+        "order_by": "Random",
+        "pre_delay": 0,
+        "action": "Click",
+        "contact": 600,
+        "post_wait_freezes": {
+            "time": 400,
+            "target": [
+                404,
+                251,
+                491,
+                311
+            ]
+        },
+        "next": [
+            "betting_coin_bet",
+            "betting_coin_to_bet"
+        ]
+    },
+    "betting_coin_bet": {
+        "recognition": "OCR",
+        "roi": [
+            429,
+            372,
+            558,
+            74
+        ],
+        "expected": "100",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 500,
+        "next": [
+            "betting_coin_limit",
+            "betting_coin_check_bet",
+            "betting_coin_bet"
+        ]
+    },
+    "betting_coin_limit": {
+        "recognition": "OCR",
+        "roi": [
+            711,
+            332,
+            167,
+            59
+        ],
+        "expected": "上限",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "betting_coin_skip"
+    },
+    "betting_coin_skip": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            876,
+            100,
+            241,
+            153
+        ],
+        "template": "SharedNode/mask_x.png",
+        "green_mask": true,
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": 500,
+        "post_delay": 200,
+        "next": [
+            "betting_coin_without_skip",
+            "betting_coin_skip"
+        ]
+    },
+    "betting_coin_without_skip": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            876,
+            100,
+            241,
+            153
+        ],
+        "template": "SharedNode/mask_x.png",
+        "green_mask": true,
+        "inverse": true,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "betting_coin_to_betting_coin"
+    },
+    "betting_coin_check_bet": {
+        "recognition": "OCR",
+        "roi": [
+            434,
+            318,
+            96,
+            34
+        ],
+        "expected": "100",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 0,
+        "next": "betting_coin_confirm_bet"
+    },
+    "betting_coin_confirm_bet": {
+        "recognition": "OCR",
+        "roi": [
+            301,
+            498,
+            701,
+            111
+        ],
+        "expected": [
+            "确定",
+            "确认"
+        ],
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 300,
+        "next": [
+            "betting_coin_confirm_bet",
+            "betting_coin_i_know"
+        ]
+    },
+    "betting_coin_i_know": {
+        "recognition": "OCR",
+        "roi": [
+            392,
+            520,
+            140,
+            64
+        ],
+        "expected": "我知道了",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 500,
+        "next": [
+            "betting_coin_i_know",
+            "betting_coin_to_betting_coin"
+        ]
+    }
+}

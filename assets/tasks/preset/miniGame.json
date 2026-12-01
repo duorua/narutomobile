@@ -40,6 +40,10 @@
                     "enabled": false
                 },
                 {
+                    "name": "赛事竞猜币",
+                    "enabled": false
+                },
+                {
                     "name": "山中花店",
                     "enabled": false
                 },

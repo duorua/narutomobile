@@ -819,7 +819,7 @@
                         },
                         "ninja_guide_to_funtion_entry": {
                             "next": [
-                                "champion_gift_to_event_center",
+                                "betting_coin_to_event_center",
                                 "ninja_guide_to_funtion_entry"
                             ]
                         },
@@ -835,7 +835,71 @@
                         },
                         "ninja_guide_returning_player_to_funtion_entry": {
                             "next": [
-                                "champion_gift_to_event_center",
+                                "betting_coin_to_event_center",
+                                "ninja_guide_returning_player_to_funtion_entry"
+                            ]
+                        }
+                    }
+                }
+            ],
+            "default_case": "开"
+        },
+        "忍界指引寻找赛事竞猜币": {
+            "type": "select",
+            "description": "这个选项不需要选择",
+            "cases": [
+                {
+                    "name": "开",
+                    "pipeline_override": {
+                        "ninja_guide_find_funtion_entry": {
+                            "expected": [
+                                "忍者大赛"
+                            ],
+                            "replace": [
+                                [
+                                    "丑",
+                                    "忍"
+                                ],
+                                [
+                                    "双",
+                                    "忍"
+                                ]
+                            ]
+                        },
+                        "ninja_guide_in_funtion_entry": {
+                            "expected": [
+                                "忍者大赛"
+                            ],
+                            "replace": [
+                                [
+                                    "丑",
+                                    "忍"
+                                ],
+                                [
+                                    "双",
+                                    "忍"
+                                ]
+                            ]
+                        },
+                        "ninja_guide_to_funtion_entry": {
+                            "next": [
+                                "betting_coin_to_event_center",
+                                "ninja_guide_to_funtion_entry"
+                            ]
+                        },
+                        "ninja_guide_returning_player_find_funtion_entry": {
+                            "expected": [
+                                "忍者大赛"
+                            ]
+                        },
+                        "ninja_guide_returning_player_in_funtion_entry": {
+                            "expected": [
+                                "忍者大赛"
+                            ]
+                        },
+                        "ninja_guide_returning_player_to_funtion_entry": {
+                            "next": [
+                                "betting_coin_to_event_center",
                                 "ninja_guide_returning_player_to_funtion_entry"
                             ]
                         }

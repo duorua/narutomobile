@@ -1,0 +1,50 @@
+{
+    "task": [
+        {
+            "name": "赛事竞猜币",
+            "entry": "betting_coin",
+            "description": "测试中;领取忍界大赛的赛事竞猜币",
+            "group": [
+                "daily"
+            ],
+            "option": [
+                "竞猜策略",
+                "忍界指引寻找赛事竞猜币"
+            ]
+        }
+    ],
+    "option": {
+        "竞猜策略": {
+            "type": "select",
+            "description": "目前随机押注100竞猜币",
+            "cases": [
+                {
+                    "name": "不竞猜"
+                },
+                {
+                    "name": "无差别",
+                    "pipeline_override": {
+                        "betting_coin_in_hotspot_betting": {
+                            "next": [
+                                "betting_coin_in_no_difference",
+                                "betting_coin_to_no_difference"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "武斗赛",
+                    "pipeline_override": {
+                        "betting_coin_in_hotspot_betting": {
+                            "next": [
+                                "betting_coin_in_martial_arts",
+                                "betting_coin_to_martial_arts"
+                            ]
+                        }
+                    }
+                }
+            ],
+            "default_case": "不竞猜"
+        }
+    }
+}
