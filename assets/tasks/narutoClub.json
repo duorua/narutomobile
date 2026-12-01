@@ -13,6 +13,7 @@
                 "喂豚豚",
                 "金币助手",
                 "情报社卡顿模式",
+                "情报社每周6元奖励",
                 "情报社出错跳过"
             ]
         }
@@ -100,6 +101,23 @@
                 }
             ],
             "default_case": "No"
+        },
+        "情报社每周6元奖励": {
+            "type": "switch",
+            "cases": [
+                {
+                    "name": "No",
+                    "pipeline_override": {
+                        "club_6_yuan_weekly_award": {
+                            "enabled": false
+                        }
+                    }
+                },
+                {
+                    "name": "Yes"
+                }
+            ],
+            "default_case": "Yes"
         },
         "情报社出错跳过": {
             "type": "switch",

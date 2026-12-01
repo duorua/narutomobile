@@ -1041,7 +1041,8 @@
             "[JumpBack]naruto_club_duplicate_claim",
             "[JumpBack]submit_lag",
             "[JumpBack]club_submit",
-            "check_club_all_submit"
+            "check_club_all_submit",
+            "[JumpBack]club_6_yuan_weekly_award"
         ],
         "on_error": [
             "unknow_error"
@@ -1093,6 +1094,34 @@
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">检测任务是否已经全部提交</font>"
         }
+    },
+    "club_6_yuan_weekly_award": {
+        "recognition": "ColorMatch",
+        "roi": [
+            839,
+            46,
+            434,
+            673
+        ],
+        "method": 4,
+        "lower": [
+            96,
+            183,
+            148
+        ],
+        "upper": [
+            96,
+            183,
+            148
+        ],
+        "connected": true,
+        "count": 500,
+        "order_by": "Vertical",
+        "pre_wait_freezes": 300,
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": 600,
+        "post_delay": 0
     },
     "club_submit": {
         "recognition": "ColorMatch",
