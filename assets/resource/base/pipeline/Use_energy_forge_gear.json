@@ -121,11 +121,73 @@
         "post_delay": 0,
         "timeout": 5000,
         "next": [
+            "use_energy_above_kage_sweep",
             "use_energy_forge_gear_in_sweep",
             "use_energy_forge_gear_to_sweep",
             "use_energy_forge_gear_advance"
         ],
         "on_error": "back_main_screen_and_stop"
+    },
+    "use_energy_above_kage_sweep": {
+        "recognition": "OCR",
+        "roi": [
+            1081,
+            516,
+            165,
+            71
+        ],
+        "expected": "超影",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 300,
+        "next": [
+            "use_energy_not_enough_sign",
+            "use_energy_above_kage_keep_sweep",
+            "use_energy_forge_gear_advance",
+            "use_energy_above_kage_sweep"
+        ]
+    },
+    "use_energy_above_kage_keep_sweep": {
+        "recognition": "OCR",
+        "roi": [
+            499,
+            229,
+            251,
+            488
+        ],
+        "expected": "继续补齐",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 300,
+        "next": [
+            "use_energy_not_enough_sign",
+            "use_energy_forge_gear_advance"
+        ]
+    },
+    "use_energy_forge_gear_enough": {
+        "recognition": "OCR",
+        "roi": [
+            664,
+            306,
+            249,
+            384
+        ],
+        "expected": "共消耗",
+        "pre_delay": 0,
+        "action": "Click",
+        "target": [
+            1170,
+            619,
+            44,
+            51
+        ],
+        "post_delay": 300,
+        "next": [
+            "use_energy_above_kage_sweep",
+            "use_energy_forge_gear_in_sweep",
+            "use_energy_forge_gear_to_sweep",
+            "use_energy_forge_gear_advance"
+        ]
     },
     "use_energy_forge_gear_to_sweep": {
         "recognition": "OCR",
