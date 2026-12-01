@@ -992,10 +992,10 @@
     "ninja_guide_returning_player": {
         "recognition": "OCR",
         "roi": [
-            0,
-            0,
-            195,
-            285
+            9,
+            125,
+            155,
+            395
         ],
         "expected": [
             "回流"
