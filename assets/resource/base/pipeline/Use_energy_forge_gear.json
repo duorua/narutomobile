@@ -317,6 +317,7 @@
         "next": [
             "use_energy_forge_gear_in_sweep_interface_enough",
             "use_energy_forge_gear_craft",
+            "use_energy_forge_gear_equip",
             "use_energy_forge_gear_one_key_sweep",
             "use_energy_forge_gear_quit_sweep_interface"
         ]
