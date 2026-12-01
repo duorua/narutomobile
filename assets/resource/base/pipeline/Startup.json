@@ -219,6 +219,9 @@
         "next": [
             "confirm_refuse_info",
             "refuse_info",
+            "before_game_loading",
+            "[JumpBack]before_game_loading_1",
+            "back_main_screen_and_stop",
             "switch_account_in_start_game",
             "check_agreement",
             "agree_agreement"
