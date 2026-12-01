@@ -274,10 +274,10 @@
     "use_energy_forge_gear_in_sweep_interface_enough": {
         "recognition": "OCR",
         "roi": [
-            419,
-            463,
-            456,
-            93
+            432,
+            382,
+            479,
+            187
         ],
         "expected": "已足够",
         "replace": [
@@ -295,10 +295,10 @@
     "use_energy_forge_gear_quit_sweep_interface": {
         "recognition": "OCR",
         "roi": [
-            419,
-            463,
-            456,
-            93
+            432,
+            382,
+            479,
+            187
         ],
         "expected": "已足够",
         "replace": [
