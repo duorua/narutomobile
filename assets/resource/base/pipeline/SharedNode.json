@@ -927,7 +927,9 @@
         "post_delay": 0,
         "next": [
             "ninja_guide_in_funtion_entry",
-            "ninja_guide_find_funtion_entry"
+            "ninja_guide_find_funtion_entry",
+            "up_swipe_for_ninja_guide_find_funtion_entry_end",
+            "[JumpBack]up_swipe_for_ninja_guide_find_funtion_entry"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">找到功能入口</font>"
@@ -1157,7 +1159,9 @@
         "post_delay": 0,
         "next": [
             "ninja_guide_returning_player_in_funtion_entry",
-            "ninja_guide_returning_player_find_funtion_entry"
+            "ninja_guide_returning_player_find_funtion_entry",
+            "up_swipe_for_ninja_guide_returning_player_find_funtion_entry_end",
+            "[JumpBack]up_swipe_for_ninja_guide_returning_player_find_funtion_entry"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">找到功能入口</font>"
