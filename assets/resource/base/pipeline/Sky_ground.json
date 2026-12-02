@@ -874,7 +874,8 @@
             "left_swipe_for_empty_column",
             "up_swipe_for_empty_column",
             "sky_ground_success",
-            "sky_ground_fail"
+            "sky_ground_fail",
+            "[JumpBack]battle_tips"
         ],
         "on_error": ["sky_ground_in_main_quick_stop"]
     },
