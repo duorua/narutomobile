@@ -170,15 +170,14 @@
             170
         ],
         "expected": [
-            "天",
-            "地",
-            "战",
-            "场"
+            "天地",
+            "战场"
         ],
         "pre_delay": 0,
         "post_wait_freezes": 400,
         "post_delay": 0,
         "next": [
+            "sky_ground_battlefield_selection_wait",
             "sky_battlefield",
             "ground_battlefield",
             "sky_ground_settlement"
@@ -186,6 +185,25 @@
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">选择战场</font>"
         }
+    },
+    "sky_ground_battlefield_selection_wait": {
+        "recognition": "OCR",
+        "roi": [
+            346,
+            485,
+            597,
+            111
+        ],
+        "expected": "倒计时",
+        "pre_delay": 0,
+        "post_delay": 5000,
+        "next": [
+            "sky_ground_battlefield_selection_wait",
+            "sky_battlefield",
+            "ground_battlefield",
+            "sky_ground_settlement",
+            "[JumpBack]wait_5_second"
+        ]
     },
     "sky_ground_settlement": {
         "recognition": "OCR",

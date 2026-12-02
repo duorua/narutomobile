@@ -14,7 +14,7 @@
                 "天地选择额外奖励柱子",
                 "天地挑战",
                 "无限循环找柱子",
-                "天地玩法未开启时退出",
+                "天地玩法未开启时",
                 "忍界指引寻找天地",
                 "串行连点器(beta)"
             ]
@@ -139,12 +139,12 @@
             ],
             "name": "Yes"
         },
-        "天地玩法未开启时退出": {
-            "type": "switch",
-            "description": "开启会在识别到玩法未开启的时候退出",
+        "天地玩法未开启时": {
+            "type": "select",
+            "description": "等待选项测试中",
             "cases": [
                 {
-                    "name": "No",
+                    "name": "等待",
                     "pipeline_override": {
                         "group_mode_not_open": {
                             "enabled": false
@@ -152,10 +152,13 @@
                     }
                 },
                 {
-                    "name": "Yes",
+                    "name": "退出",
                     "pipeline_override": {
                         "sky_ground_mode": {
                             "max_hit": 5
+                        },
+                        "sky_ground_battlefield_selection_wait": {
+                            "next": "back_main_screen_and_stop"
                         },
                         "sky_ground_battlefield_selection": {
                             "next": [
@@ -168,7 +171,7 @@
                     }
                 }
             ],
-            "default_case": "No"
+            "default_case": "等待"
         }
     }
 }
