@@ -498,10 +498,19 @@
         ],
         "pre_delay": 0,
         "action": "Click",
-        "post_delay": 300,
+        "post_wait_freezes": {
+            "time": 500,
+            "target": [
+                404,
+                251,
+                491,
+                311
+            ]
+        },
+        "post_delay": 0,
         "next": [
-            "betting_coin_confirm_bet",
-            "betting_coin_i_know"
+            "betting_coin_i_know",
+            "betting_coin_confirm_bet"
         ]
     },
     "betting_coin_i_know": {
