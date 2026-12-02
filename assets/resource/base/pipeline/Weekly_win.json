@@ -244,6 +244,7 @@
             "weekly_win_success",
             "[JumpBack]weekly_win_rank_up",
             "[JumpBack]loading_page",
+            "[JumpBack]battle_again",
             "win_counter"
         ],
         "focus": {
