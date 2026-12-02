@@ -391,7 +391,6 @@
         "order_by": "Random",
         "pre_delay": 0,
         "action": "Click",
-        "contact": 600,
         "post_wait_freezes": {
             "time": 400,
             "target": [
