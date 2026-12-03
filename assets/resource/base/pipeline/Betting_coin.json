@@ -371,10 +371,10 @@
     "betting_coin_to_bet": {
         "recognition": "ColorMatch",
         "roi": [
-            279,
-            335,
-            916,
-            118
+            291,
+            338,
+            908,
+            66
         ],
         "method": 4,
         "lower": [
@@ -388,7 +388,6 @@
             43
         ],
         "connected": true,
-        "order_by": "Random",
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": {
