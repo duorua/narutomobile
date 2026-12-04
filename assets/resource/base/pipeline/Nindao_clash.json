@@ -251,7 +251,7 @@
         ]
     },
     "swipe_for_nindao_clash_end": {
-        "max_hit": 3,
+        "max_hit": 5,
         "recognition": "Or",
         "any_of": [
             {
@@ -292,7 +292,7 @@
             1
         ],
         "duration": 300,
-        "post_wait_freezes": 300,
+        "post_wait_freezes": 400,
         "post_delay": 0,
         "next": [
             "nindao_clash_undone",
@@ -511,7 +511,15 @@
         "template": "Nindao_clash/sweep.png",
         "pre_delay": 0,
         "action": "Click",
-        "post_wait_freezes": 300,
+        "post_wait_freezes": {
+            "time": 400,
+            "target": [
+                479,
+                276,
+                333,
+                123
+            ]
+        },
         "post_delay": 0,
         "next": [
             "nindao_clash_confirm_sweep",

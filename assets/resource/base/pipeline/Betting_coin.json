@@ -491,14 +491,11 @@
             701,
             111
         ],
-        "expected": [
-            "确定",
-            "确认"
-        ],
+        "expected": "确定",
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": {
-            "time": 500,
+            "time": 300,
             "target": [
                 404,
                 251,
@@ -508,8 +505,35 @@
         },
         "post_delay": 0,
         "next": [
+            "betting_coin_confirm_bet",
+            "betting_coin_confirm_bet_1"
+        ]
+    },
+    "betting_coin_confirm_bet_1": {
+        "max_hit": 2,
+        "recognition": "OCR",
+        "roi": [
+            301,
+            498,
+            701,
+            111
+        ],
+        "expected": "确认",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 600,
+            "target": [
+                417,
+                527,
+                432,
+                39
+            ]
+        },
+        "post_delay": 0,
+        "next": [
             "betting_coin_i_know",
-            "betting_coin_confirm_bet"
+            "betting_coin_confirm_bet_1"
         ]
     },
     "betting_coin_i_know": {
