@@ -229,7 +229,8 @@
             "point_race_unchallengeable",
             "point_race_challenge_limit",
             "point_race_skip",
-            "point_race_challenge_finished"
+            "point_race_challenge_finished",
+            "point_race_challenge"
         ],
         "on_error": [
             "back_main_screen_and_stop"
@@ -251,7 +252,7 @@
             "加载中"
         ],
         "pre_delay": 0,
-        "post_delay": 0,
+        "post_delay": 300,
         "next": [
             "point_race_skip",
             "point_race_challenge_finished",
