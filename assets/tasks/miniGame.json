@@ -17,6 +17,15 @@
             "type": "select",
             "cases": [
                 {
+                    "name": "限时点券签到爽",
+                    "description": "测试中,目前只有阶段1",
+                    "pipeline_override": {
+                        "mini_game": {
+                            "next": "limited_time_point"
+                        }
+                    }
+                },
+                {
                     "name": "全服ban选决斗场",
                     "description": "这个任务最好在有全服票选文字的界面开启,不推荐直接在主界面开;主界面开需要使用已经适配的主题,且不稳定",
                     "option": [
@@ -175,7 +184,7 @@
                 },
                 {
                     "name": "忍道交锋(beta)",
-                    "description": "刷不出来8个S箱",
+                    "description": "我刷不出来8倍S箱,所以没做8个s箱的选项",
                     "option": [
                         "忍道交锋刷什么",
                         "串行连点器(beta)"
@@ -218,8 +227,8 @@
                         "nindao_clash_check_recognition_area": {
                             "next": [
                                 "[JumpBack]nindao_clash_get_award",
-                                "nindao_clash_gold_4",
                                 "nindao_clash_gold_8",
+                                "nindao_clash_gold_4",
                                 "[JumpBack]nindao_clash_refresh",
                                 "nindao_clash_without_red_point",
                                 "[JumpBack]nindao_clash_anime_on"
@@ -233,9 +242,9 @@
                         "nindao_clash_check_recognition_area": {
                             "next": [
                                 "[JumpBack]nindao_clash_get_award",
-                                "nindao_clash_mid",
-                                "nindao_clash_gold_4",
                                 "nindao_clash_gold_8",
+                                "nindao_clash_gold_4",
+                                "nindao_clash_mid",
                                 "[JumpBack]nindao_clash_refresh",
                                 "nindao_clash_without_red_point",
                                 "[JumpBack]nindao_clash_anime_on"
@@ -249,10 +258,10 @@
                         "nindao_clash_check_recognition_area": {
                             "next": [
                                 "[JumpBack]nindao_clash_get_award",
-                                "nindao_clash_low",
-                                "nindao_clash_mid",
-                                "nindao_clash_gold_4",
                                 "nindao_clash_gold_8",
+                                "nindao_clash_gold_4",
+                                "nindao_clash_mid",
+                                "nindao_clash_low",
                                 "[JumpBack]nindao_clash_refresh",
                                 "nindao_clash_without_red_point",
                                 "[JumpBack]nindao_clash_anime_on"

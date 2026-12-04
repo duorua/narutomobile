@@ -1,0 +1,169 @@
+{
+    "limited_time_point": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "select_limited_time_point",
+            "limited_time_point_entry",
+            "[JumpBack]back_main_screen"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入限时点券签到爽任务</font>"
+        }
+    },
+    "limited_time_point_entry": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            1194,
+            132,
+            50,
+            42
+        ],
+        "template": "Activity/headhunt.png",
+        "threshold": 0.9,
+        "pre_delay": 0,
+        "action": "Click",
+        "target": [
+            1196,
+            32,
+            53,
+            45
+        ],
+        "post_wait_freezes": 700,
+        "post_delay": 0,
+        "next": [
+            "limited_time_point_entry",
+            "limited_time_point_not_in_main_screen",
+            "[JumpBack]back_main_screen_and_stop"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入活动</font>"
+        }
+    },
+    "limited_time_point_not_in_main_screen": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "find_limited_time_point",
+            "[JumpBack]swipes_for_limited_time_point"
+        ]
+    },
+    "swipes_for_limited_time_point": {
+        "max_hit": 5,
+        "pre_delay": 0,
+        "action": "Swipe",
+        "begin": [
+            80,
+            300,
+            10,
+            10
+        ],
+        "end": [
+            80,
+            100,
+            10,
+            10
+        ],
+        "duration": 200,
+        "post_delay": 700,
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">前往限时点券签到爽</font>"
+        }
+    },
+    "find_limited_time_point": {
+        "recognition": "OCR",
+        "roi": [
+            0,
+            115,
+            212,
+            605
+        ],
+        "expected": "千亿补贴",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": 300,
+        "post_delay": 0,
+        "next": [
+            "select_limited_time_point",
+            "find_limited_time_point"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">找到限时点券签到爽</font>"
+        }
+    },
+    "select_limited_time_point": {
+        "recognition": "OCR",
+        "roi": [
+            172,
+            587,
+            185,
+            44
+        ],
+        "expected": "限时点券",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "limited_time_point_done",
+            "[JumpBack]limited_time_point_get",
+            "[JumpBack]swipes_for_limited_time_point_get"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">选中限时点券签到爽</font>"
+        }
+    },
+    "limited_time_point_get": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            367,
+            518,
+            812,
+            83
+        ],
+        "template": "Limited_time_point/point.png",
+        "method": 10001,
+        "threshold": 0.95,
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 500
+    },
+    "limited_time_point_done": {
+        "recognition": "OCR",
+        "roi": [
+            360,
+            315,
+            874,
+            103
+        ],
+        "expected": "限时点券",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "back_main_screen_and_stop"
+    },
+    "swipes_for_limited_time_point_get": {
+        "max_hit": 7,
+        "recognition": "OCR",
+        "roi": [
+            172,
+            587,
+            185,
+            44
+        ],
+        "expected": "限时点券",
+        "pre_delay": 0,
+        "action": "Swipe",
+        "begin": [
+            940,
+            560,
+            1,
+            1
+        ],
+        "end": [
+            740,
+            560,
+            1,
+            1
+        ],
+        "duration": 100,
+        "post_delay": 500
+    }
+}

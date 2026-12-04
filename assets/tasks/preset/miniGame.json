@@ -8,6 +8,10 @@
                     "name": "进入火影"
                 },
                 {
+                    "name": "限时点券签到爽",
+                    "enabled": false
+                },
+                {
                     "name": "全服ban选决斗场",
                     "enabled": false
                 },

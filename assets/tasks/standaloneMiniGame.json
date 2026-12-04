@@ -1,6 +1,14 @@
 {
     "task": [
         {
+            "name": "限时点券签到爽",
+            "entry": "limited_time_point",
+            "description": "测试中,目前只有阶段1",
+            "group": [
+                "event"
+            ]
+        },
+        {
             "name": "火热手感",
             "entry": "let_me_cook",
             "group": [
@@ -103,7 +111,7 @@
         {
             "name": "忍道交锋(beta)",
             "entry": "nindao_clash",
-            "description": "刷不出来8个S箱,所以没做8个s箱的选项",
+            "description": "我刷不出来8倍S箱,所以没做8个s箱的选项",
             "group": [
                 "event"
             ],
