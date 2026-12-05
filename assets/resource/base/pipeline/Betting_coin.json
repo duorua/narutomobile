@@ -308,7 +308,10 @@
         "count": 350,
         "pre_delay": 0,
         "post_delay": 0,
-        "next": "betting_coin_to_bet"
+        "next": [
+            "betting_coin_to_bet",
+            "betting_coin_end"
+        ]
     },
     "betting_coin_to_no_difference": {
         "recognition": "OCR",
@@ -349,7 +352,10 @@
         "count": 300,
         "pre_delay": 0,
         "post_delay": 0,
-        "next": "betting_coin_to_bet"
+        "next": [
+            "betting_coin_to_bet",
+            "betting_coin_end"
+        ]
     },
     "betting_coin_to_martial_arts": {
         "recognition": "OCR",
@@ -388,6 +394,7 @@
             43
         ],
         "connected": true,
+        "count": 400,
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": {
@@ -403,6 +410,24 @@
             "betting_coin_bet",
             "betting_coin_to_bet"
         ]
+    },
+    "betting_coin_end": {
+        "recognition": "OCR",
+        "roi": [
+            274,
+            153,
+            930,
+            59
+        ],
+        "expected": "结算",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "back_main_screen_and_stop"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">对应赛事已结算</font>"
+        }
     },
     "betting_coin_bet": {
         "recognition": "OCR",
