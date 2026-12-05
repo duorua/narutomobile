@@ -148,12 +148,31 @@
         "template": "Nindao_clash/red_point.png",
         "green_mask": true,
         "method": 10001,
-        "threshold": 0.95,
+        "threshold": 0.9,
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
             "nindao_clash_check_recognition_area",
             "[JumpBack]swipe_for_nindao_clash_recognition_area"
+        ]
+    },
+    "nindao_clash_without_red_point": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            175,
+            468,
+            1104,
+            88
+        ],
+        "template": "Nindao_clash/red_point.png",
+        "green_mask": true,
+        "method": 10001,
+        "threshold": 0.9,
+        "inverse": true,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "swipe_for_nindao_clash_end"
         ]
     },
     "swipe_for_nindao_clash_recognition_area": {
@@ -231,24 +250,6 @@
         "post_wait_freezes": 200,
         "post_delay": 0
     },
-    "nindao_clash_without_red_point": {
-        "recognition": "TemplateMatch",
-        "roi": [
-            175,
-            468,
-            1104,
-            88
-        ],
-        "template": "Nindao_clash/red_point.png",
-        "green_mask": true,
-        "threshold": 0.9,
-        "inverse": true,
-        "pre_delay": 0,
-        "post_delay": 0,
-        "next": [
-            "swipe_for_nindao_clash_end"
-        ]
-    },
     "swipe_for_nindao_clash_end": {
         "max_hit": 5,
         "recognition": "Or",
@@ -308,6 +309,8 @@
             123
         ],
         "template": "Nindao_clash/end.png",
+        "method": 10001,
+        "threshold": 0.9,
         "pre_wait_freezes": 300,
         "pre_delay": 0,
         "post_delay": 0,
@@ -413,34 +416,38 @@
             15,
             8
         ],
-        "post_wait_freezes": 500,
-        "post_delay": 0,
+        "post_delay": 500,
         "next": [
-            "[JumpBack]nindao_clash_anime_on",
             "nindao_clash_cancel_refresh",
             "nindao_clash_confirm_refresh",
+            "[JumpBack]nindao_clash_anime_on",
             "nindao_clash_check_recognition_area",
             "nindao_clash_refresh"
         ]
     },
     "nindao_clash_anime_on": {
-        "recognition": "TemplateMatch",
+        "recognition": "OCR",
         "roi": [
-            467,
-            485,
-            108,
-            76
+            494,
+            498,
+            305,
+            54
         ],
-        "template": "Nindao_clash/anime_on.png",
-        "threshold": 0.9,
+        "expected": "今日不再",
         "pre_wait_freezes": 200,
         "pre_delay": 0,
         "action": "Click",
-        "post_wait_freezes": 300,
-        "post_delay": 0,
+        "target_offset": [
+            -40,
+            1,
+            -225,
+            -2
+        ],
+        "post_delay": 300,
         "next": [
             "nindao_clash_anime_off",
-            "nindao_clash_anime_on"
+            "nindao_clash_anime_on",
+            "nindao_clash_check_recognition_area"
         ]
     },
     "nindao_clash_anime_off": {
@@ -452,7 +459,8 @@
             59
         ],
         "template": "Nindao_clash/anime_off.png",
-        "threshold": 0.95,
+        "green_mask": true,
+        "threshold": 0.8,
         "pre_delay": 0,
         "post_wait_freezes": 300,
         "post_delay": 5000
