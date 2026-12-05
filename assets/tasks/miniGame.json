@@ -222,6 +222,14 @@
             "description": "要刷的箱子等级,遇到低于期望等级的箱子会刷新",
             "cases": [
                 {
+                    "name": "8倍S箱",
+                    "pipeline_override": {
+                        "nindao_clash_cancel_refresh": {
+                            "enabled": false
+                        }
+                    }
+                },
+                {
                     "name": "4倍S箱",
                     "pipeline_override": {
                         "nindao_clash_check_recognition_area": {

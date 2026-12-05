@@ -196,8 +196,7 @@
             123
         ],
         "expected": [
-            "挑",
-            "战",
+            "挑战",
             "简",
             "普",
             "难"
@@ -493,11 +492,19 @@
         "template": "SharedNode/cancel.png",
         "pre_delay": 0,
         "action": "Click",
-        "post_wait_freezes": 300,
+        "post_wait_freezes": {
+            "time": 400,
+            "target": [
+                530,
+                269,
+                328,
+                189
+            ]
+        },
         "post_delay": 0,
         "next": [
             "nindao_clash_cancel_refresh",
-            "nindao_clash_sweep"
+            "nindao_clash_check_recognition_area"
         ]
     },
     "nindao_clash_sweep": {
