@@ -156,10 +156,13 @@
         "expected": "同意",
         "pre_delay": 0,
         "action": "Click",
-        "post_delay": 700,
+        "post_delay": 500,
+        "timeout": 10000,
         "next": [
             "without_agree_log_in",
-            "empty_number",
+            "empty_number"
+        ],
+        "on_error": [
             "agree_log_in"
         ],
         "focus": {
