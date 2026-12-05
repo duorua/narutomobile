@@ -207,8 +207,8 @@
             "[JumpBack]nindao_clash_get_award",
             "nindao_clash_gold_8",
             "[JumpBack]nindao_clash_refresh",
-            "nindao_clash_without_red_point",
-            "[JumpBack]nindao_clash_anime_on"
+            "[JumpBack]nindao_clash_anime_on",
+            "nindao_clash_without_red_point"
         ]
     },
     "nindao_clash_get_award": {
