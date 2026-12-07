@@ -275,10 +275,22 @@
         ],
         "pre_delay": 0,
         "action": "Click",
-        "post_delay": 300,
+        "post_wait_freezes": {
+            "time": 400,
+            "target": [
+                160,
+                63,
+                973,
+                607
+            ]
+        },
         "next": [
             "more_gameplay_in_mission_book",
-            "more_gameplay_check_point"
+            "more_gameplay_check_point",
+            "more_gameplay_trace_vanish_in_match",
+            "more_gameplay_in_trace_vanish",
+            "more_gameplay_trace_vanish_confirm_fight",
+            "more_gameplay_trace_vanish_choose_ninja"
         ]
     },
     "more_gameplay_in_mission_book": {
