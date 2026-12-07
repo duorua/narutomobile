@@ -219,7 +219,7 @@
                                 "train_road_entry",
                                 "train_road_award",
                                 "train_road_sweeping",
-                                "[JumpBack]ninja_guide_to_funtion_retry"
+                                "ninja_guide_to_funtion_retry"
                             ]
                         },
                         "ninja_guide_returning_player_find_funtion_entry": {
@@ -341,7 +341,8 @@
                         "ninja_guide_to_funtion_entry": {
                             "next": [
                                 "secret_realm_weekly_box_create_room",
-                                "secret_realm_weekly_box_ac_entry_undone"
+                                "secret_realm_weekly_box_ac_entry_undone",
+                                "ninja_guide_to_funtion_entry"
                             ]
                         },
                         "ninja_guide_returning_player_find_funtion_entry": {

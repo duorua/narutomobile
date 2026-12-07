@@ -620,6 +620,7 @@
         "next": [
             "more_gameplay_trace_vanish_check_no_fight",
             "more_gameplay_click_All_skill",
+            "[JumpBack]battle_tips",
             "more_gameplay_go_fight"
         ],
         "focus": {
@@ -657,6 +658,8 @@
             345
         ],
         "template": "More_gameplay/attack.png",
+        "method": 10001,
+        "threshold": 0.9,
         "pre_delay": 0,
         "action": "MultiSwipe",
         "swipes": [
@@ -761,6 +764,7 @@
         "next": [
             "more_gameplay_trace_vanish_check_no_fight",
             "more_gameplay_click_All_skill",
+            "[JumpBack]battle_tips",
             "more_gameplay_go_fight"
         ]
     },
