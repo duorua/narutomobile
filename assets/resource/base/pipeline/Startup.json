@@ -157,7 +157,7 @@
         "pre_delay": 0,
         "action": "Click",
         "post_delay": 500,
-        "timeout": 10000,
+        "timeout": 8000,
         "next": [
             "without_agree_log_in",
             "empty_number"
@@ -167,7 +167,8 @@
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认登录</font>"
-        }
+        },
+        "$doc": "这个节点容易进入on_error是刻意设计,因为这里很容易因为卡顿点击预输入点到微信登录按钮"
     },
     "without_agree_log_in": {
         "recognition": "OCR",
