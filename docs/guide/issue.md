@@ -18,7 +18,14 @@
 
 ![export_log](../imgs/export_log.png)
 
-如果你的问题不在常见问题当中，请导出日志并将日志文件发送给 QQ 群管理员，并提供出现问题时的MAN截图和火影当前界面截图，最好描述一下复现这个问题的方法，比如“在执行时候在什么情况下会在某个页面卡住”。当然，也可以开一个[issue](https://github.com/duorua/narutomobile/issues?q=sort%3Aupdated-desc+is%3Aissue+is%3Aopen)。
+1. 如果你的问题不在常见问题当中,请导出日志(注意关闭日志导出分卷)发送给 QQ 群管理员
+
+2. 提供出现问题时的MAN截图,火影当前界面截图或者录屏
+
+3. 描述一下遇到的问题和复现这个问题的方法,比如“在执行时候在什么情况下会在某个页面卡住”
+
+4. 当然,也可以开一个[issue](https://github.com/duorua/narutomobile/issues?q=sort%3Aupdated-desc+is%3Aissue+is%3Aopen)
+issue中上传文件可能有大小限制,此时开启日志导出分卷,上传所有的日志压缩包分卷
 
 > [!TIP]
 >
