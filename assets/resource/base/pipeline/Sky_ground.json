@@ -163,17 +163,14 @@
         }
     },
     "sky_ground_battlefield_selection": {
-        "recognition": "OCR",
+        "recognition": "TemplateMatch",
         "roi": [
-            0,
-            0,
-            496,
-            170
+            114,
+            434,
+            363,
+            185
         ],
-        "expected": [
-            "天地",
-            "战场"
-        ],
+        "template": "Sky_ground/sky_entry.png",
         "pre_delay": 0,
         "post_wait_freezes": 400,
         "post_delay": 0,
