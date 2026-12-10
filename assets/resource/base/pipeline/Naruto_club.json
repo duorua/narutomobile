@@ -1066,7 +1066,7 @@
         }
     },
     "check_club_all_submit": {
-        "max_hit": 5,
+        "max_hit": 17,
         "recognition": "TemplateMatch",
         "template": "Naruto_club/mission_submit.png",
         "threshold": 0.8,
