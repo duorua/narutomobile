@@ -28,7 +28,8 @@
                         "betting_coin_in_hotspot_betting": {
                             "next": [
                                 "betting_coin_in_no_difference",
-                                "betting_coin_to_no_difference"
+                                "betting_coin_to_no_difference",
+                                "[JumpBack]betting_coin_where_to_bet"
                             ]
                         }
                     }
@@ -39,7 +40,8 @@
                         "betting_coin_in_hotspot_betting": {
                             "next": [
                                 "betting_coin_in_martial_arts",
-                                "betting_coin_to_martial_arts"
+                                "betting_coin_to_martial_arts",
+                                "[JumpBack]betting_coin_where_to_bet"
                             ]
                         }
                     }

@@ -403,7 +403,7 @@
             "unknow_error"
         ],
         "focus": {
-            "Node.Action.Starting": "<font color=\"DarkGoldenRod\">没有评论的世界还有什么意义</font>"
+            "Node.Action.Starting": "<font color=\"DarkGoldenRod\">没有评论的话题还有什么意义</font>"
         }
     },
     "close_surf_post": {
