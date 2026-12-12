@@ -130,7 +130,7 @@
                     }
                 },
                 {
-                    "name": "抢红包",
+                    "name": "冬日烟花",
                     "pipeline_override": {
                         "mini_game": {
                             "next": "red_envelope"
