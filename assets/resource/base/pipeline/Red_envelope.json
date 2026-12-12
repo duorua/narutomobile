@@ -7,7 +7,7 @@
             "[JumpBack]back_main_screen"
         ],
         "focus": {
-            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入抢红包任务</font>"
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入冬日烟花任务</font>"
         }
     },
     "red_envelope_to_activity": {
@@ -165,7 +165,7 @@
             "red_envelope_clicker_2"
         ],
         "focus": {
-            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">抢红包连点器</font>"
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">冬日烟花连点器</font>"
         }
     },
     "red_envelope_clicker_2": {

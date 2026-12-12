@@ -75,7 +75,7 @@ MaaAutoNaruto 是一款基于[MaaFramework](https://maafw.xyz)开发的`火影�
 
 - [x] 奥义图大富翁
 - [x] 山中花店
-- [x] 抢红包
+- [x] 冬日烟花
 - [x] 忍道交锋
 - [x] 羁绊追寻
 - [x] 木叶小吃店
