@@ -559,7 +559,8 @@
             74
         ],
         "expected": [
-            "首页"
+            "首",
+            "页"
         ],
         "pre_delay": 0,
         "action": "Click",
