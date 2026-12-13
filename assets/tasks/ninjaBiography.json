@@ -1,0 +1,13 @@
+{
+    "task": [
+        {
+            "name": "忍传感悟",
+            "entry": "ninja_biography",
+            "default_check": false,
+            "description": "进入忍者-忍传，先领取可领取的忍者之魂，再连续感悟直到魂玉不足；没有可领取的奖励时直接感悟，魂玉不足后结束任务",
+            "group": [
+                "daily"
+            ]
+        }
+    ]
+}

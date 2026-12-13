@@ -1,0 +1,283 @@
+{
+    "ninja_biography": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "timeout": 600000,
+        "next": [
+            "ninja_biography_page_gate",
+            "ninja_biography_nav_dispatch"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入忍传感悟</font>"
+        }
+    },
+    "ninja_biography_nav_dispatch": {
+        "max_hit": 15,
+        "pre_delay": 0,
+        "post_delay": 400,
+        "timeout": 600000,
+        "next": [
+            "ninja_biography_page_gate",
+            "ninja_biography_enter_ninja",
+            "ninja_biography_click_legend",
+            "ninja_biography_nav_dispatch",
+            "[JumpBack]back_main_screen"
+        ],
+        "$doc": "导航轮询：等页面加载，依次尝试进忍者页、进忍传页；全部失败才回主界面"
+    },
+    "ninja_biography_page_gate": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            1060,
+            440,
+            220,
+            240
+        ],
+        "template": "Ninja_biography/gan_wu.png",
+        "method": 10001,
+        "threshold": 0.8,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "timeout": 500,
+        "next": [
+            "ninja_biography_claim_dispatch"
+        ],
+        "$doc": "已在忍传感悟页，用感悟按钮作页面特征"
+    },
+    "ninja_biography_enter_ninja": {
+        "max_hit": 5,
+        "recognition": "TemplateMatch",
+        "roi": [
+            0,
+            580,
+            200,
+            140
+        ],
+        "template": "Ninja_biography/main_ninja_button.png",
+        "method": 10001,
+        "threshold": 0.8,
+        "pre_delay": 0,
+        "action": "Click",
+        "target": [
+            86,
+            643,
+            16,
+            14
+        ],
+        "post_delay": 800,
+        "timeout": 500,
+        "next": [
+            "ninja_biography_nav_dispatch"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击主界面左下角 忍者</font>"
+        },
+        "$doc": "底部文字 OCR 会被拆成单字，改用图标模板识别加固定坐标点击"
+    },
+    "ninja_biography_click_legend": {
+        "max_hit": 5,
+        "recognition": "TemplateMatch",
+        "roi": [
+            950,
+            580,
+            180,
+            150
+        ],
+        "template": "Ninja_biography/ninja_page_legend_button.png",
+        "method": 10001,
+        "threshold": 0.8,
+        "pre_delay": 0,
+        "action": "Click",
+        "target": [
+            1023,
+            644,
+            16,
+            14
+        ],
+        "post_delay": 800,
+        "timeout": 500,
+        "next": [
+            "ninja_biography_nav_dispatch"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击右下角 忍传</font>"
+        }
+    },
+    "ninja_biography_claim_dispatch": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "timeout": 600000,
+        "next": [
+            "ninja_biography_one_key",
+            "ninja_biography_claim",
+            "ninja_biography_ganwu_dispatch"
+        ]
+    },
+    "ninja_biography_one_key": {
+        "recognition": "OCR",
+        "roi": [
+            350,
+            160,
+            620,
+            420
+        ],
+        "expected": "一键领取",
+        "pre_delay": 0,
+        "action": "Click",
+        "target": [
+            535,
+            418,
+            196,
+            78
+        ],
+        "post_delay": 300,
+        "timeout": 1000,
+        "next": [
+            "ninja_biography_claim_dispatch"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击 一键领取</font>"
+        }
+    },
+    "ninja_biography_claim": {
+        "max_hit": 10,
+        "recognition": "OCR",
+        "roi": [
+            0,
+            110,
+            900,
+            420
+        ],
+        "expected": "领取",
+        "replace": [
+            [
+                "可领取",
+                ""
+            ]
+        ],
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 400,
+        "timeout": 2000,
+        "next": [
+            "ninja_biography_claim_dispatch"
+        ],
+        "$doc": "领取按钮位置不固定，ROI 放大覆盖整页；去掉可领取文字避免误点"
+    },
+    "ninja_biography_ganwu_dispatch": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "timeout": 600000,
+        "next": [
+            "ninja_biography_no_soul_dialog",
+            "ninja_biography_no_soul_toast",
+            "ninja_biography_ganwu",
+            "ninja_biography_exit"
+        ]
+    },
+    "ninja_biography_no_soul_dialog": {
+        "recognition": "OCR",
+        "roi": [
+            530,
+            180,
+            220,
+            70
+        ],
+        "expected": [
+            "魂玉",
+            "不足"
+        ],
+        "pre_delay": 0,
+        "action": "Click",
+        "target": [
+            855,
+            195,
+            60,
+            50
+        ],
+        "post_delay": 300,
+        "timeout": 1200,
+        "next": [
+            "ninja_biography_exit"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"tomato\">魂玉或忍者之魂不足，结束任务</font>"
+        },
+        "$doc": "魂玉不足 / 忍者之魂不足 弹窗，点弹窗右上角叉关闭后退出"
+    },
+    "ninja_biography_no_soul_toast": {
+        "recognition": "OCR",
+        "roi": [
+            850,
+            515,
+            290,
+            125
+        ],
+        "expected": "魂玉",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "timeout": 1200,
+        "next": [
+            "ninja_biography_exit"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"tomato\">魂玉不足，结束任务</font>"
+        },
+        "$doc": "魂玉不足的常驻提示，直接退出"
+    },
+    "ninja_biography_ganwu": {
+        "max_hit": 50,
+        "recognition": "TemplateMatch",
+        "roi": [
+            1060,
+            440,
+            220,
+            240
+        ],
+        "template": "Ninja_biography/gan_wu.png",
+        "method": 10001,
+        "threshold": 0.8,
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 900,
+        "timeout": 2000,
+        "next": [
+            "ninja_biography_ganwu_dispatch"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">感悟</font>"
+        }
+    },
+    "ninja_biography_exit": {
+        "max_hit": 3,
+        "recognition": "TemplateMatch",
+        "roi": [
+            1140,
+            0,
+            140,
+            80
+        ],
+        "template": "Ninja_biography/page_close_masked.png",
+        "green_mask": true,
+        "method": 10001,
+        "threshold": 0.6,
+        "pre_delay": 0,
+        "action": "Click",
+        "target": [
+            1206,
+            26,
+            16,
+            16
+        ],
+        "post_delay": 400,
+        "timeout": 2000,
+        "next": [
+            "ninja_biography_exit",
+            "back_main_screen_and_stop"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击右上角叉退出</font>"
+        },
+        "$doc": "忍传页与忍者页同位置的叉各点一次，然后回主界面"
+    }
+}
