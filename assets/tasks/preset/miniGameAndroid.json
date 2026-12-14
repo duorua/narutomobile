@@ -8,6 +8,10 @@
                     "name": "进入火影[安卓实机]"
                 },
                 {
+                    "name": "纲手的挑战",
+                    "enabled": false
+                },
+                {
                     "name": "限时点券签到爽",
                     "enabled": false
                 },

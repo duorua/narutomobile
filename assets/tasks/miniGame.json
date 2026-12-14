@@ -17,6 +17,20 @@
             "type": "select",
             "cases": [
                 {
+                    "name": "纲手的挑战",
+                    "description": "测试中,目前只有阶段1",
+                    "option": [
+                        "购买方式",
+                        "购买次数",
+                        "开启兑换"
+                    ],
+                    "pipeline_override": {
+                        "mini_game": {
+                            "next": "tsunade_challenge_purchase"
+                        }
+                    }
+                },
+                {
                     "name": "限时点券签到爽",
                     "description": "测试中,目前只有阶段1",
                     "pipeline_override": {
