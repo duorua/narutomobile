@@ -472,7 +472,10 @@
         "pre_delay": 0,
         "action": "Click",
         "post_delay": 300,
-        "next": "third_group_award_done_close_detail",
+        "next": [
+            "third_group_award_done_close_detail",
+            "third_group_award_done"
+        ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">25人签到奖励已领取</font>"
         }
