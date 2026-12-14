@@ -147,6 +147,7 @@
         "action": "Click"
     },
     "check_has_x": {
+        "max_hit": 35,
         "recognition": "Or",
         "any_of": [
             {
