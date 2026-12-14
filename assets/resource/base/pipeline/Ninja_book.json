@@ -1467,7 +1467,10 @@
         ],
         "timeout": 8000,
         "next": [
-            "confirm_ninja_book_award"
+            "confirm_ninja_book_award",
+            "get_ninja_book_award",
+            "get_ninja_book_free_award",
+            "ninja_book_award_done"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取忍法帖免费奖励</font>"
@@ -1496,10 +1499,23 @@
             "Ninja_book/exchange_token_waiting.png"
         ],
         "threshold": 0.85,
+        "pre_delay": 0,
         "action": "Click",
+        "post_wait_freezes": {
+            "time": 400,
+            "target": [
+                417,
+                527,
+                432,
+                39
+            ]
+        },
         "timeout": 8000,
         "next": [
-            "confirm_ninja_book_award"
+            "confirm_ninja_book_award",
+            "get_ninja_book_award",
+            "get_ninja_book_free_award",
+            "ninja_book_award_done"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取忍法帖奖励</font>"
