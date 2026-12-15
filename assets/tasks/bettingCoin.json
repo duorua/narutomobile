@@ -9,7 +9,6 @@
             ],
             "option": [
                 "竞猜策略",
-                "重复竞猜",
                 "忍界指引寻找赛事竞猜币"
             ]
         }
@@ -24,6 +23,7 @@
                 },
                 {
                     "name": "无差别",
+                    "option": ["重复竞猜"],
                     "pipeline_override": {
                         "betting_coin_in_hotspot_betting": {
                             "next": [
@@ -36,6 +36,7 @@
                 },
                 {
                     "name": "武斗赛",
+                    "option": ["重复竞猜"],
                     "pipeline_override": {
                         "betting_coin_in_hotspot_betting": {
                             "next": [
