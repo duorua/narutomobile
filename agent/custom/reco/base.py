@@ -247,7 +247,7 @@ def get_flip_ticket_count(context: Context, image: ndarray, roi: list[int], text
     source_text = str(reco_detail.best_result.text).strip()  # type: ignore
     logger.debug(f"[get_flip_ticket_count] ROI{roi} 原始识别文本：{source_text}")
 
-    # 执行自定义文本修改（似乎python和低代码的OCR不一样,所以这里目前没有修改）
+    # 执行自定义文本修改(似乎python和低代码的OCR不一样,所以这里目前没有修改)
     modified_text = text_modifier(source_text)
     logger.debug(f"[get_flip_ticket_count] ROI{roi} 修改后识别文本：{modified_text}")
 
@@ -260,7 +260,7 @@ def get_flip_ticket_count(context: Context, image: ndarray, roi: list[int], text
     # 数字转换（异常捕获）
     try:
         ticket_count = int(num_match.group())
-        logger.info(f"[get_flip_ticket_count] ROI{roi} 解析到翻牌卷数量:{ticket_count}")
+        logger.info(f"[get_flip_ticket_count] ROI{roi} 解析到数量:{ticket_count}")
         return ticket_count
     except ValueError:
         logger.warning(f"[get_flip_ticket_count] ROI{roi} 数字转换失败，提取字符串：{num_match.group()}")
