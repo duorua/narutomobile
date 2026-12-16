@@ -70,7 +70,7 @@
             "ninja_biography_nav_dispatch"
         ],
         "focus": {
-            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击主界面左下角 忍者</font>"
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入忍者界面</font>"
         },
         "$doc": "底部文字 OCR 会被拆成单字，改用图标模板识别加固定坐标点击"
     },
@@ -100,7 +100,7 @@
             "ninja_biography_nav_dispatch"
         ],
         "focus": {
-            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击右下角 忍传</font>"
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入忍传</font>"
         }
     },
     "ninja_biography_claim_dispatch": {
@@ -276,7 +276,7 @@
             "back_main_screen_and_stop"
         ],
         "focus": {
-            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击右上角叉退出</font>"
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">退出忍魂</font>"
         },
         "$doc": "忍传页与忍者页同位置的叉各点一次，然后回主界面"
     }

@@ -26,7 +26,7 @@
                     ],
                     "pipeline_override": {
                         "mini_game": {
-                            "next": "tsunade_challenge_purchase"
+                            "next": "gangshou_challenge_purchase"
                         }
                     }
                 },
