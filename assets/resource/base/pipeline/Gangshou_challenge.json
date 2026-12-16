@@ -1,17 +1,17 @@
 {
-    "tsunade_challenge_purchase": {
+    "gangshou_challenge_purchase": {
         "pre_delay": 0,
         "post_delay": 0,
         "timeout": 600000,
         "next": [
-            "tsunade_enter_activity",
+            "gangshou_enter_activity",
             "[JumpBack]back_main_screen"
         ],
         "focus": {
-            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入纲手的挑战并购买</font>"
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">开始纲手的挑战</font>"
         }
     },
-    "tsunade_enter_activity": {
+    "gangshou_enter_activity": {
         "recognition": "TemplateMatch",
         "roi": [
             1194,
@@ -33,20 +33,26 @@
         "post_wait_freezes": 300,
         "post_delay": 100,
         "next": [
-            "tsunade_find_or_reenter"
+            "gangshou_find_or_reenter"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击活动入口</font>"
+        },
         "$doc": "复用活动入口的识别；活动图标会变，故识别旁边的招募图标"
     },
-    "tsunade_find_or_reenter": {
+    "gangshou_find_or_reenter": {
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
-            "tsunade_find",
-            "tsunade_swipe_to_find",
-            "tsunade_enter_activity"
-        ]
+            "gangshou_find",
+            "gangshou_swipe_to_find",
+            "gangshou_enter_activity"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">未找到活动，重试</font>"
+        }
     },
-    "tsunade_find": {
+    "gangshou_find": {
         "recognition": "OCR",
         "roi": [
             15,
@@ -54,19 +60,19 @@
             210,
             580
         ],
-        "expected": "纲手",
+        "expected": "[纲钢网]手",
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 300,
         "post_delay": 300,
         "next": [
-            "tsunade_buy_dispatcher"
+            "gangshou_buy_dispatcher"
         ],
         "focus": {
-            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击侧边栏 纲手的挑战</font>"
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击「纲手的挑战」</font>"
         }
     },
-    "tsunade_swipe_to_find": {
+    "gangshou_swipe_to_find": {
         "max_hit": 8,
         "pre_delay": 0,
         "action": "Swipe",
@@ -86,56 +92,69 @@
         "duration": 250,
         "post_delay": 500,
         "next": [
-            "tsunade_find",
-            "tsunade_swipe_to_find"
+            "gangshou_find",
+            "gangshou_swipe_to_find"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">下滑翻找活动条目</font>"
+        },
         "$doc": "侧边栏下滑翻找；max_hit 限制翻页次数，耗尽后回退到重进活动"
     },
-    "tsunade_buy_dispatcher": {
+    "gangshou_buy_dispatcher": {
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
-            "tsunade_buy",
-            "tsunade_reclick_challenge",
-            "tsunade_enter_activity"
+            "gangshou_buy",
+            "gangshou_buy_text",
+            "gangshou_reclick_challenge",
+            "gangshou_enter_activity"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">查找转轮购买按钮</font>"
+        },
         "$doc": "进入转轮页失败时的兜底：重侧边栏重开、重进活动"
     },
-    "tsunade_buy": {
-        "recognition": "OCR",
+    "gangshou_buy": {
+        "recognition": "TemplateMatch",
         "roi": [
-            700,
-            220,
-            420,
-            200
+            898,
+            260,
+            215,
+            196
         ],
-        "expected": "购买",
+        "template": "Gangshou_challenge/buy.png",
+        "threshold": [
+            0.9
+        ],
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 300,
         "post_delay": 300,
         "timeout": 600000,
         "next": [
-            "tsunade_purchase_controller"
+            "gangshou_purchase_controller"
         ],
         "focus": {
-            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击转轮中心 购买</font>"
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击「购买」</font>"
         }
     },
-    "tsunade_purchase_controller": {
+    "gangshou_purchase_controller": {
         "pre_delay": 0,
         "post_delay": 0,
         "timeout": 600000,
         "next": [
-            "tsunade_no_coin",
-            "tsunade_no_quota",
-            "tsunade_buy_loop",
-            "tsunade_rebuy_wheel",
-            "tsunade_result_done"
+            "gangshou_no_coin",
+            "gangshou_no_quota",
+            "gangshou_buy_loop",
+            "gangshou_rebuy_wheel",
+            "gangshou_result_done"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">判断剩余次数与铜币</font>"
+        },
         "$doc": "购买控制：先检测次数耗尽（买按钮变灰）直接点确定；否则连点买按钮买满次数；买按钮消失时重点转轮购买兜底（有界）；都不行就点确定收尾"
     },
-    "tsunade_no_quota": {
+    "gangshou_no_quota": {
         "recognition": "OCR",
         "roi": [
             535,
@@ -147,11 +166,14 @@
         "pre_delay": 0,
         "action": "DoNothing",
         "next": [
-            "tsunade_click_confirm"
+            "gangshou_click_confirm"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"tomato\">剩余次数不满，转去点确定</font>"
+        },
         "$doc": "最高优先级：检测到买按钮变灰显示「剩余次数不满一次/十次」时，忽略购买规则直接去点确定（识别区覆盖单次结果页和多次结果页两种按钮高度）"
     },
-    "tsunade_buy_loop": {
+    "gangshou_buy_loop": {
         "max_hit": 1,
         "recognition": "OCR",
         "roi": [
@@ -167,44 +189,53 @@
         "post_delay": 100,
         "timeout": 600000,
         "next": [
-            "tsunade_buy_loop",
-            "tsunade_purchase_controller"
+            "gangshou_buy_loop",
+            "gangshou_purchase_controller"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">连点购买</font>"
         },
         "$doc": "计数节点：max_hit 由任务选项「购买次数」注入。联合 ROI 同时覆盖弹窗买按钮（首次）和结果页底部买按钮（后续），买满后被跳过转去点确定"
     },
-    "tsunade_rebuy_wheel": {
+    "gangshou_rebuy_wheel": {
         "max_hit": 3,
-        "recognition": "OCR",
+        "recognition": "TemplateMatch",
         "roi": [
-            700,
-            220,
-            420,
-            200
+            898,
+            260,
+            215,
+            196
         ],
-        "expected": "购买",
+        "template": "Gangshou_challenge/buy.png",
+        "threshold": [
+            0.9
+        ],
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 300,
         "post_delay": 200,
         "next": [
-            "tsunade_purchase_controller"
+            "gangshou_purchase_controller"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">没弹出购买框，重新点一次购买</font>"
+        },
         "$doc": "兜底：买按钮没识别到时（弹窗未弹出/页面卡住），重转轮心购买重开弹窗；max_hit 3 防止死循环"
     },
-    "tsunade_result_done": {
+    "gangshou_result_done": {
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
-            "tsunade_click_confirm",
-            "tsunade_claim_phase",
-            "tsunade_stop"
+            "gangshou_click_confirm",
+            "gangshou_claim_phase",
+            "gangshou_stop"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">购买结束，准备领奖</font>"
+        },
         "$doc": "买满后：点确定关闭结果页，再领取累计奖励"
     },
-    "tsunade_click_confirm": {
+    "gangshou_click_confirm": {
         "recognition": "OCR",
         "roi": [
             300,
@@ -218,30 +249,33 @@
         "post_wait_freezes": 300,
         "post_delay": 100,
         "next": [
-            "tsunade_claim_phase"
+            "gangshou_claim_phase"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击「确定」</font>"
+        },
         "$doc": "识别到确定按钮才点击：识别区纵向覆盖单次结果页（y≈514）和多次结果页（y≈598）两种布局"
     },
-    "tsunade_claim_phase": {
+    "gangshou_claim_phase": {
         "pre_delay": 0,
         "post_delay": 0,
         "timeout": 600000,
         "next": [
-            "tsunade_claim_1",
-            "tsunade_claim_2",
-            "tsunade_claim_3",
-            "tsunade_claim_4",
-            "tsunade_claim_5",
-            "tsunade_shop_open",
-            "tsunade_shop_close_activity",
-            "tsunade_stop"
+            "gangshou_claim_1",
+            "gangshou_claim_2",
+            "gangshou_claim_3",
+            "gangshou_claim_4",
+            "gangshou_claim_5",
+            "gangshou_shop_open",
+            "gangshou_shop_close_activity",
+            "gangshou_stop"
         ],
         "focus": {
-            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取累计次数奖励</font>"
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">检查累计宝箱</font>"
         },
         "$doc": "逐个检查五个累计宝箱；领完后直接进入兑换商店，形成购买-领奖-兑换一条链"
     },
-    "tsunade_claim_1": {
+    "gangshou_claim_1": {
         "max_hit": 1,
         "recognition": "ColorMatch",
         "roi": [
@@ -272,11 +306,14 @@
         "post_wait_freezes": 200,
         "post_delay": 200,
         "next": [
-            "tsunade_claim_phase"
+            "gangshou_claim_phase"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取 累积15次 宝箱</font>"
+        },
         "$doc": "累积15次宝箱：亮起态高亮像素远超 1200（可领约3000，未达标/已领不足400），命中即领取"
     },
-    "tsunade_claim_2": {
+    "gangshou_claim_2": {
         "max_hit": 1,
         "recognition": "ColorMatch",
         "roi": [
@@ -307,11 +344,14 @@
         "post_wait_freezes": 200,
         "post_delay": 200,
         "next": [
-            "tsunade_claim_phase"
+            "gangshou_claim_phase"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取 累积30次 宝箱</font>"
+        },
         "$doc": "累积30次宝箱"
     },
-    "tsunade_claim_3": {
+    "gangshou_claim_3": {
         "max_hit": 1,
         "recognition": "ColorMatch",
         "roi": [
@@ -342,11 +382,14 @@
         "post_wait_freezes": 200,
         "post_delay": 200,
         "next": [
-            "tsunade_claim_phase"
+            "gangshou_claim_phase"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取 累积45次 宝箱</font>"
+        },
         "$doc": "累积45次宝箱"
     },
-    "tsunade_claim_4": {
+    "gangshou_claim_4": {
         "max_hit": 1,
         "recognition": "ColorMatch",
         "roi": [
@@ -377,11 +420,14 @@
         "post_wait_freezes": 200,
         "post_delay": 200,
         "next": [
-            "tsunade_claim_phase"
+            "gangshou_claim_phase"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取 累积60次 宝箱</font>"
+        },
         "$doc": "累积60次宝箱"
     },
-    "tsunade_claim_5": {
+    "gangshou_claim_5": {
         "max_hit": 1,
         "recognition": "ColorMatch",
         "roi": [
@@ -412,11 +458,14 @@
         "post_wait_freezes": 200,
         "post_delay": 200,
         "next": [
-            "tsunade_claim_phase"
+            "gangshou_claim_phase"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取 累积100次 宝箱</font>"
+        },
         "$doc": "累积100次宝箱"
     },
-    "tsunade_reclick_challenge": {
+    "gangshou_reclick_challenge": {
         "max_hit": 3,
         "recognition": "OCR",
         "roi": [
@@ -425,31 +474,31 @@
             210,
             580
         ],
-        "expected": "纲手",
+        "expected": "[纲钢网]手",
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 300,
         "post_delay": 400,
         "next": [
-            "tsunade_buy_dispatcher"
+            "gangshou_buy_dispatcher"
         ],
         "$doc": "转轮页未出现时，重新点击侧边栏纲手的挑战以重开转轮；max_hit 限制重试"
     },
-    "tsunade_shop_entry": {
+    "gangshou_shop_entry": {
         "pre_delay": 0,
         "post_delay": 0,
         "timeout": 600000,
         "next": [
-            "tsunade_shop_find",
-            "tsunade_shop_enter",
+            "gangshou_shop_find",
+            "gangshou_shop_enter",
             "[JumpBack]back_main_screen"
         ],
         "focus": {
-            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入纲手的挑战并打开兑换商店</font>"
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入活动并打开兑换商店</font>"
         },
         "$doc": "已停在活动页时直接找侧边栏；不在活动页时先点活动入口进活动"
     },
-    "tsunade_shop_enter": {
+    "gangshou_shop_enter": {
         "recognition": "TemplateMatch",
         "roi": [
             1194,
@@ -471,11 +520,14 @@
         "post_wait_freezes": 300,
         "post_delay": 100,
         "next": [
-            "tsunade_shop_find"
+            "gangshou_shop_find"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击活动入口</font>"
+        },
         "$doc": "复用活动入口的识别；活动图标会变，故识别旁边的招募图标"
     },
-    "tsunade_shop_find": {
+    "gangshou_shop_find": {
         "recognition": "OCR",
         "roi": [
             15,
@@ -483,78 +535,87 @@
             210,
             580
         ],
-        "expected": "纲手",
+        "expected": "[纲钢网]手",
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 300,
         "post_delay": 150,
         "next": [
-            "tsunade_shop_dispatcher"
+            "gangshou_shop_dispatcher"
         ],
         "focus": {
-            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击侧边栏 纲手的挑战</font>"
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击「纲手的挑战」</font>"
         }
     },
-    "tsunade_shop_dispatcher": {
+    "gangshou_shop_dispatcher": {
         "max_hit": 4,
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
-            "tsunade_shop_open",
-            "tsunade_shop_find",
-            "tsunade_shop_enter"
+            "gangshou_shop_open",
+            "gangshou_shop_find",
+            "gangshou_shop_enter"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">查找转轮页</font>"
+        },
         "$doc": "打开兑换商店失败时的兜底：重点侧边栏、重进活动；max_hit 限制重试次数"
     },
-    "tsunade_shop_open": {
-        "recognition": "OCR",
+    "gangshou_shop_open": {
+        "recognition": "TemplateMatch",
         "roi": [
-            850,
-            610,
-            300,
-            110
+            875,
+            626,
+            219,
+            87
         ],
-        "expected": "兑换商店",
+        "template": "Gangshou_challenge/exchange_shop.png",
+        "threshold": [
+            0.9
+        ],
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 500,
         "post_delay": 300,
         "timeout": 600000,
         "next": [
-            "tsunade_shop_tab_loop"
+            "gangshou_shop_tab_loop"
         ],
         "focus": {
-            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击 兑换商店</font>"
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击「兑换商店」</font>"
         },
         "$doc": "转轮页右下角的兑换商店按钮"
     },
-    "tsunade_shop_tab_loop": {
+    "gangshou_shop_tab_loop": {
         "pre_delay": 0,
         "post_delay": 0,
         "timeout": 600000,
         "next": [
-            "tsunade_shop_no_coupon",
-            "tsunade_shop_tab_4",
-            "tsunade_shop_tab_5",
-            "tsunade_shop_tab_6",
-            "tsunade_shop_tab_7",
-            "tsunade_shop_tab_8",
-            "tsunade_shop_tab_9",
-            "tsunade_shop_tab_10",
-            "tsunade_shop_tab_11",
-            "tsunade_shop_tab_12",
-            "tsunade_shop_exit"
+            "gangshou_shop_no_coupon",
+            "gangshou_shop_tab_4",
+            "gangshou_shop_tab_5",
+            "gangshou_shop_tab_6",
+            "gangshou_shop_tab_7",
+            "gangshou_shop_tab_8",
+            "gangshou_shop_tab_9",
+            "gangshou_shop_tab_10",
+            "gangshou_shop_tab_11",
+            "gangshou_shop_tab_12",
+            "gangshou_shop_exit"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">遍历 4~12 级材料</font>"
+        },
         "$doc": "按 4 级到 12 级顺序遍历材料页；每页 max_hit 1，遍历完就点右上角叉号退出"
     },
-    "tsunade_shop_tab_4": {
+    "gangshou_shop_tab_4": {
         "max_hit": 1,
         "recognition": "OCR",
         "roi": [
             140,
-            38,
-            110,
-            36
+            40,
+            105,
+            44
         ],
         "expected": "4级材料",
         "pre_delay": 0,
@@ -562,19 +623,22 @@
         "post_wait_freezes": 300,
         "post_delay": 100,
         "next": [
-            "tsunade_shop_exchange",
-            "tsunade_shop_tab_loop"
+            "gangshou_shop_exchange",
+            "gangshou_shop_tab_loop"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">切到 4 级材料</font>"
+        },
         "$doc": "切到 4 级材料页，然后尝试一键兑换（该页可能没有按钮，识别失败自动跳到下一级）"
     },
-    "tsunade_shop_tab_5": {
+    "gangshou_shop_tab_5": {
         "max_hit": 1,
         "recognition": "OCR",
         "roi": [
-            264,
-            38,
-            92,
-            36
+            250,
+            40,
+            113,
+            44
         ],
         "expected": "5级材料",
         "pre_delay": 0,
@@ -582,19 +646,22 @@
         "post_wait_freezes": 300,
         "post_delay": 100,
         "next": [
-            "tsunade_shop_exchange",
-            "tsunade_shop_tab_loop"
+            "gangshou_shop_exchange",
+            "gangshou_shop_tab_loop"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">切到 5 级材料</font>"
+        },
         "$doc": "切到 5 级材料页"
     },
-    "tsunade_shop_tab_6": {
+    "gangshou_shop_tab_6": {
         "max_hit": 1,
         "recognition": "OCR",
         "roi": [
-            376,
-            38,
-            92,
-            36
+            365,
+            40,
+            106,
+            44
         ],
         "expected": "6级材料",
         "pre_delay": 0,
@@ -602,19 +669,22 @@
         "post_wait_freezes": 300,
         "post_delay": 100,
         "next": [
-            "tsunade_shop_exchange",
-            "tsunade_shop_tab_loop"
+            "gangshou_shop_exchange",
+            "gangshou_shop_tab_loop"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">切到 6 级材料</font>"
+        },
         "$doc": "切到 6 级材料页"
     },
-    "tsunade_shop_tab_7": {
+    "gangshou_shop_tab_7": {
         "max_hit": 1,
         "recognition": "OCR",
         "roi": [
-            484,
-            38,
-            92,
-            36
+            475,
+            40,
+            108,
+            44
         ],
         "expected": "7级材料",
         "pre_delay": 0,
@@ -622,19 +692,22 @@
         "post_wait_freezes": 300,
         "post_delay": 100,
         "next": [
-            "tsunade_shop_exchange",
-            "tsunade_shop_tab_loop"
+            "gangshou_shop_exchange",
+            "gangshou_shop_tab_loop"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">切到 7 级材料</font>"
+        },
         "$doc": "切到 7 级材料页"
     },
-    "tsunade_shop_tab_8": {
+    "gangshou_shop_tab_8": {
         "max_hit": 1,
         "recognition": "OCR",
         "roi": [
-            592,
-            38,
-            88,
-            36
+            589,
+            40,
+            106,
+            44
         ],
         "expected": "8级材料",
         "pre_delay": 0,
@@ -642,19 +715,22 @@
         "post_wait_freezes": 300,
         "post_delay": 100,
         "next": [
-            "tsunade_shop_exchange",
-            "tsunade_shop_tab_loop"
+            "gangshou_shop_exchange",
+            "gangshou_shop_tab_loop"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">切到 8 级材料</font>"
+        },
         "$doc": "切到 8 级材料页"
     },
-    "tsunade_shop_tab_9": {
+    "gangshou_shop_tab_9": {
         "max_hit": 1,
         "recognition": "OCR",
         "roi": [
-            704,
-            38,
-            88,
-            36
+            702,
+            40,
+            106,
+            44
         ],
         "expected": "9级材料",
         "pre_delay": 0,
@@ -662,19 +738,22 @@
         "post_wait_freezes": 300,
         "post_delay": 100,
         "next": [
-            "tsunade_shop_exchange",
-            "tsunade_shop_tab_loop"
+            "gangshou_shop_exchange",
+            "gangshou_shop_tab_loop"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">切到 9 级材料</font>"
+        },
         "$doc": "切到 9 级材料页"
     },
-    "tsunade_shop_tab_10": {
+    "gangshou_shop_tab_10": {
         "max_hit": 1,
         "recognition": "OCR",
         "roi": [
-            808,
-            38,
-            100,
-            36
+            810,
+            40,
+            111,
+            44
         ],
         "expected": "10级材料",
         "pre_delay": 0,
@@ -682,19 +761,22 @@
         "post_wait_freezes": 300,
         "post_delay": 100,
         "next": [
-            "tsunade_shop_exchange",
-            "tsunade_shop_tab_loop"
+            "gangshou_shop_exchange",
+            "gangshou_shop_tab_loop"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">切到 10 级材料</font>"
+        },
         "$doc": "切到 10 级材料页"
     },
-    "tsunade_shop_tab_11": {
+    "gangshou_shop_tab_11": {
         "max_hit": 1,
         "recognition": "OCR",
         "roi": [
-            928,
-            38,
-            100,
-            36
+            925,
+            40,
+            109,
+            44
         ],
         "expected": "11级材料",
         "pre_delay": 0,
@@ -702,19 +784,22 @@
         "post_wait_freezes": 300,
         "post_delay": 100,
         "next": [
-            "tsunade_shop_exchange",
-            "tsunade_shop_tab_loop"
+            "gangshou_shop_exchange",
+            "gangshou_shop_tab_loop"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">切到 11 级材料</font>"
+        },
         "$doc": "切到 11 级材料页"
     },
-    "tsunade_shop_tab_12": {
+    "gangshou_shop_tab_12": {
         "max_hit": 1,
         "recognition": "OCR",
         "roi": [
-            1040,
-            38,
-            100,
-            36
+            1035,
+            40,
+            112,
+            44
         ],
         "expected": "12级材料",
         "pre_delay": 0,
@@ -722,19 +807,22 @@
         "post_wait_freezes": 300,
         "post_delay": 100,
         "next": [
-            "tsunade_shop_exchange",
-            "tsunade_shop_tab_loop"
+            "gangshou_shop_exchange",
+            "gangshou_shop_tab_loop"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">切到 12 级材料</font>"
+        },
         "$doc": "切到 12 级材料页"
     },
-    "tsunade_shop_exchange": {
+    "gangshou_shop_exchange": {
         "max_hit": 12,
         "recognition": "OCR",
         "roi": [
-            520,
-            645,
-            240,
-            75
+            544,
+            626,
+            185,
+            80
         ],
         "expected": "一键兑换",
         "pre_delay": 0,
@@ -742,16 +830,16 @@
         "post_wait_freezes": 400,
         "post_delay": 200,
         "next": [
-            "tsunade_shop_no_coupon",
-            "tsunade_shop_continue",
-            "tsunade_shop_tab_loop"
+            "gangshou_shop_no_coupon",
+            "gangshou_shop_continue",
+            "gangshou_shop_tab_loop"
         ],
         "focus": {
-            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击 一键兑换</font>"
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击「一键兑换」</font>"
         },
         "$doc": "底部居中的一键兑换；没有该按钮的页面识别失败，直接回到遍历下一级"
     },
-    "tsunade_shop_no_coupon": {
+    "gangshou_shop_no_coupon": {
         "recognition": "OCR",
         "roi": [
             400,
@@ -763,18 +851,21 @@
         "pre_delay": 0,
         "action": "DoNothing",
         "next": [
-            "tsunade_shop_close_activity"
+            "gangshou_shop_close_activity"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"tomato\">兑换券不足，结束兑换</font>"
+        },
         "$doc": "屏幕中央弹出「兑换券不足」提示时直接结束兑换：关闭兑换商店回到活动页"
     },
-    "tsunade_shop_continue": {
+    "gangshou_shop_continue": {
         "max_hit": 12,
         "recognition": "OCR",
         "roi": [
-            520,
-            465,
-            240,
-            80
+            557,
+            480,
+            156,
+            66
         ],
         "expected": "继续兑换",
         "pre_delay": 0,
@@ -782,29 +873,33 @@
         "post_wait_freezes": 400,
         "post_delay": 200,
         "next": [
-            "tsunade_shop_tab_loop"
+            "gangshou_shop_tab_loop"
         ],
         "focus": {
-            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认 继续兑换</font>"
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认「继续兑换」</font>"
         },
         "$doc": "一键兑换弹出的确认框里的继续兑换按钮"
     },
-    "tsunade_shop_exit": {
+    "gangshou_shop_exit": {
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
-            "tsunade_shop_close_activity",
-            "tsunade_stop"
+            "gangshou_shop_close_activity",
+            "gangshou_stop"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">材料遍历完成</font>"
+        },
         "$doc": "遍历完成后关闭活动页：先识别右上角红叉，识别不到就直接结束"
     },
-    "tsunade_shop_close_activity": {
+    "gangshou_shop_close_activity": {
+        "max_hit": 3,
         "recognition": "ColorMatch",
         "roi": [
-            1175,
-            6,
-            80,
-            86
+            1172,
+            2,
+            100,
+            78
         ],
         "lower": [
             110,
@@ -826,21 +921,25 @@
             65
         ],
         "post_wait_freezes": 300,
-        "post_delay": 200,
+        "post_delay": 300,
         "next": [
-            "tsunade_stop"
+            "gangshou_shop_close_activity",
+            "gangshou_stop"
         ],
-        "$doc": "右上角红色叉号：用红色像素数量确认存在后再点固定位置，关闭活动页回到主界面"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">右上角红叉关闭活动页</font>"
+        },
+        "$doc": "右上角红色叉号：红色像素确认存在后点固定坐标。点一次后重新识别，红叉还在就再点一次：在兑换商店页时第一下只关商店、回到活动页，第二下才退回主界面；活动页直接进入时一下即可，最多 3 次后结束"
     },
-    "tsunade_stop": {
+    "gangshou_stop": {
         "pre_delay": 0,
         "action": "StopTask",
         "post_delay": 0,
         "focus": {
-            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">任务完成，停止</font>"
+            "Node.Action.Starting": "<font color=\"Lime\">任务结束</font>"
         }
     },
-    "tsunade_no_coin": {
+    "gangshou_no_coin": {
         "recognition": "OCR",
         "roi": [
             400,
@@ -860,9 +959,34 @@
         "post_wait_freezes": 300,
         "post_delay": 200,
         "next": [
-            "tsunade_shop_close_activity",
-            "tsunade_stop"
+            "gangshou_shop_close_activity",
+            "gangshou_stop"
         ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"tomato\">铜币不足，结束任务</font>"
+        },
         "$doc": "结果页中央提示「很遗憾，铜币不够」时：点确定关闭结果页，再关活动页结束任务"
+    },
+    "gangshou_buy_text": {
+        "recognition": "OCR",
+        "roi": [
+            898,
+            260,
+            215,
+            196
+        ],
+        "expected": "购买",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": 300,
+        "post_delay": 300,
+        "timeout": 600000,
+        "next": [
+            "gangshou_purchase_controller"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">模板没命中，改用 OCR 点击「购买」</font>"
+        },
+        "$doc": "模板兜底：购买按钮外观变化导致模板匹配失败时，退化成 OCR 识别同一区域"
     }
 }
