@@ -39,7 +39,7 @@
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击活动入口</font>"
         },
-        "$doc": "复用活动入口的识别；活动图标会变，故识别旁边的招募图标"
+        "$doc": "复用活动入口的识别;活动图标会变,故识别旁边的招募图标"
     },
     "gangshou_find_or_reenter": {
         "pre_delay": 0,
@@ -50,7 +50,7 @@
             "gangshou_enter_activity"
         ],
         "focus": {
-            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">未找到活动，重试</font>"
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">未找到活动,重试</font>"
         }
     },
     "gangshou_find": {
@@ -67,7 +67,8 @@
         "post_wait_freezes": 300,
         "post_delay": 300,
         "next": [
-            "gangshou_buy_dispatcher"
+            "gangshou_buy_dispatcher",
+            "gangshou_find"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击「纲手的挑战」</font>"
@@ -99,9 +100,17 @@
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">下滑翻找活动条目</font>"
         },
-        "$doc": "侧边栏下滑翻找；max_hit 限制翻页次数，耗尽后回退到重进活动"
+        "$doc": "侧边栏下滑翻找;max_hit 限制翻页次数,耗尽后回退到重进活动"
     },
     "gangshou_buy_dispatcher": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            898,
+            260,
+            215,
+            196
+        ],
+        "template": "Gangshou_challenge/buy.png",
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
@@ -113,7 +122,7 @@
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">查找转轮购买按钮</font>"
         },
-        "$doc": "进入转轮页失败时的兜底：重侧边栏重开、重进活动"
+        "$doc": "进入转轮页失败时的兜底:重侧边栏重开、重进活动"
     },
     "gangshou_buy": {
         "recognition": "TemplateMatch",
@@ -153,7 +162,7 @@
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">判断剩余次数与铜币</font>"
         },
-        "$doc": "购买控制：先检测次数耗尽（买按钮变灰）直接点确定；否则连点买按钮买满次数；买按钮消失时重点转轮购买兜底（有界）；都不行就点确定收尾"
+        "$doc": "购买控制:先检测次数耗尽（买按钮变灰）直接点确定;否则连点买按钮买满次数;买按钮消失时重点转轮购买兜底（有界）;都不行就点确定收尾"
     },
     "gangshou_no_quota": {
         "recognition": "OCR",
@@ -170,9 +179,9 @@
             "gangshou_click_confirm"
         ],
         "focus": {
-            "Node.Action.Starting": "<font color=\"tomato\">剩余次数不满，转去点确定</font>"
+            "Node.Action.Starting": "<font color=\"tomato\">剩余次数不满,转去点确定</font>"
         },
-        "$doc": "最高优先级：检测到买按钮变灰显示「剩余次数不满一次/十次」时，忽略购买规则直接去点确定（识别区覆盖单次结果页和多次结果页两种按钮高度）"
+        "$doc": "最高优先级:检测到买按钮变灰显示「剩余次数不满一次/十次」时,忽略购买规则直接去点确定（识别区覆盖单次结果页和多次结果页两种按钮高度）"
     },
     "gangshou_buy_loop": {
         "max_hit": 1,
@@ -196,7 +205,7 @@
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">连点购买</font>"
         },
-        "$doc": "计数节点：max_hit 由任务选项「购买次数」注入。联合 ROI 同时覆盖弹窗买按钮（首次）和结果页底部买按钮（后续），买满后被跳过转去点确定"
+        "$doc": "计数节点:max_hit 由任务选项「购买次数」注入。联合 ROI 同时覆盖弹窗买按钮（首次）和结果页底部买按钮（后续）,买满后被跳过转去点确定"
     },
     "gangshou_rebuy_wheel": {
         "max_hit": 3,
@@ -219,9 +228,9 @@
             "gangshou_purchase_controller"
         ],
         "focus": {
-            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">没弹出购买框，重新点一次购买</font>"
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">没弹出购买框,重新点一次购买</font>"
         },
-        "$doc": "兜底：买按钮没识别到时（弹窗未弹出/页面卡住），重转轮心购买重开弹窗；max_hit 3 防止死循环"
+        "$doc": "兜底:买按钮没识别到时（弹窗未弹出/页面卡住）,重转轮心购买重开弹窗;max_hit 3 防止死循环"
     },
     "gangshou_result_done": {
         "pre_delay": 0,
@@ -232,9 +241,9 @@
             "gangshou_stop"
         ],
         "focus": {
-            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">购买结束，准备领奖</font>"
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">购买结束,准备领奖</font>"
         },
-        "$doc": "买满后：点确定关闭结果页，再领取累计奖励"
+        "$doc": "买满后:点确定关闭结果页,再领取累计奖励"
     },
     "gangshou_click_confirm": {
         "recognition": "OCR",
@@ -256,17 +265,17 @@
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击「确定」</font>"
         },
-        "$doc": "识别到确定按钮才点击：识别区纵向覆盖单次结果页（y≈514）和多次结果页（y≈598）两种布局"
+        "$doc": "识别到确定按钮才点击:识别区纵向覆盖单次结果页（y≈514）和多次结果页（y≈598）两种布局"
     },
     "gangshou_claim_phase": {
-        "recognition": "OCR",
+        "recognition": "TemplateMatch",
         "roi": [
-            15,
-            120,
-            210,
-            580
+            898,
+            260,
+            215,
+            196
         ],
-        "expected": "[纲钢网]手",
+        "template": "Gangshou_challenge/buy.png",
         "pre_delay": 0,
         "post_delay": 0,
         "timeout": 600000,
@@ -283,7 +292,7 @@
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">检查累计宝箱</font>"
         },
-        "$doc": "逐个检查五个累计宝箱；领完后直接进入兑换商店，形成购买-领奖-兑换一条链"
+        "$doc": "逐个检查五个累计宝箱;领完后直接进入兑换商店,形成购买-领奖-兑换一条链"
     },
     "gangshou_claim_1": {
         "max_hit": 1,
@@ -321,7 +330,7 @@
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取 累积15次 宝箱</font>"
         },
-        "$doc": "累积15次宝箱：亮起态高亮像素远超 1200（可领约3000，未达标/已领不足400），命中即领取"
+        "$doc": "累积15次宝箱:亮起态高亮像素远超 1200（可领约3000,未达标/已领不足400）,命中即领取"
     },
     "gangshou_claim_2": {
         "max_hit": 1,
@@ -492,7 +501,7 @@
         "next": [
             "gangshou_buy_dispatcher"
         ],
-        "$doc": "转轮页未出现时，重新点击侧边栏纲手的挑战以重开转轮；max_hit 限制重试"
+        "$doc": "转轮页未出现时,重新点击侧边栏纲手的挑战以重开转轮;max_hit 限制重试"
     },
     "gangshou_shop_entry": {
         "pre_delay": 0,
@@ -506,7 +515,7 @@
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入活动并打开兑换商店</font>"
         },
-        "$doc": "已停在活动页时直接找侧边栏；不在活动页时先点活动入口进活动"
+        "$doc": "已停在活动页时直接找侧边栏;不在活动页时先点活动入口进活动"
     },
     "gangshou_shop_enter": {
         "recognition": "TemplateMatch",
@@ -535,7 +544,7 @@
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击活动入口</font>"
         },
-        "$doc": "复用活动入口的识别；活动图标会变，故识别旁边的招募图标"
+        "$doc": "复用活动入口的识别;活动图标会变,故识别旁边的招募图标"
     },
     "gangshou_shop_find": {
         "recognition": "OCR",
@@ -569,7 +578,7 @@
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">查找转轮页</font>"
         },
-        "$doc": "打开兑换商店失败时的兜底：重点侧边栏、重进活动；max_hit 限制重试次数"
+        "$doc": "打开兑换商店失败时的兜底:重点侧边栏、重进活动;max_hit 限制重试次数"
     },
     "gangshou_shop_open": {
         "recognition": "TemplateMatch",
@@ -616,7 +625,7 @@
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">遍历 4~12 级材料</font>"
         },
-        "$doc": "按 4 级到 12 级顺序遍历材料页；每页 max_hit 1，遍历完就点右上角叉号退出"
+        "$doc": "按 4 级到 12 级顺序遍历材料页;每页 max_hit 1,遍历完就点右上角叉号退出"
     },
     "gangshou_shop_tab_4": {
         "max_hit": 1,
@@ -639,7 +648,7 @@
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">切到 4 级材料</font>"
         },
-        "$doc": "切到 4 级材料页，然后尝试一键兑换（该页可能没有按钮，识别失败自动跳到下一级）"
+        "$doc": "切到 4 级材料页,然后尝试一键兑换（该页可能没有按钮,识别失败自动跳到下一级）"
     },
     "gangshou_shop_tab_5": {
         "max_hit": 1,
@@ -847,7 +856,7 @@
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击「一键兑换」</font>"
         },
-        "$doc": "底部居中的一键兑换；没有该按钮的页面识别失败，直接回到遍历下一级"
+        "$doc": "底部居中的一键兑换;没有该按钮的页面识别失败,直接回到遍历下一级"
     },
     "gangshou_shop_no_coupon": {
         "recognition": "OCR",
@@ -864,9 +873,9 @@
             "gangshou_shop_close_activity"
         ],
         "focus": {
-            "Node.Action.Starting": "<font color=\"tomato\">兑换券不足，结束兑换</font>"
+            "Node.Action.Starting": "<font color=\"tomato\">兑换券不足,结束兑换</font>"
         },
-        "$doc": "屏幕中央弹出「兑换券不足」提示时直接结束兑换：关闭兑换商店回到活动页"
+        "$doc": "屏幕中央弹出「兑换券不足」提示时直接结束兑换:关闭兑换商店回到活动页"
     },
     "gangshou_shop_continue": {
         "max_hit": 12,
@@ -900,7 +909,7 @@
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">材料遍历完成</font>"
         },
-        "$doc": "遍历完成后关闭活动页：先识别右上角红叉，识别不到就直接结束"
+        "$doc": "遍历完成后关闭活动页:先识别右上角红叉,识别不到就直接结束"
     },
     "gangshou_shop_close_activity": {
         "max_hit": 3,
@@ -939,7 +948,7 @@
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">右上角红叉关闭活动页</font>"
         },
-        "$doc": "右上角红色叉号：红色像素确认存在后点固定坐标。点一次后重新识别，红叉还在就再点一次：在兑换商店页时第一下只关商店、回到活动页，第二下才退回主界面；活动页直接进入时一下即可，最多 3 次后结束"
+        "$doc": "右上角红色叉号:红色像素确认存在后点固定坐标。点一次后重新识别,红叉还在就再点一次:在兑换商店页时第一下只关商店、回到活动页,第二下才退回主界面;活动页直接进入时一下即可,最多 3 次后结束"
     },
     "gangshou_stop": {
         "pre_delay": 0,
@@ -973,9 +982,9 @@
             "gangshou_stop"
         ],
         "focus": {
-            "Node.Action.Starting": "<font color=\"tomato\">铜币不足，结束任务</font>"
+            "Node.Action.Starting": "<font color=\"tomato\">铜币不足,结束任务</font>"
         },
-        "$doc": "结果页中央提示「很遗憾，铜币不够」时：点确定关闭结果页，再关活动页结束任务"
+        "$doc": "结果页中央提示「很遗憾,铜币不够」时:点确定关闭结果页,再关活动页结束任务"
     },
     "gangshou_buy_text": {
         "recognition": "OCR",
@@ -995,8 +1004,8 @@
             "gangshou_purchase_controller"
         ],
         "focus": {
-            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">模板没命中，改用 OCR 点击「购买」</font>"
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">模板没命中,改用 OCR 点击「购买」</font>"
         },
-        "$doc": "模板兜底：购买按钮外观变化导致模板匹配失败时，退化成 OCR 识别同一区域"
+        "$doc": "模板兜底:购买按钮外观变化导致模板匹配失败时,退化成 OCR 识别同一区域"
     }
 }
