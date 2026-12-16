@@ -66,6 +66,7 @@
         {
             "name": "冬日烟花",
             "entry": "red_envelope",
+            "description": "活动19点-22点开放",
             "group": [
                 "event"
             ]

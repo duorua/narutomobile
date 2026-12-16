@@ -4,6 +4,7 @@
         "post_delay": 0,
         "timeout": 600000,
         "next": [
+            "gangshou_find",
             "gangshou_enter_activity",
             "[JumpBack]back_main_screen"
         ],
@@ -249,7 +250,8 @@
         "post_wait_freezes": 300,
         "post_delay": 100,
         "next": [
-            "gangshou_claim_phase"
+            "gangshou_claim_phase",
+            "gangshou_click_confirm"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击「确定」</font>"
@@ -257,6 +259,14 @@
         "$doc": "识别到确定按钮才点击：识别区纵向覆盖单次结果页（y≈514）和多次结果页（y≈598）两种布局"
     },
     "gangshou_claim_phase": {
+        "recognition": "OCR",
+        "roi": [
+            15,
+            120,
+            210,
+            580
+        ],
+        "expected": "[纲钢网]手",
         "pre_delay": 0,
         "post_delay": 0,
         "timeout": 600000,
