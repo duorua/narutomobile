@@ -1,15 +1,36 @@
 """
-分辨率检查器
+任务事件监听器
 
 在任务开始时检查模拟器分辨率是否为 16:9,如果不是则停止任务并输出警告。
+收到停止事件时保存任务最近采样的识别截图。
 
 Copy from M9A
 """
 
+from dataclasses import dataclass
+from time import monotonic
+
 from maa.agent.agent_server import AgentServer
+from maa.context import Context, ContextEventSink
 from maa.event_sink import NotificationType
 from maa.tasker import Tasker, TaskerEventSink
-from utils.logger import logger
+from numpy import ndarray
+from PIL import Image
+from utils import get_format_timestamp
+from utils.logger import log_dir, logger
+
+STOP_TASK_ENTRY = "MaaTaskerPostStop"
+SCREENSHOT_SAMPLE_INTERVAL = 1.0
+
+
+@dataclass
+class _StopScreenshot:
+    last_sample: float = float("-inf")
+    image: ndarray | None = None
+
+
+_active_screenshots: dict[int, _StopScreenshot] = {}
+_latest_screenshots: dict[str, _StopScreenshot] = {}
 
 # 目标宽高比：16:9
 TARGET_RATIO = 16.0 / 9.0
@@ -63,7 +84,7 @@ class AspectRatioChecker(TaskerEventSink):
             return
 
         # 忽略停止任务事件
-        if detail.entry == "MaaTaskerPostStop":
+        if detail.entry == STOP_TASK_ENTRY:
             logger.debug("收到 PostStop 事件，跳过分辨率检查")
             return
 
@@ -108,3 +129,67 @@ class AspectRatioChecker(TaskerEventSink):
             tasker.post_stop()
         else:
             logger.debug(f"分辨率检查通过: {width}x{height} (16:9)")
+
+
+@AgentServer.tasker_sink()
+class StopScreenshotSink(TaskerEventSink):
+    """收到停止任务事件时保存现场截图。"""
+
+    def on_tasker_task(
+        self,
+        tasker: Tasker,
+        noti_type: NotificationType,
+        detail: TaskerEventSink.TaskerTaskDetail,
+    ) -> None:
+        if detail.entry != STOP_TASK_ENTRY:
+            if noti_type == NotificationType.Starting:
+                screenshot = _StopScreenshot()
+                _active_screenshots[detail.task_id] = screenshot
+                _latest_screenshots[detail.uuid] = screenshot
+            elif noti_type in (NotificationType.Succeeded, NotificationType.Failed):
+                _active_screenshots.pop(detail.task_id, None)
+            return
+
+        # 5.15.0 没有 reason。停止空任务发出通知时，客户端可能已结束，无法处理反向截图请求。
+        if noti_type != NotificationType.Starting:
+            return
+        screenshot = _latest_screenshots.pop(detail.uuid, None)
+        if screenshot is None or screenshot.image is None:
+            return
+
+        try:
+            image = screenshot.image
+            if image.ndim == 3 and image.shape[2] == 3:
+                image = image[:, :, ::-1]  # BGR 转 RGB
+
+            log_dir.mkdir(parents=True, exist_ok=True)
+            path = log_dir / f"{get_format_timestamp()}.stop.{detail.task_id}.png"
+            Image.fromarray(image).save(path)
+            logger.info(f"停止任务时保存最近采样的识别截图: {path}")
+        except Exception as e:
+            logger.warning(f"停止任务时保存截图失败 - task_id: {detail.task_id}: {e}")
+
+
+@AgentServer.context_sink()
+class StopScreenshotSampler(ContextEventSink):
+    def on_node_next_list(
+        self,
+        context: Context,
+        noti_type: NotificationType,
+        detail: ContextEventSink.NodeNextListDetail,
+    ) -> None:
+        if noti_type != NotificationType.Starting:
+            return
+        screenshot = _active_screenshots.get(detail.task_id)
+        now = monotonic()
+        if screenshot is None or now - screenshot.last_sample < SCREENSHOT_SAMPLE_INTERVAL:
+            return
+
+        # 框架已为这轮识别截图，且正在等待 Context 回调，可在此读取控制器缓存。
+        screenshot.last_sample = now
+        try:
+            image = context.tasker.controller.cached_image
+            if image.size:
+                screenshot.image = image
+        except Exception as e:
+            logger.debug(f"停止截图采样失败 - task_id: {detail.task_id}: {e}")
