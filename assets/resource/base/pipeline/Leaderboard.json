@@ -5,6 +5,7 @@
         "next": [
             "ninja_guide_returning_player",
             "ninja_guide_in_ninja_guide",
+            "[JumpBack]check_has_x",
             "[JumpBack]open_ninja_guide",
             "[JumpBack]back_main_screen_before_task"
         ],

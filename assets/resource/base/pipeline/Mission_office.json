@@ -234,6 +234,7 @@
             "mission_office_recommended_team_check",
             "[JumpBack]mission_office_recommended_team"
         ],
+        "on_error": "mission_office_get_mission",
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">使用推荐配队</font>"
         }
@@ -276,7 +277,8 @@
         "post_delay": 0,
         "next": [
             "take_mission_office_mission"
-        ]
+        ],
+        "on_error": "mission_office_get_mission"
     },
     "mission_office_3_mission": {
         "recognition": "TemplateMatch",

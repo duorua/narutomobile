@@ -21,7 +21,9 @@
         "recognition": "TemplateMatch",
         "template": "Mail/mail_done.png",
         "threshold": 0.9,
+        "pre_delay": 0,
         "action": "StopTask",
+        "post_delay": 0,
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">无邮箱奖励</font>"
         }
@@ -41,6 +43,7 @@
         ],
         "green_mask": true,
         "threshold": 0.9,
+        "pre_delay": 0,
         "action": "Click",
         "post_delay": 700,
         "next": [
@@ -62,12 +65,33 @@
         "expected": [
             "一键提取"
         ],
+        "pre_delay": 0,
         "action": "Click",
+        "post_delay": 800,
         "next": [
             "back_main_screen_and_stop"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取邮箱奖励</font>"
         }
+    },
+    "get_mail_confirm_award": {
+        "recognition": "OCR",
+        "roi": [
+            659,
+            530,
+            261,
+            111
+        ],
+        "expected": [
+            "确定"
+        ],
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 500,
+        "next": [
+            "get_mail_confirm_award",
+            "back_main_screen_and_stop"
+        ]
     }
 }

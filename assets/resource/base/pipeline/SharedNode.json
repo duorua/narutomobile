@@ -147,6 +147,7 @@
         "action": "Click"
     },
     "check_has_x": {
+        "max_hit": 35,
         "recognition": "Or",
         "any_of": [
             {
@@ -257,6 +258,8 @@
             "资源",
             "加载中"
         ],
+        "pre_delay": 0,
+        "post_delay": 300,
         "$doc": "不要增加识别百分号%,因为有卡死在0%的情况,此时报错"
     },
     "award_center_enter": {
@@ -927,7 +930,9 @@
         "post_delay": 0,
         "next": [
             "ninja_guide_in_funtion_entry",
-            "ninja_guide_find_funtion_entry"
+            "ninja_guide_find_funtion_entry",
+            "up_swipe_for_ninja_guide_find_funtion_entry_end",
+            "[JumpBack]up_swipe_for_ninja_guide_find_funtion_entry"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">找到功能入口</font>"
@@ -992,10 +997,10 @@
     "ninja_guide_returning_player": {
         "recognition": "OCR",
         "roi": [
-            0,
-            0,
-            195,
-            285
+            9,
+            125,
+            155,
+            395
         ],
         "expected": [
             "回流"
@@ -1157,7 +1162,9 @@
         "post_delay": 0,
         "next": [
             "ninja_guide_returning_player_in_funtion_entry",
-            "ninja_guide_returning_player_find_funtion_entry"
+            "ninja_guide_returning_player_find_funtion_entry",
+            "up_swipe_for_ninja_guide_returning_player_find_funtion_entry_end",
+            "[JumpBack]up_swipe_for_ninja_guide_returning_player_find_funtion_entry"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">找到功能入口</font>"

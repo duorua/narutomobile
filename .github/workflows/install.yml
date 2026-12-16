@@ -155,31 +155,6 @@ jobs:
         shell: bash
         run: |
           python3 tools/ci/setup_embed_python.py ${{ matrix.os }} ${{ matrix.arch }}
-          if [[ "${{ matrix.os }}" == "macos" ]]; then
-            EMBED_PYTHON_PATH="./install/python/bin/python3"
-            if [ -f "$EMBED_PYTHON_PATH" ]; then
-              echo "Setting execute permission for $EMBED_PYTHON_PATH"
-              chmod +x "$EMBED_PYTHON_PATH"
-            else
-              echo "Warning: Embedded Python executable not found at $EMBED_PYTHON_PATH. Skipping chmod."
-            fi
-          fi
-
-      - name: Fix permissions on unix
-        if: matrix.os != 'win'
-        shell: bash
-        run: |
-          # 修复install目录中的Python可执行文件权限
-          if [ -d "./install/python/bin" ]; then
-            echo "Setting execute permission for Python binaries..."
-            chmod +x ./install/python/bin/* 2>/dev/null || true
-          fi
-
-          # 修复所有shell脚本的权限
-          if [ -d "./install" ]; then
-            echo "Setting execute permission for shell scripts..."
-            find ./install -type f -name "*.sh" -exec chmod +x {} \; 2>/dev/null || true
-          fi
 
       - name: Install on unix
         if: matrix.os != 'win'
@@ -237,8 +212,41 @@ jobs:
         run: |
           python3 tools/ci/download_deps.py --deps-dir ./install/python/lib/python3.13/site-packages --os ${{ matrix.os }} --arch ${{ matrix.arch }}
 
+      - name: Package macOS artifact
+        if: matrix.os == 'macos'
+        shell: bash
+        run: |
+          OUT="MaaAutoNaruto-${{ matrix.os }}-${{ matrix.arch }}-${{ needs.meta.outputs.tag }}"
+          chmod +x install/python/bin/* 2>/dev/null || true
+          find install -type f -name "*.sh" -exec chmod +x {} \; 2>/dev/null || true
+          tar -czf "${OUT}.tar.gz" -C install .
+
+      - name: Verify macOS archive permissions
+        if: matrix.os == 'macos'
+        shell: bash
+        run: |
+          set -euo pipefail
+          fail=0
+          for archive in MaaAutoNaruto-macos-*.tar.gz; do
+            echo "Checking: $archive"
+            # python/bin/*目录
+            lines=$(tar -tzvzf "$archive" | awk '$NF ~ /python\/bin\// && $1 ~ /^-/ {print}') || true
+            if [ -z "$lines" ]; then
+              echo "::error::No python/bin/ files found in $archive"
+              fail=1
+              continue
+            fi
+            echo "$lines"
+            # 检查权限字符串
+            if echo "$lines" | awk '{ if (substr($1,2,3) !~ /x/) print }' | grep -q .; then
+              echo "::error::Missing execute bit on python/bin/* in $archive"
+              fail=1
+            fi
+          done
+          exit $fail
+
       - uses: actions/upload-artifact@v7
         with:
           name: MaaAutoNaruto-${{ matrix.os }}-${{ matrix.arch }}-${{ needs.meta.outputs.tag }}
-          path: "install"
+          path: ${{ matrix.os == 'macos' && 'MaaAutoNaruto-macos-*.tar.gz' || 'install' }}
           include-hidden-files: true

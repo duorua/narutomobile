@@ -51,6 +51,7 @@
                         "weekly_win_success": {
                             "next": [
                                 "weekly_win_success",
+                                "[JumpBack]battle_again",
                                 "[JumpBack]loading_page",
                                 "global_community_ban_counter"
                             ]

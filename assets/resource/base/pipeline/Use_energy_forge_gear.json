@@ -121,11 +121,73 @@
         "post_delay": 0,
         "timeout": 5000,
         "next": [
+            "use_energy_above_kage_sweep",
             "use_energy_forge_gear_in_sweep",
             "use_energy_forge_gear_to_sweep",
             "use_energy_forge_gear_advance"
         ],
         "on_error": "back_main_screen_and_stop"
+    },
+    "use_energy_above_kage_sweep": {
+        "recognition": "OCR",
+        "roi": [
+            1081,
+            516,
+            165,
+            71
+        ],
+        "expected": "超影",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 300,
+        "next": [
+            "use_energy_not_enough_sign",
+            "use_energy_above_kage_keep_sweep",
+            "use_energy_forge_gear_advance",
+            "use_energy_above_kage_sweep"
+        ]
+    },
+    "use_energy_above_kage_keep_sweep": {
+        "recognition": "OCR",
+        "roi": [
+            499,
+            229,
+            251,
+            488
+        ],
+        "expected": "继续补齐",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 300,
+        "next": [
+            "use_energy_not_enough_sign",
+            "use_energy_forge_gear_advance"
+        ]
+    },
+    "use_energy_forge_gear_enough": {
+        "recognition": "OCR",
+        "roi": [
+            664,
+            306,
+            249,
+            384
+        ],
+        "expected": "共消耗",
+        "pre_delay": 0,
+        "action": "Click",
+        "target": [
+            1170,
+            619,
+            44,
+            51
+        ],
+        "post_delay": 300,
+        "next": [
+            "use_energy_above_kage_sweep",
+            "use_energy_forge_gear_in_sweep",
+            "use_energy_forge_gear_to_sweep",
+            "use_energy_forge_gear_advance"
+        ]
     },
     "use_energy_forge_gear_to_sweep": {
         "recognition": "OCR",
@@ -274,10 +336,10 @@
     "use_energy_forge_gear_in_sweep_interface_enough": {
         "recognition": "OCR",
         "roi": [
-            419,
-            463,
-            456,
-            93
+            432,
+            382,
+            479,
+            187
         ],
         "expected": "已足够",
         "replace": [
@@ -295,10 +357,10 @@
     "use_energy_forge_gear_quit_sweep_interface": {
         "recognition": "OCR",
         "roi": [
-            419,
-            463,
-            456,
-            93
+            432,
+            382,
+            479,
+            187
         ],
         "expected": "已足够",
         "replace": [
@@ -317,6 +379,7 @@
         "next": [
             "use_energy_forge_gear_in_sweep_interface_enough",
             "use_energy_forge_gear_craft",
+            "use_energy_forge_gear_equip",
             "use_energy_forge_gear_one_key_sweep",
             "use_energy_forge_gear_quit_sweep_interface"
         ]

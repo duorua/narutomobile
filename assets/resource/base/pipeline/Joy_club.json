@@ -150,15 +150,14 @@
         ]
     },
     "joy_club_weekly_award_done": {
-        "recognition": "TemplateMatch",
+        "recognition": "OCR",
         "roi": [
             1012,
             11,
             251,
             671
         ],
-        "template": "Joy_club/done.png",
-        "method": 10001,
+        "expected": "已领取",
         "threshold": 0.9,
         "pre_delay": 0,
         "post_delay": 0,

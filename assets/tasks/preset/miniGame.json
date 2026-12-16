@@ -8,6 +8,14 @@
                     "name": "进入火影"
                 },
                 {
+                    "name": "纲手的挑战",
+                    "enabled": false
+                },
+                {
+                    "name": "限时点券签到爽",
+                    "enabled": false
+                },
+                {
                     "name": "全服ban选决斗场",
                     "enabled": false
                 },
@@ -40,11 +48,15 @@
                     "enabled": false
                 },
                 {
+                    "name": "赛事竞猜币",
+                    "enabled": false
+                },
+                {
                     "name": "山中花店",
                     "enabled": false
                 },
                 {
-                    "name": "抢红包",
+                    "name": "冬日烟花",
                     "enabled": false
                 },
                 {

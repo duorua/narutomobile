@@ -184,13 +184,14 @@
     "rebel_ninja_summon_member": {
         "recognition": "OCR",
         "roi": [
-            627,
-            406,
-            150,
-            51
+            572,
+            328,
+            283,
+            155
         ],
         "expected": [
-            "召唤成员"
+            "召唤成员",
+            "即将开始"
         ],
         "pre_delay": 0,
         "post_delay": 300,

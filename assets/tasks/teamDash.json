@@ -103,6 +103,15 @@
                                 "check_in_team_dash_sweep",
                                 "team_dash_loading"
                             ]
+                        },
+                        "team_dash_click_auto_battle": {
+                            "next": [
+                                "team_dash_battle_tips",
+                                "team_dash_in_auto_battle",
+                                "check_not_in_team_dash_sweep",
+                                "check_in_team_dash_sweep",
+                                "[JumpBack]team_dash_sweep_win"
+                            ]
                         }
                     }
                 }

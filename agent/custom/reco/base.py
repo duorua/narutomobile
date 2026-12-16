@@ -487,44 +487,156 @@ class InitBuyEnergyCount(CustomRecognition):
         return CustomRecognition.AnalyzeResult(box=Rect(0, 0, 1, 1), detail={"value": value})
 
 
+@AgentServer.custom_recognition("CheckBuyEnergyPrice")
+class CheckBuyEnergyPrice(CustomRecognition):
+    """
+    检测购买体力单次所需金币,超过设定上限或识别异常时通过(触发停止购买)
+    """
+
+    GOLD_COST_ROI = [555, 465, 85, 45]
+    MIN_OCR_SCORE = 0.85
+
+    def analyze(self, context: Context, argv: CustomRecognition.AnalyzeArg) -> CustomRecognition.AnalyzeResult:
+        try:
+            param = json.loads(argv.custom_recognition_param or "{}")
+            max_price = int(param.get("max_price", "40"))
+        except (TypeError, ValueError, json.JSONDecodeError):
+            logger.warning(f"单次金币上限参数无效:{argv.custom_recognition_param!r},任务停止")
+            return CustomRecognition.AnalyzeResult(box=Rect(0, 0, 1, 1), detail={})
+
+        if max_price <= 0:
+            logger.warning(f"单次金币上限配置无效({max_price}),任务停止")
+            return CustomRecognition.AnalyzeResult(box=Rect(0, 0, 1, 1), detail={"max_price": max_price})
+
+        reco_detail = context.run_recognition(
+            "GetTextWithNumers",
+            argv.image,
+            {"GetTextWithNumers": {"roi": self.GOLD_COST_ROI}},
+        )
+        if reco_detail is None or not reco_detail.hit or reco_detail.best_result is None:
+            logger.warning("未识别到购买体力所需金币,出于安全考虑停止购买")
+            return CustomRecognition.AnalyzeResult(box=Rect(0, 0, 1, 1), detail={})
+
+        source_text = str(reco_detail.best_result.text).strip()
+        score = float(getattr(reco_detail.best_result, "score", 0.0))
+        if score < self.MIN_OCR_SCORE:
+            logger.warning(f"购买体力金币识别置信度过低({score:.3f},文本:{source_text!r}),任务停止")
+            return CustomRecognition.AnalyzeResult(
+                box=Rect(0, 0, 1, 1),
+                detail={"text": source_text, "score": score},
+            )
+
+        nums = re.findall(r"\d+", source_text, re.ASCII)
+        if len(nums) != 1:
+            logger.warning(f"购买体力金币文本异常({source_text!r}),任务停止")
+            return CustomRecognition.AnalyzeResult(box=Rect(0, 0, 1, 1), detail={"text": source_text})
+
+        price = int(nums[0])
+        if price < 10 or price > 1000 or price % 10 != 0:
+            logger.warning(f"购买体力金币识别值异常({price},文本:{source_text!r}),任务停止")
+            return CustomRecognition.AnalyzeResult(box=Rect(0, 0, 1, 1), detail={"price": price})
+
+        if price > max_price:
+            logger.info(f"当前单次购买体力需 {price} 金币,超过设定上限 {max_price} 金币,任务停止")
+            return CustomRecognition.AnalyzeResult(
+                box=Rect(0, 0, 1, 1),
+                detail={"price": price, "max_price": max_price},
+            )
+
+        logger.debug(f"购买体力金币检查通过:当前单价 {price} <= 设定上限 {max_price}")
+        return CustomRecognition.AnalyzeResult(box=None, detail={"price": price, "max_price": max_price})
+
+
 @AgentServer.custom_recognition("CheckBuyEnergyCount")
 class CheckBuyEnergyCount(CustomRecognition):
     """
-    检测购买体力次数,第一次识别次数-目前识别次数>=传入次数则通过
+    检测购买体力次数是否达到停止条件:
+    - mode=delta(默认): 第一次识别剩余次数 - 当前剩余次数 >= count 时通过
+    - mode=min_remain: 当前剩余次数 <= min_remain 时通过
+    - mode=price_only: 仅当剩余次数为 0 或识别异常时通过(由 CheckBuyEnergyPrice 控制停止)
     """
 
+    REMAIN_COUNT_ROI = [637, 379, 120, 56]
     start_count = -1
 
     def analyze(self, context: Context, argv: CustomRecognition.AnalyzeArg) -> CustomRecognition.AnalyzeResult:
-        roi = [637, 379, 120, 56]
-        param = json.loads(argv.custom_recognition_param)
-        count = int(param.get("count", "1"))
-        if self.start_count == -1:
-            logger.info("出错,未初始化")
+        try:
+            param = json.loads(argv.custom_recognition_param or "{}")
+        except (TypeError, json.JSONDecodeError):
+            logger.warning(f"购买体力参数解析失败:{argv.custom_recognition_param!r},任务停止")
             return CustomRecognition.AnalyzeResult(box=Rect(0, 0, 1, 1), detail={})
 
-        value, _ = get_digit_count(context, argv.image, roi)
+        mode = str(param.get("mode", "delta"))
+
+        value, _ = get_digit_count(context, argv.image, self.REMAIN_COUNT_ROI)
         if value is None:
             logger.info("识别数字出错,任务停止")
             return CustomRecognition.AnalyzeResult(box=Rect(0, 0, 1, 1), detail={})
 
         now_count = value
-        sum_count = self.start_count - now_count
-
-        if sum_count < 0:
-            logger.info("识别值大于初始值,识别出错,任务停止")
+        if not (0 <= now_count <= 30):
+            logger.warning(f"识别剩余购买次数异常({now_count}),任务停止")
             return CustomRecognition.AnalyzeResult(box=Rect(0, 0, 1, 1), detail={"now_count": now_count})
 
-        if sum_count >= count:
-            logger.info(
-                f"达到设定值{count},累计值:{sum_count},初始值{self.start_count},识别值{now_count}"  # noqa: E501
+        if now_count == 0:
+            logger.info("今日购买体力剩余次数为 0,任务停止")
+            return CustomRecognition.AnalyzeResult(box=Rect(0, 0, 1, 1), detail={"now_count": now_count})
+
+        if mode == "price_only":
+            logger.debug(f"仅按金币上限模式,当前剩余次数:{now_count}")
+            return CustomRecognition.AnalyzeResult(box=None, detail={"now_count": now_count})
+
+        if mode == "min_remain":
+            try:
+                min_remain = int(param.get("min_remain", "20"))
+            except (TypeError, ValueError):
+                logger.warning(f"最低剩余购买次数参数无效:{param.get('min_remain')!r},任务停止")
+                return CustomRecognition.AnalyzeResult(box=Rect(0, 0, 1, 1), detail={"now_count": now_count})
+
+            if not (0 <= min_remain <= 30):
+                logger.warning(f"最低剩余购买次数超出范围({min_remain}),任务停止")
+                return CustomRecognition.AnalyzeResult(box=Rect(0, 0, 1, 1), detail={"now_count": now_count})
+
+            if now_count <= min_remain:
+                logger.info(f"剩余购买次数 {now_count} 已达到设定下限 {min_remain},任务停止")
+                return CustomRecognition.AnalyzeResult(
+                    box=Rect(0, 0, 1, 1),
+                    detail={"now_count": now_count, "min_remain": min_remain},
+                )
+
+            logger.debug(f"剩余次数下限模式:当前剩余:{now_count},设定下限:{min_remain}")
+            return CustomRecognition.AnalyzeResult(box=None, detail={"now_count": now_count})
+
+        if mode == "delta":
+            try:
+                count = int(param.get("count", "1"))
+            except (TypeError, ValueError):
+                logger.warning(f"购买次数参数无效:{param.get('count')!r},任务停止")
+                return CustomRecognition.AnalyzeResult(box=Rect(0, 0, 1, 1), detail={"now_count": now_count})
+
+            if self.start_count == -1:
+                logger.info("出错,未初始化")
+                return CustomRecognition.AnalyzeResult(box=Rect(0, 0, 1, 1), detail={})
+
+            sum_count = self.start_count - now_count
+
+            if sum_count < 0:
+                logger.info("识别值大于初始值,识别出错,任务停止")
+                return CustomRecognition.AnalyzeResult(box=Rect(0, 0, 1, 1), detail={"now_count": now_count})
+
+            if sum_count >= count:
+                logger.info(
+                    f"达到设定值{count},累计值:{sum_count},初始值{self.start_count},识别值{now_count}"  # noqa: E501
+                )
+                return CustomRecognition.AnalyzeResult(box=Rect(0, 0, 1, 1), detail={"now_count": now_count})
+
+            logger.debug(
+                f"购买体力计数器状态:设定值:{count} 累计值:{sum_count},初始值{self.start_count},识别值{now_count}"  # noqa: E501
             )
-            return CustomRecognition.AnalyzeResult(box=Rect(0, 0, 1, 1), detail={"now_count": now_count})
+            return CustomRecognition.AnalyzeResult(box=None, detail={})
 
-        logger.debug(
-            f"购买体力计数器状态:设定值:{count} 累计值:{sum_count},初始值{self.start_count},识别值{now_count}"  # noqa: E501
-        )
-        return CustomRecognition.AnalyzeResult(box=None, detail={})
+        logger.warning(f"未知购买体力模式:{mode!r},任务停止")
+        return CustomRecognition.AnalyzeResult(box=Rect(0, 0, 1, 1), detail={"mode": mode})
 
 
 @AgentServer.custom_recognition("SwitchAccountFindTargetArea")

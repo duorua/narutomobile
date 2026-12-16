@@ -47,6 +47,7 @@
                         },
                         "secret_realm": {
                             "next": [
+                                "secret_realm_fight",
                                 "secret_realm_in_center_enter",
                                 "[JumpBack]award_center_enter",
                                 "[JumpBack]back_main_screen_before_task"
