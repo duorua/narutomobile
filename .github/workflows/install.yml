@@ -1,8 +1,8 @@
 name: install
 
 env:
-  MFAA_VERSION: v2.16.5-beta.2
-  MAA_FRAMEWORK_VERSION: v5.15.0
+  MFAA_VERSION: v2.16.6
+  MAA_FRAMEWORK_VERSION: v6.0.0
 
 on:
   push:

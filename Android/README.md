@@ -8,8 +8,9 @@
 ```bash
 git submodule update --init Android/MaaFwApp
 python tools/prepare_android_pi.py
-python Android/MaaFwApp/scripts/setup_maa_framework.py --abi arm64-v8a --tag v5.15.0
+python Android/MaaFwApp/scripts/setup_maa_framework.py --abi arm64-v8a --tag v6.0.0
 python Android/MaaFwApp/scripts/build_agent_bundle.py --out Android/agent-dist \
+    --core-tag 3.13.15-maafw6.0.0 \
     --requirements requirements.txt \
     --exclude ruff --exclude pillow --exclude win32-setctime --exclude colorama --exclude jeepney \
     --require pillow==11.0.0 --extra-index-url https://chaquo.com/pypi-13.1/
@@ -37,7 +38,7 @@ python tools/prepare_android_pi.py
 # 正式包：本地 release 默认支持 arm64-v8a + x86_64；发版 CI 只产出 arm64-v8a 的 APK
 # 本地只打单架构时，在 local.properties 里写 build.releaseAbi=<abi>，
 # 并把 MaaFramework / agent 也只铺该 ABI（--abi <abi>）
-python Android/MaaFwApp/scripts/setup_maa_framework.py --tag v5.15.0
+python Android/MaaFwApp/scripts/setup_maa_framework.py --tag v6.0.0
 ./Android/MaaFwApp/gradlew.bat -p Android/MaaFwApp :app:assembleRelease
 ```
 

@@ -1,7 +1,7 @@
 from maa.agent.agent_server import AgentServer
 from maa.context import Context
 from maa.custom_recognition import CustomRecognition
-from maa.pipeline import JRecognitionType, JOCR
+from maa.pipeline import JOCR, JRecognitionType
 from utils.logger import logger
 
 
@@ -16,7 +16,7 @@ class FindToChallenge(CustomRecognition):
         context: Context,
         argv: CustomRecognition.AnalyzeArg,
     ) -> CustomRecognition.AnalyzeResult:
-        roi = [41, 478, 640, 242]
+        roi = (41, 478, 640, 242)
         tasks = [
             "今日角斗场胜利",
             "绑定手机号",
@@ -66,7 +66,7 @@ class FindToChallenge(CustomRecognition):
     ) -> CustomRecognition.AnalyzeResult:
         # 保留原来的列表 ROI，并向上下各扩展 15 像素作为按钮识别区域。
         list_roi = [524, 458, 164, 262]
-        target_roi = [list_roi[0], list_roi[1] - 15, list_roi[2], list_roi[3] + 30]
+        target_roi = (list_roi[0], list_roi[1] - 15, list_roi[2], list_roi[3] + 30)
         detail = context.run_recognition_direct(
             JRecognitionType.OCR,
             JOCR(roi=target_roi),
