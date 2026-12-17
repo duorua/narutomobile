@@ -13,7 +13,7 @@
         "resource/announcement/4.加入我们.md",
         "resource/Changelog.md"
     ],
-    "description": "本软件开源免费,受AGPL v3协议保护。",
+    "description": "本软件开源免费,受AGPL v3协议保护.",
     "controller": [
         {
             "name": "连接模拟器",
