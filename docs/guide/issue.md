@@ -27,6 +27,8 @@
 4. 当然,也可以开一个[issue](https://github.com/duorua/narutomobile/issues?q=sort%3Aupdated-desc+is%3Aissue+is%3Aopen)
 issue中上传文件可能有大小限制,此时开启日志导出分卷,上传所有的日志压缩包分卷
 
+5. 如果需要没有报任务错误,或者需要看识别情况.请开启调试模式复现再导出.调试模式在设置->运行设置->开启三个(用于调试)选项.注意调试完成后关闭,防止正常运行产生大量图片.
+
 > [!TIP]
 >
 > 导出的日志文件包含windows用户的路径（类似`C:/Users/用户名/AppData/Local/...`），如果你的用户名使用了真名，请考虑自行进行打码操作。
