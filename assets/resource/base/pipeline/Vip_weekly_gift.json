@@ -28,12 +28,12 @@
     "vip_weekly_gift_main_v0": {
         "recognition": "OCR",
         "roi": [
-            260,
+            285,
             42,
-            120,
+            95,
             50
         ],
-        "expected": "^V0$",
+        "expected": "(^|\\s)V0$",
         "replace": [
             [
                 "v",
@@ -56,15 +56,15 @@
         }
     },
     "vip_weekly_gift_open": {
-        "max_hit": 5,
+        "max_hit": 3,
         "recognition": "OCR",
         "roi": [
-            260,
+            285,
             42,
-            120,
+            95,
             50
         ],
-        "expected": "^V([1-9]|1[0-5])$",
+        "expected": "(^|\\s)V([1-9]|1[0-5])$",
         "replace": [
             [
                 "v",
@@ -89,13 +89,73 @@
         ],
         "pre_delay": 0,
         "action": "Click",
-        "post_wait_freezes": 300,
-        "post_delay": 200,
+        "post_wait_freezes": 400,
+        "post_delay": 400,
+        "timeout": 6000,
+        "next": [
+            "vip_weekly_gift_in_recharge"
+        ],
+        "on_error": [
+            "vip_weekly_gift_open_retry"
+        ]
+    },
+    "vip_weekly_gift_open_retry": {
+        "max_hit": 2,
+        "recognition": "OCR",
+        "roi": [
+            285,
+            42,
+            95,
+            50
+        ],
+        "expected": "(^|\\s)V([1-9]|1[0-5])$",
+        "replace": [
+            [
+                "v",
+                "V"
+            ],
+            [
+                "l",
+                "1"
+            ],
+            [
+                "I",
+                "1"
+            ],
+            [
+                "o",
+                "0"
+            ],
+            [
+                "O",
+                "0"
+            ]
+        ],
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": 400,
+        "post_delay": 400,
+        "timeout": 6000,
+        "next": [
+            "vip_weekly_gift_in_recharge"
+        ],
+        "on_error": "back_main_screen_and_stop"
+    },
+    "vip_weekly_gift_in_recharge": {
+        "recognition": "OCR",
+        "roi": [
+            75,
+            25,
+            200,
+            125
+        ],
+        "expected": "充值",
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "vip_weekly_gift_page_v0",
             "vip_weekly_gift_open_popup",
-            "[JumpBack]vip_weekly_gift_switch_tab",
-            "vip_weekly_gift_in_main"
+            "[JumpBack]vip_weekly_gift_switch_tab"
         ],
         "on_error": "back_main_screen_and_stop"
     },
@@ -161,24 +221,27 @@
         "post_delay": 200
     },
     "vip_weekly_gift_open_popup": {
-        "max_hit": 5,
+        "max_hit": 3,
         "recognition": "OCR",
         "roi": [
-            220,
+            235,
             520,
-            180,
-            80
+            150,
+            85
         ],
         "expected": "每周福利",
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 300,
-        "post_delay": 200,
+        "post_delay": 300,
+        "timeout": 5000,
         "next": [
-            "vip_weekly_gift_in_popup",
-            "vip_weekly_gift_open_popup"
+            "vip_weekly_gift_in_popup"
         ],
-        "on_error": "back_main_screen_and_stop"
+        "on_error": [
+            "vip_weekly_gift_close_page",
+            "back_main_screen_and_stop"
+        ]
     },
     "vip_weekly_gift_in_popup": {
         "recognition": "OCR",
@@ -226,7 +289,7 @@
         "post_delay": 0,
         "next": [
             "vip_weekly_gift_close_popup",
-            "vip_weekly_gift_close_page",
+            "vip_weekly_gift_popup_closed",
             "back_main_screen_and_stop"
         ],
         "focus": {
@@ -260,13 +323,12 @@
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 400,
-        "post_delay": 200,
+        "post_delay": 300,
         "next": [
             "[JumpBack]direct_hit_quit",
             "vip_weekly_gift_claimed_done",
             "vip_weekly_gift_claim",
-            "vip_weekly_gift_close_popup",
-            "vip_weekly_gift_close_page",
+            "vip_weekly_gift_popup_closed",
             "back_main_screen_and_stop"
         ],
         "focus": {
@@ -296,7 +358,7 @@
         "post_delay": 0,
         "next": [
             "vip_weekly_gift_close_popup",
-            "vip_weekly_gift_close_page",
+            "vip_weekly_gift_popup_closed",
             "back_main_screen_and_stop"
         ],
         "focus": {
@@ -322,10 +384,28 @@
             80
         ],
         "post_wait_freezes": 300,
-        "post_delay": 100,
+        "post_delay": 200,
+        "next": [
+            "vip_weekly_gift_popup_closed",
+            "vip_weekly_gift_close_popup",
+            "back_main_screen_and_stop"
+        ]
+    },
+    "vip_weekly_gift_popup_closed": {
+        "recognition": "OCR",
+        "roi": [
+            490,
+            45,
+            300,
+            70
+        ],
+        "expected": "每周礼包",
+        "inverse": true,
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "vip_weekly_gift_close_page",
-            "vip_weekly_gift_close_popup",
+            "check_main_screen_and_stop",
             "back_main_screen_and_stop"
         ]
     },
@@ -342,8 +422,8 @@
         "threshold": 0.8,
         "pre_delay": 0,
         "action": "Click",
-        "post_wait_freezes": 300,
-        "post_delay": 100,
+        "post_wait_freezes": 400,
+        "post_delay": 200,
         "next": [
             "check_main_screen_and_stop",
             "vip_weekly_gift_close_page",
