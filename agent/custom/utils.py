@@ -304,7 +304,7 @@ def get_digit_count(context: Context, image: ndarray, roi: list[int], default=No
     :param roi: 识别区域 [x, y, w, h]
     :return: tuple[int, str] (识别到的数字, 识别到的文本)
     """
-    # 调用custom_ocr
+    # 调用GetTextWithNumers
     reco_detail = context.run_recognition(
         "GetTextWithNumers",
         image,

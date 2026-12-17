@@ -39,7 +39,9 @@ def _wait_gone(context, node, card_roi, threshold, x, y, timeout=1.2):
     return False
 
 
-def _flip(context, node, count_roi, card_roi, threshold, budget, max_click, label, cost_of=None, stop_when_unknown=False):
+def _flip(
+    context, node, count_roi, card_roi, threshold, budget, max_click, label, cost_of=None, stop_when_unknown=False
+):
     start = time.monotonic()
     clicked = []
 
@@ -56,9 +58,9 @@ def _flip(context, node, count_roi, card_roi, threshold, budget, max_click, labe
             break
         if remain is None:
             if stop_when_unknown:
-                logger.warn(f"{label}数量没读出来（原文 {raw}），停止翻牌")
+                logger.warning(f"{label}数量没读出来（原文 {raw}），停止翻牌")
                 break
-            logger.warn(f"{label}数量没读出来（原文 {raw}），按卡面继续翻")
+            logger.warning(f"{label}数量没读出来（原文 {raw}），按卡面继续翻")
 
         if cost_of is not None and remain is not None:
             cost = cost_of(len(clicked))
@@ -71,11 +73,7 @@ def _flip(context, node, count_roi, card_roi, threshold, budget, max_click, labe
             image,
             {node: {"roi": card_roi, "threshold": threshold}},
         )
-        candidates = [
-            (score, cx, cy)
-            for score, cx, cy in _centers(reco)
-            if not _near(clicked, cx, cy, tol=50)
-        ]
+        candidates = [(score, cx, cy) for score, cx, cy in _centers(reco) if not _near(clicked, cx, cy, tol=50)]
         if not candidates:
             logger.info(f"没有可翻的{label}（剩余 {remain}）")
             break
@@ -87,7 +85,7 @@ def _flip(context, node, count_roi, card_roi, threshold, budget, max_click, labe
         logger.info(f"{label}翻牌第 {len(clicked)} 次：点击 ({x}, {y})，分数 {score:.2f}，计数 {remain}")
 
         if not _wait_gone(context, node, card_roi, threshold, x, y, timeout=min(1.2, max(left, 0.3))):
-            logger.warn(f"{label}第 {len(clicked)} 次点击后该位置仍是卡背，可能这一下没生效")
+            logger.warning(f"{label}第 {len(clicked)} 次点击后该位置仍是卡背，可能这一下没生效")
 
     logger.info(f"{label}翻牌结束：点击 {len(clicked)} 次，用时 {time.monotonic() - start:.1f} 秒")
     return clicked
@@ -97,7 +95,7 @@ def _flip(context, node, count_roi, card_roi, threshold, budget, max_click, labe
 class GearCardFlip(CustomAction):
     """秘境结算翻牌页：翻蓝色忍具卡，第 n 次消耗 n 张忍具翻牌券，卡位由模板匹配动态定位。"""
 
-    count_roi = [499, 602, 64, 32]
+    count_roi = [491, 499, 83, 204]
     card_roi = [0, 0, 1280, 560]
     threshold = [0.9]
     node = "secret_realm_gear_card"
