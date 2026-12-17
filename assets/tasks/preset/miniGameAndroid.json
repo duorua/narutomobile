@@ -44,6 +44,10 @@
                     "enabled": false
                 },
                 {
+                    "name": "冠军送礼",
+                    "enabled": false
+                },
+                {
                     "name": "赛事竞猜币",
                     "enabled": false
                 },

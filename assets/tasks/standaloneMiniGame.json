@@ -48,7 +48,7 @@
         },
         {
             "name": "冠军送礼",
-            "entry": "betting_coin",
+            "entry": "champion_gift",
             "group": [
                 "event"
             ],

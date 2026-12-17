@@ -820,7 +820,7 @@
                         },
                         "ninja_guide_to_funtion_entry": {
                             "next": [
-                                "betting_coin_to_event_center",
+                                "champion_gift_to_event_center",
                                 "ninja_guide_to_funtion_entry"
                             ]
                         },
@@ -836,7 +836,7 @@
                         },
                         "ninja_guide_returning_player_to_funtion_entry": {
                             "next": [
-                                "betting_coin_to_event_center",
+                                "champion_gift_to_event_center",
                                 "ninja_guide_returning_player_to_funtion_entry"
                             ]
                         }
