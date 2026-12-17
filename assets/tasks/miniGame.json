@@ -117,7 +117,7 @@
                     ],
                     "pipeline_override": {
                         "mini_game": {
-                            "next": "betting_coin"
+                            "next": "champion_gift"
                         }
                     }
                 },
