@@ -106,6 +106,8 @@ jobs:
             --abi "${{ matrix.abi }}" \
             --requirements requirements.txt \
             --exclude ruff --exclude pillow --exclude opencv-python --exclude win32-setctime --exclude colorama --exclude jeepney \
+            --exclude pytest --exclude iniconfig --exclude pluggy --exclude pygments --exclude packaging \
+            --exclude pyright --exclude nodeenv \
             --require pillow==11.0.0 --extra-index-url https://chaquo.com/pypi-13.1/
 
       - name: Decode keystore
