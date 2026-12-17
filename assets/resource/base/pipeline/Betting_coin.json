@@ -440,7 +440,7 @@
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
-            "back_main_screen_and_stop"
+            "betting_coin_to_betting_coin"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">对应赛事已结算</font>"
