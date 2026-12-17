@@ -93,11 +93,11 @@ def _flip(context, node, count_roi, card_roi, threshold, budget, max_click, labe
     return clicked
 
 
-@AgentServer.custom_action("LuckyCardFlip")
-class LuckyCardFlip(CustomAction):
-    """秘境结算翻牌页：按底部红卡计数逐张翻红卡，卡位由模板匹配动态定位。"""
+@AgentServer.custom_action("GearCardFlip")
+class GearCardFlip(CustomAction):
+    """秘境结算翻牌页：翻蓝色忍具卡，第 n 次消耗 n 张忍具翻牌券，卡位由模板匹配动态定位。"""
 
-    count_roi = [624, 602, 62, 32]
+    count_roi = [499, 602, 64, 32]
     card_roi = [0, 0, 1280, 560]
     threshold = [0.9]
     node = "secret_realm_gear_card"
@@ -110,18 +110,20 @@ class LuckyCardFlip(CustomAction):
             count_roi=param.get("count_roi", self.count_roi),
             card_roi=list(param.get("card_roi", self.card_roi)),
             threshold=param.get("threshold", self.threshold),
-            budget=float(param.get("budget_ms", 10000)) / 1000,
+            budget=float(param.get("budget_ms", 7000)) / 1000,
             max_click=int(param.get("max_click", 4)),
-            label="红卡",
+            label="忍具卡",
+            cost_of=lambda done: done + 1,
+            stop_when_unknown=True,
         )
         return CustomAction.RunResult(success=True)
 
 
-@AgentServer.custom_action("BlueCardFlip")
-class BlueCardFlip(CustomAction):
-    """秘境结算翻牌页：翻蓝色卡牌，第 n 次消耗 n 张，卡位动态定位。"""
+@AgentServer.custom_action("AccessoryCardFlip")
+class AccessoryCardFlip(CustomAction):
+    """秘境结算翻牌页：翻红色饰品卡，按剩余饰品翻牌券数量逐张翻，卡位动态定位。"""
 
-    count_roi = [499, 602, 64, 32]
+    count_roi = [624, 602, 62, 32]
     card_roi = [0, 0, 1280, 560]
     threshold = [0.9]
     node = "secret_realm_flip_has_accessory_card"
@@ -134,10 +136,8 @@ class BlueCardFlip(CustomAction):
             count_roi=param.get("count_roi", self.count_roi),
             card_roi=list(param.get("card_roi", self.card_roi)),
             threshold=param.get("threshold", self.threshold),
-            budget=float(param.get("budget_ms", 7000)) / 1000,
+            budget=float(param.get("budget_ms", 10000)) / 1000,
             max_click=int(param.get("max_click", 4)),
-            label="蓝卡",
-            cost_of=lambda done: done + 1,
-            stop_when_unknown=True,
+            label="饰品卡",
         )
         return CustomAction.RunResult(success=True)
