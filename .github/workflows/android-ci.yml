@@ -56,12 +56,8 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-          cache: gradle
-          cache-dependency-path: |
-            Android/MaaFwApp/gradle/wrapper/gradle-wrapper.properties
-            Android/MaaFwApp/**/*.gradle
-            Android/MaaFwApp/**/*.gradle.kts
-            Android/MaaFwApp/gradle/libs.versions.toml
+
+      - uses: gradle/actions/setup-gradle@v6
 
       - uses: android-actions/setup-android@v4
         with:
@@ -111,13 +107,12 @@ jobs:
 
       - name: Assemble debug APK
         working-directory: Android/MaaFwApp
-        env:
-          GRADLE_OPTS: >-
-            -Dorg.gradle.internal.repository.max.tentatives=6
-            -Dorg.gradle.internal.repository.initial.backoff=5000
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon --build-cache :app:assembleDebug
+          ./gradlew --no-daemon \
+            -Dorg.gradle.internal.repository.max.tentatives=6 \
+            -Dorg.gradle.internal.repository.initial.backoff=1000 \
+            :app:assembleDebug
 
       - name: Rename debug APK
         working-directory: Android/MaaFwApp

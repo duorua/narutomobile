@@ -59,12 +59,8 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-          cache: gradle
-          cache-dependency-path: |
-            Android/MaaFwApp/gradle/wrapper/gradle-wrapper.properties
-            Android/MaaFwApp/**/*.gradle
-            Android/MaaFwApp/**/*.gradle.kts
-            Android/MaaFwApp/gradle/libs.versions.toml
+
+      - uses: gradle/actions/setup-gradle@v6
 
       - uses: android-actions/setup-android@v4
         with:
@@ -131,15 +127,15 @@ jobs:
       - name: Assemble release APK (${{ matrix.abi }})
         working-directory: Android/MaaFwApp
         env:
-          GRADLE_OPTS: >-
-            -Dorg.gradle.internal.repository.max.tentatives=6
-            -Dorg.gradle.internal.repository.initial.backoff=5000
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon --build-cache :app:assembleRelease
+          ./gradlew --no-daemon \
+            -Dorg.gradle.internal.repository.max.tentatives=6 \
+            -Dorg.gradle.internal.repository.initial.backoff=1000 \
+            :app:assembleRelease
 
       - name: Rename release APK
         working-directory: Android/MaaFwApp
