@@ -2,10 +2,8 @@ import json
 import os
 import re
 import subprocess
-import sys
 from glob import glob
 from pathlib import Path
-
 
 MUMU_MANAGER_PATTERNS = [
     r"%ProgramFiles%\Netease\MuMuPlayer-*\shell\MuMuManager.exe",
@@ -285,7 +283,7 @@ def locate_pipeline() -> Path | None:
                 return existing[int(raw)]
             print("请输入有效编号或 m")
 
-    print(f"候选路径都不存在:")
+    print("候选路径都不存在:")
     for p in PIPELINE_CANDIDATES:
         print(f"    {p}")
     return _ask_path("请输入 pipeline 文件完整路径 (留空取消): ")
@@ -425,7 +423,7 @@ def configure_replay(pipeline: Path, mumu_manager: Path, manual_mmor: Path | Non
     print("\n将写入 custom_action_param:")
     print(json.dumps(custom_param, ensure_ascii=False, indent=2))
 
-    with open(pipeline, "r", encoding="utf-8") as f:
+    with open(pipeline, encoding="utf-8") as f:
         data = json.load(f)
 
     node = data.get(REPLAY_NODE_NAME)
@@ -505,7 +503,7 @@ def main() -> None:
                 pipeline = locate_pipeline()
                 if pipeline is None:
                     continue
-            with open(pipeline, "r", encoding="utf-8") as f:
+            with open(pipeline, encoding="utf-8") as f:
                 data = json.load(f)
             node = data.get(REPLAY_NODE_NAME)
             print(json.dumps(node, ensure_ascii=False, indent=2) if node else "节点不存在")

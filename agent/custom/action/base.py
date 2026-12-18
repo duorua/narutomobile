@@ -711,7 +711,7 @@ class ReplayMMOR(CustomAction):
 
         mumu_path = Path(adb_path).parent.parent
 
-        with open(path, "r", encoding="utf-8") as f:
+        with open(path, encoding="utf-8") as f:
             data = json.load(f)
 
         # 从 .mmor 的 info 读取分辨率和包名
