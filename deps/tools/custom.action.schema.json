@@ -15,7 +15,8 @@
                 "ShopSwipeBack",
                 "SecondaryPasswordAction",
                 "ClickWithConsent",
-                "SecondaryPasswordClear"
+                "SecondaryPasswordClear",
+                "ReplayMMOR"
             ]
         },
         "custom_action_param": {

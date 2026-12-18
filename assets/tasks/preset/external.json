@@ -4,13 +4,20 @@
             "name": "游戏外任务",
             "task": [
                 {
-                    "name": "Debug"
+                    "name": "Debug",
+                    "enabled": false
                 },
                 {
-                    "name": "右键我"
+                    "name": "右键我",
+                    "enabled": false
                 },
                 {
-                    "name": "日志文件清理"
+                    "name": "运行操作录制",
+                    "enabled": false
+                },
+                {
+                    "name": "日志文件清理",
+                    "enabled": false
                 }
             ]
         }

@@ -1,7 +1,8 @@
+import ctypes
 import json
 import sys
 from pathlib import Path
-from time import sleep
+from time import monotonic, sleep
 
 from maa.agent.agent_server import AgentServer, TaskDetail
 from maa.context import Context
@@ -581,3 +582,193 @@ class SecondaryPasswordClear(CustomAction):
             logger.info("SecondaryPasswordClear: 日志中未发现密码字符串, 无需脱敏")
 
         return CustomAction.RunResult(success=not has_error)
+
+
+class _MumuIPC:
+    """MuMu IPC 封装，使用多指 finger_touch_down / finger_touch_up 接口。"""
+
+    def __init__(self, mumu_path: str, instance_index: int, package: bytes):
+        dll_path = Path(mumu_path) / "shell" / "sdk" / "external_renderer_ipc.dll"
+        if not dll_path.exists():
+            raise RuntimeError(f"DLL 不存在: {dll_path}")
+
+        self.lib = ctypes.CDLL(str(dll_path))
+
+        self.lib.nemu_connect.argtypes = [ctypes.c_wchar_p, ctypes.c_int]
+        self.lib.nemu_connect.restype = ctypes.c_int
+
+        self.lib.nemu_get_display_id.argtypes = [
+            ctypes.c_int,
+            ctypes.c_char_p,
+            ctypes.c_int,
+        ]
+        self.lib.nemu_get_display_id.restype = ctypes.c_int
+
+        # 多指接口 finger_touch_down / finger_touch_up
+        self.lib.nemu_input_event_finger_touch_down.argtypes = [
+            ctypes.c_int,  # handle
+            ctypes.c_int,  # display_id
+            ctypes.c_int,  # finger_id (1-based)
+            ctypes.c_int,  # x
+            ctypes.c_int,  # y
+        ]
+        self.lib.nemu_input_event_finger_touch_down.restype = ctypes.c_int
+
+        self.lib.nemu_input_event_finger_touch_up.argtypes = [
+            ctypes.c_int,  # handle
+            ctypes.c_int,  # display_id
+            ctypes.c_int,  # finger_id (1-based)
+        ]
+        self.lib.nemu_input_event_finger_touch_up.restype = ctypes.c_int
+
+        self.handle = self.lib.nemu_connect(mumu_path, instance_index)
+        if self.handle == 0:
+            raise RuntimeError(f"nemu_connect 失败: mumu_path={mumu_path}, instance_index={instance_index}")
+
+        self.display_id = self.lib.nemu_get_display_id(self.handle, package, 0)
+        if self.display_id < 0:
+            raise RuntimeError(f"nemu_get_display_id 失败: package={package!r}")
+
+    def down(self, finger_id: int, x: int, y: int) -> int:
+        return self.lib.nemu_input_event_finger_touch_down(self.handle, self.display_id, finger_id, x, y)
+
+    def up(self, finger_id: int) -> int:
+        return self.lib.nemu_input_event_finger_touch_up(self.handle, self.display_id, finger_id)
+
+    def release_all(self) -> None:
+        """抬起 finger_id 1-11,清理残留。"""
+        for fid in range(1, 11):
+            try:
+                self.up(fid)
+            except Exception:
+                pass
+
+
+# .mmor 坐标映射默认边界(这是测试时候的近似值,可能没那么准)
+_MMOR_A_TOP, _MMOR_A_BOTTOM = 0.55, 0.0
+_MMOR_B_LEFT, _MMOR_B_RIGHT = 0.0, 1.75
+
+
+def _mmor_convert(a: float, b: float, screen_w: int, screen_h: int) -> tuple[int, int]:
+    """press_rel:(a,b) → 像素坐标 (x,y)。"""
+    nx = (b - _MMOR_B_LEFT) / (_MMOR_B_RIGHT - _MMOR_B_LEFT) * screen_w
+    ny = (a - _MMOR_A_TOP) / (_MMOR_A_BOTTOM - _MMOR_A_TOP) * screen_h
+    return int(round(nx)), int(round(ny))
+
+
+def _build_timeline(actions: list, screen_w: int, screen_h: int):
+    """解析成 (time_ms, cid, kind, x, y) ;up 事件保留最后一次坐标。"""
+    tl: list[tuple[int, str, str, int, int]] = []
+    t = 0
+    active: dict[str, tuple[int, int]] = {}
+    for act in actions:
+        t += act.get("timing", 0)
+        if act.get("type") != "touch":
+            continue
+        cid = str(act.get("extra1", ""))
+        if not cid:
+            continue
+        data = act.get("data", "")
+        if data.startswith("press_rel:"):
+            a, b = map(float, data.split(":", 1)[1].strip("()").split(","))
+            x, y = _mmor_convert(a, b, screen_w, screen_h)
+            kind = "move" if cid in active else "down"
+            tl.append((t, cid, kind, x, y))
+            active[cid] = (x, y)
+        elif data == "release" and cid in active:
+            x, y = active[cid]  # 记录的最后位置
+            tl.append((t, cid, "up", x, y))
+            del active[cid]
+    tl.sort(key=lambda e: e[0])
+    return tl
+
+
+@AgentServer.custom_action("ReplayMMOR")
+class ReplayMMOR(CustomAction):
+    """
+    重放 .mmor 录制文件，通过 MuMu 多指 IPC 接口发送触控事件。
+
+    可选参数:
+        instance_index: int,默认 0
+        package: str,游戏包名,默认从 .mmor 的 info.package_name 读取
+    """
+
+    def run(self, context: Context, argv: CustomAction.RunArg) -> CustomAction.RunResult:
+        param = json.loads(argv.custom_action_param or "{}")
+        path = Path(param["path"])
+        speed = float(param.get("speed", 1.0))
+        adb_path = param.get("adb_path", "")
+        instance_index = int(param.get("instance_index", 0))
+        package_override = param.get("package")
+
+        if not path.exists():
+            logger.error(f"[ReplayMMOR] 文件不存在: {path}")
+            return CustomAction.RunResult(success=False)
+
+        if not adb_path:
+            logger.error("[ReplayMMOR] 缺少 adb_path 参数")
+            return CustomAction.RunResult(success=False)
+
+        mumu_path = Path(adb_path).parent.parent
+
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+
+        # 从 .mmor 的 info 读取分辨率和包名
+        info = data.get("info", {})
+        screen_w = int(info.get("resolution_x", 1600))
+        screen_h = int(info.get("resolution_y", 900))
+        package = (package_override or info.get("package_name") or "com.tencent.KiHan").encode()
+
+        timeline = _build_timeline(data.get("actions", []), screen_w, screen_h)
+        if not timeline:
+            logger.warning("[ReplayMMOR] 没有可重放的事件")
+            return CustomAction.RunResult(success=True)
+
+        try:
+            nemu = _MumuIPC(str(mumu_path), instance_index, package)
+        except Exception as e:
+            logger.error(f"[ReplayMMOR] IPC 初始化失败: {e}")
+            return CustomAction.RunResult(success=False)
+
+        # cid → finger_id (1-based)
+        cid_to_fid: dict[str, int] = {}
+        next_fid = 1
+        for _, cid, kind, _, _ in timeline:
+            if kind == "down" and cid not in cid_to_fid:
+                if next_fid > 10:
+                    logger.warning(f"[ReplayMMOR] finger_id 超限，跳过 cid={cid}")
+                    continue
+                cid_to_fid[cid] = next_fid
+                next_fid += 1
+
+        logger.info(f"[ReplayMMOR] finger 映射: {cid_to_fid}")
+
+        # 重放前清理残留触点
+        nemu.release_all()
+        sleep(0.1)
+
+        t_start = monotonic()
+        try:
+            for t_ms, cid, kind, x, y in timeline:
+                if cid not in cid_to_fid:
+                    continue
+                fid = cid_to_fid[cid]
+
+                target = t_start + t_ms / 1000.0 / speed
+                now = monotonic()
+                if target > now:
+                    sleep(target - now)
+
+                if kind == "down":
+                    nemu.down(fid, x, y)
+                elif kind == "move":
+                    # NemuIPC 没有独立 move，用 down 刷新坐标
+                    nemu.down(fid, x, y)
+                elif kind == "up":
+                    nemu.up(fid)
+        finally:
+            nemu.release_all()
+
+        logger.info(f"[ReplayMMOR] 重放完成，共 {len(timeline)} 个事件")
+        return CustomAction.RunResult(success=True)

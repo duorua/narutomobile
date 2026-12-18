@@ -59,7 +59,6 @@
         "tasks/preset/commonAndroid.json",
         "tasks/preset/scheduleAndroid.json",
         "tasks/preset/miniGameAndroid.json",
-        "tasks/preset/external.json",
         "tasks/startUp.json",
         "tasks/startUpAndroid.json",
         "tasks/easyHelepr.json",
