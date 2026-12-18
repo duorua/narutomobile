@@ -69,6 +69,7 @@
         "action": "Click",
         "post_delay": 800,
         "next": [
+            "get_mail_confirm_award",
             "back_main_screen_and_stop"
         ],
         "focus": {
