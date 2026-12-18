@@ -7,9 +7,9 @@ from maa.agent.agent_server import AgentServer, TaskDetail
 from maa.context import Context
 from maa.custom_action import CustomAction
 from maa.define import RectType
-from utils import debug_dir
 from utils.counter import counter
 from utils.logger import logger
+from utils.utils import get_maafw_log_dirs
 
 from ..utils import (
     check_resolution,
@@ -369,21 +369,25 @@ class CleanupAgentDebug(CustomAction):
             if count_val and str(count_val).isdigit():
                 keep_count = max(int(count_val), 1)
 
-        if not debug_dir.exists():
-            logger.info("[日志清理action] debug文件夹不存在,跳过")
+        log_dirs = [d for d in get_maafw_log_dirs() if d.exists()]
+        if not log_dirs:
+            logger.info("[日志清理action] 日志目录不存在,跳过")
             return CustomAction.RunResult(success=True)
 
-        try:
-            cutoff = cleanup_maafw_bak_logs(keep_count)
-            if cutoff is None:
-                logger.info("[日志清理action] 无法确定最旧日志,跳过日志/图片清理")
-                return CustomAction.RunResult(success=True)
-            clean_logs_in_dir(cutoff)
-            clean_images_in_dirs(cutoff)
-            return CustomAction.RunResult(success=True)
-        except Exception as e:
-            logger.error(f"[日志清理action] 执行异常: {e}")
-            return CustomAction.RunResult(success=False)
+        has_error = False
+        for target_dir in log_dirs:
+            try:
+                cutoff = cleanup_maafw_bak_logs(keep_count, target_debug_dir=target_dir)
+                if cutoff is None:
+                    logger.info(f"[日志清理action] 目录 {target_dir} 无法确定最旧日志,跳过日志/图片清理")
+                    continue
+                clean_logs_in_dir(cutoff, target_debug_dir=target_dir)
+                clean_images_in_dirs(cutoff, target_debug_dir=target_dir)
+            except Exception as e:
+                logger.error(f"[日志清理action] 清理目录 {target_dir} 执行异常: {e}")
+                has_error = True
+
+        return CustomAction.RunResult(success=not has_error)
 
 
 @AgentServer.custom_action("ShopSwipeBack")
@@ -472,6 +476,60 @@ class ClickWithConsent(CustomAction):
         return CustomAction.RunResult(success=True)
 
 
+def _mask_password_in_log_inplace(log_file: Path, psd: str) -> int:
+    """
+    分块扫描并在原位等长覆写日志中的密码字节，避免截断(O_TRUNC)主进程正在追加写入的活跃日志。
+    返回实际脱敏替换次数。
+    """
+    psd_bytes = psd.encode("utf-8")
+    psd_len = len(psd_bytes)
+    if psd_len == 0:
+        return 0
+
+    mask_bytes = b"*" * psd_len
+    chunk_size = 1024 * 1024
+    overlap = psd_len - 1
+    offsets: list[int] = []
+
+    with open(log_file, "rb") as f:
+        base_offset = 0
+        tail = b""
+        while True:
+            chunk = f.read(chunk_size)
+            if not chunk:
+                break
+            buf = tail + chunk
+            buf_start = base_offset - len(tail)
+            search_from = 0
+            while True:
+                idx = buf.find(psd_bytes, search_from)
+                if idx == -1:
+                    break
+                abs_offset = buf_start + idx
+                if not offsets or abs_offset >= offsets[-1] + psd_len:
+                    offsets.append(abs_offset)
+                    search_from = idx + psd_len
+                else:
+                    search_from = max(idx + 1, offsets[-1] + psd_len - buf_start)
+            base_offset += len(chunk)
+            tail = buf[-overlap:] if overlap > 0 and len(buf) >= overlap else (buf if overlap > 0 else b"")
+
+    if not offsets:
+        return 0
+
+    replaced = 0
+    with open(log_file, "r+b") as f:
+        for off in offsets:
+            f.seek(off)
+            if f.read(psd_len) == psd_bytes:
+                f.seek(off)
+                f.write(mask_bytes)
+                replaced += 1
+        f.flush()
+
+    return replaced
+
+
 @AgentServer.custom_action("SecondaryPasswordClear")
 class SecondaryPasswordClear(CustomAction):
     """
@@ -493,34 +551,33 @@ class SecondaryPasswordClear(CustomAction):
                 logger.error(f"SecondaryPasswordClear: 参数解析失败: {e}")
                 return CustomAction.RunResult(success=False)
 
-        if not psd:
-            logger.info("SecondaryPasswordClear: 未提供有效 psd, 跳过脱敏")
+        # 过滤空值、默认值 "0" 及过短字符串，避免误把日志中常见数字替换成 "*"
+        if len(psd) < 4:
+            logger.info("SecondaryPasswordClear: 未提供有效二级密码(长度不足4位或为默认值), 跳过脱敏")
             return CustomAction.RunResult(success=True)
 
-        log_file = debug_dir / "maafw.log"
-        if not log_file.exists():
-            logger.warning(f"SecondaryPasswordClear: 日志文件不存在: {log_file}")
+        log_files = [log_dir / "maafw.log" for log_dir in get_maafw_log_dirs()]
+        existing_files = [p for p in log_files if p.exists()]
+        if not existing_files:
+            logger.warning(f"SecondaryPasswordClear: 日志文件不存在: {', '.join(str(p) for p in log_files)}")
             return CustomAction.RunResult(success=True)
 
-        try:
-            with open(log_file, encoding="utf-8", errors="ignore") as f:
-                content = f.read()
+        total_replaced = 0
+        has_error = False
+        for log_file in existing_files:
+            try:
+                count = _mask_password_in_log_inplace(log_file, psd)
+                total_replaced += count
+                if count > 0:
+                    logger.info(f"SecondaryPasswordClear: 已完成脱敏 {log_file} (共替换 {count} 处)")
+            except OSError as e:
+                logger.error(f"SecondaryPasswordClear: 文件读写失败 ({log_file}): {e}")
+                has_error = True
+            except Exception as e:
+                logger.error(f"SecondaryPasswordClear 执行失败 ({log_file}): {e}")
+                has_error = True
 
-            masked = "*" * len(psd)
-            new_content = content.replace(psd, masked)
+        if total_replaced == 0 and not has_error:
+            logger.info("SecondaryPasswordClear: 日志中未发现密码字符串, 无需脱敏")
 
-            if new_content == content:
-                logger.info("SecondaryPasswordClear: 日志中未发现密码字符串, 无需脱敏")
-                return CustomAction.RunResult(success=True)
-
-            with open(log_file, "w", encoding="utf-8") as f:
-                f.write(new_content)
-
-            logger.info(f"SecondaryPasswordClear: 已完成脱敏 (共替换 {content.count(psd)} 处)")
-            return CustomAction.RunResult(success=True)
-        except OSError as e:
-            logger.error(f"SecondaryPasswordClear: 文件读写失败: {e}")
-            return CustomAction.RunResult(success=False)
-        except Exception as e:
-            logger.error(f"SecondaryPasswordClear 执行失败: {e}")
-            return CustomAction.RunResult(success=False)
+        return CustomAction.RunResult(success=not has_error)
