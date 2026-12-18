@@ -119,9 +119,7 @@ class AspectRatioChecker(TaskerEventSink):
                 hint = "MaaAutoNaruto 仅支持 16:9 比例，安卓端请开启后台模式并使用 720P/1080P 虚拟屏"
             else:
                 hint = "MaaAutoNaruto 仅支持 16:9 比例，推荐调整为: 1920x1080"
-            logger.error(
-                f"当前分辨率比例不匹配！任务已停止。当前: {width}x{height} (比例: {actual_ratio:.4f})，{hint}"
-            )
+            logger.error(f"当前分辨率比例不匹配！任务已停止。当前: {width}x{height} (比例: {actual_ratio:.4f})，{hint}")
 
             # 停止任务
             tasker.post_stop()
