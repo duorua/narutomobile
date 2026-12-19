@@ -156,6 +156,7 @@
             "ninja_book_share_back_to_natuto",
             "close_ninja_book_qq_share"
         ],
+        "on_error": "back_main_screen_and_stop",
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">qq分享</font>"
         }
@@ -193,6 +194,7 @@
             "ninja_book_share_back_to_natuto",
             "close_ninja_book_wechat_share"
         ],
+        "on_error": "back_main_screen_and_stop",
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">微信分享</font>"
         }

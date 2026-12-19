@@ -3,12 +3,12 @@ import random
 import re
 from collections.abc import Iterable
 from datetime import datetime
+from pathlib import Path
 from random import randint
 from time import sleep
 
 from maa.context import Context
 from maa.define import RectType
-from notifypy import Notify
 from numpy import ndarray
 from PIL import Image
 from utils import bdc, debug_dir, get_format_timestamp, jD, jL, logo, root
@@ -293,7 +293,23 @@ def nonlinear_swipe(
 
 
 def send_notification(title: str = "系统通知", msg: str = "这是一条测试消息"):
-    Notify(title, msg, "MaaAutoNaruto", logo.__str__()).send()
+    """发送桌面端系统通知；安卓环境或缺少 notifypy 时安全跳过。"""
+    from utils.utils import is_android
+
+    if is_android:
+        logger.debug("当前为安卓环境，跳过桌面通知发送")
+        return
+
+    try:
+        from notifypy import Notify
+    except ImportError as e:
+        logger.warning(f"未安装 notifypy 或依赖缺失，跳过系统通知: {e}")
+        return
+
+    try:
+        Notify(title, msg, "MaaAutoNaruto", logo.__str__()).send()
+    except Exception as e:
+        logger.warning(f"发送系统通知失败: {e}")
 
 
 def get_digit_count(context: Context, image: ndarray, roi: list[int], default=None) -> tuple[int | None, str | None]:
@@ -304,7 +320,7 @@ def get_digit_count(context: Context, image: ndarray, roi: list[int], default=No
     :param roi: 识别区域 [x, y, w, h]
     :return: tuple[int, str] (识别到的数字, 识别到的文本)
     """
-    # 调用custom_ocr
+    # 调用GetTextWithNumers
     reco_detail = context.run_recognition(
         "GetTextWithNumers",
         image,
@@ -330,14 +346,14 @@ def get_digit_count(context: Context, image: ndarray, roi: list[int], default=No
     return value, source_text
 
 
-def cleanup_maafw_bak_logs(keep_count: int) -> datetime | None:
+def cleanup_maafw_bak_logs(keep_count: int, target_debug_dir: Path = debug_dir) -> datetime | None:
     """
     清理新旧格式的 MaaFramework 备份日志，保留最新的 keep_count 个。
     返回最旧备份日志的时间作为后续日志/图片清理的基准;
     无法确定最旧日志时返回 None,调用方应跳过日志/图片清理。
     """
-    log_files = [*debug_dir.glob("maafw.bak.*.log"), *debug_dir.glob("maafw.bak.*.log.gz")]
-    print(f"[日志清理] 找到日志总数: {len(log_files)}")
+    log_files = [*target_debug_dir.glob("maafw.bak.*.log"), *target_debug_dir.glob("maafw.bak.*.log.gz")]
+    print(f"[日志清理] ({target_debug_dir}) 找到日志总数: {len(log_files)}")
     if not log_files:
         print("[日志清理] 无符合格式的日志,无法确定最旧日志,跳过日志/图片清理")
         return None
@@ -379,13 +395,13 @@ def cleanup_maafw_bak_logs(keep_count: int) -> datetime | None:
     return oldest_log_time
 
 
-def clean_images_in_dirs(base_time: datetime):
+def clean_images_in_dirs(base_time: datetime, target_debug_dir: Path = debug_dir):
     """
     依次清理多个子目录下修改时间早于 base_time 的图片文件
     """
     sub_dirs = ("custom", "on_error", "vision")
     for sub_dir in sub_dirs:
-        target_dir = debug_dir / sub_dir
+        target_dir = target_debug_dir / sub_dir
         if not target_dir.exists():
             print(f"[图片清理] 目录不存在,跳过: {target_dir}")
             continue
@@ -426,17 +442,18 @@ def clean_images_in_dirs(base_time: datetime):
         )
 
 
-def clean_logs_in_dir(base_time: datetime):
+def clean_logs_in_dir(base_time: datetime, target_debug_dir: Path = debug_dir):
     """
-    清理 debug/custom 下修改时间早于 base_time 的日志文件
+    清理指定日志目录下 custom 子目录中修改时间早于 base_time 的日志文件（跳过当日活跃日志）
     """
     sub_dir = "custom"
-    target_dir = debug_dir / sub_dir
+    target_dir = target_debug_dir / sub_dir
     if not target_dir.exists():
         print(f"[日志清理] 目录不存在,跳过: {target_dir}")
         return
 
-    log_files = list(target_dir.glob("*.log"))
+    today_log_name = f"{datetime.now().strftime('%Y-%m-%d')}.log"
+    log_files = [p for p in target_dir.glob("*.log") if p.name != today_log_name]
     total_count = len(log_files)
     if total_count == 0:
         print(f"[日志清理] {sub_dir} 目录下无日志文件,跳过")

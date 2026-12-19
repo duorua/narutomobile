@@ -1179,6 +1179,8 @@
             "take_mission_office_mission_full",
             "take_mission_done",
             "mission_office_get_mission",
+            "mission_office_recommended_team",
+            "select_ninja_for_solo_mission_by_frame",
             "take_mission_office_mission"
         ],
         "on_error": [

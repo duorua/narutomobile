@@ -5,7 +5,7 @@
             "entry": "betting_coin",
             "description": "测试中;领取忍界大赛的赛事竞猜币",
             "group": [
-                "daily"
+                "event"
             ],
             "option": [
                 "竞猜策略",

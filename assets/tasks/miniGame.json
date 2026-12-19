@@ -3,7 +3,7 @@
         {
             "name": "小游戏",
             "entry": "mini_game",
-            "description": "小游戏可以主页进,也可以从有小游戏名的功能入口界面进",
+            "description": "小游戏可以主页进,也可以从有小游戏名的功能入口界面进;更新可能导致选项变化,请注意",
             "group": [
                 "event"
             ],
@@ -18,7 +18,6 @@
             "cases": [
                 {
                     "name": "纲手的挑战",
-                    "description": "测试中,目前只有阶段1",
                     "option": [
                         "购买方式",
                         "购买次数",
@@ -26,7 +25,7 @@
                     ],
                     "pipeline_override": {
                         "mini_game": {
-                            "next": "tsunade_challenge_purchase"
+                            "next": "gangshou_challenge_purchase"
                         }
                     }
                 },
@@ -118,7 +117,7 @@
                     ],
                     "pipeline_override": {
                         "mini_game": {
-                            "next": "betting_coin"
+                            "next": "champion_gift"
                         }
                     }
                 },
@@ -144,6 +143,7 @@
                 },
                 {
                     "name": "冬日烟花",
+                    "description": "任务不会自动停止;活动19点-22点开放",
                     "pipeline_override": {
                         "mini_game": {
                             "next": "red_envelope"

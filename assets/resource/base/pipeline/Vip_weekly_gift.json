@@ -1,0 +1,433 @@
+{
+    "vip_weekly_gift": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "vip_weekly_gift_in_main",
+            "[JumpBack]back_main_screen"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入V等级周礼包任务</font>"
+        }
+    },
+    "vip_weekly_gift_in_main": {
+        "recognition": "TemplateMatch",
+        "template": [
+            "Startup/main_green_masked.png"
+        ],
+        "green_mask": true,
+        "method": 10001,
+        "threshold": 0.9,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "vip_weekly_gift_main_v0",
+            "vip_weekly_gift_open"
+        ]
+    },
+    "vip_weekly_gift_main_v0": {
+        "recognition": "OCR",
+        "roi": [
+            285,
+            42,
+            95,
+            50
+        ],
+        "expected": "(^|\\s)V0$",
+        "replace": [
+            [
+                "v",
+                "V"
+            ],
+            [
+                "o",
+                "0"
+            ],
+            [
+                "O",
+                "0"
+            ]
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "check_main_screen_and_stop",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DarkGoldenRod\">当前为V0，无特权周礼包</font>"
+        }
+    },
+    "vip_weekly_gift_open": {
+        "max_hit": 3,
+        "recognition": "OCR",
+        "roi": [
+            285,
+            42,
+            95,
+            50
+        ],
+        "expected": "(^|\\s)V([1-9]|1[0-5])$",
+        "replace": [
+            [
+                "v",
+                "V"
+            ],
+            [
+                "l",
+                "1"
+            ],
+            [
+                "I",
+                "1"
+            ],
+            [
+                "o",
+                "0"
+            ],
+            [
+                "O",
+                "0"
+            ]
+        ],
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": 400,
+        "post_delay": 400,
+        "timeout": 6000,
+        "next": [
+            "vip_weekly_gift_in_recharge"
+        ],
+        "on_error": [
+            "vip_weekly_gift_open_retry"
+        ]
+    },
+    "vip_weekly_gift_open_retry": {
+        "max_hit": 2,
+        "recognition": "OCR",
+        "roi": [
+            285,
+            42,
+            95,
+            50
+        ],
+        "expected": "(^|\\s)V([1-9]|1[0-5])$",
+        "replace": [
+            [
+                "v",
+                "V"
+            ],
+            [
+                "l",
+                "1"
+            ],
+            [
+                "I",
+                "1"
+            ],
+            [
+                "o",
+                "0"
+            ],
+            [
+                "O",
+                "0"
+            ]
+        ],
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": 400,
+        "post_delay": 400,
+        "timeout": 6000,
+        "next": [
+            "vip_weekly_gift_in_recharge"
+        ],
+        "on_error": "back_main_screen_and_stop"
+    },
+    "vip_weekly_gift_in_recharge": {
+        "recognition": "OCR",
+        "roi": [
+            75,
+            25,
+            200,
+            125
+        ],
+        "expected": "充值",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "vip_weekly_gift_page_v0",
+            "vip_weekly_gift_open_popup",
+            "[JumpBack]vip_weekly_gift_switch_tab"
+        ],
+        "on_error": "back_main_screen_and_stop"
+    },
+    "vip_weekly_gift_page_v0": {
+        "recognition": "OCR",
+        "roi": [
+            1030,
+            445,
+            220,
+            60
+        ],
+        "expected": "V0$",
+        "replace": [
+            [
+                "v",
+                "V"
+            ],
+            [
+                "o",
+                "0"
+            ],
+            [
+                "O",
+                "0"
+            ]
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "vip_weekly_gift_close_page",
+            "back_main_screen_and_stop"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DarkGoldenRod\">当前为V0，无特权周礼包</font>"
+        }
+    },
+    "vip_weekly_gift_switch_tab": {
+        "max_hit": 3,
+        "recognition": "OCR",
+        "roi": [
+            290,
+            75,
+            170,
+            75
+        ],
+        "expected": [
+            "V特权",
+            "特权"
+        ],
+        "replace": [
+            [
+                "校",
+                "权"
+            ],
+            [
+                "v",
+                "V"
+            ]
+        ],
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": 300,
+        "post_delay": 200
+    },
+    "vip_weekly_gift_open_popup": {
+        "max_hit": 3,
+        "recognition": "OCR",
+        "roi": [
+            235,
+            520,
+            150,
+            85
+        ],
+        "expected": "每周福利",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": 300,
+        "post_delay": 300,
+        "timeout": 5000,
+        "next": [
+            "vip_weekly_gift_in_popup"
+        ],
+        "on_error": [
+            "vip_weekly_gift_close_page",
+            "back_main_screen_and_stop"
+        ]
+    },
+    "vip_weekly_gift_in_popup": {
+        "recognition": "OCR",
+        "roi": [
+            490,
+            45,
+            300,
+            70
+        ],
+        "expected": "每周礼包",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "vip_weekly_gift_already_claimed",
+            "vip_weekly_gift_claim",
+            "vip_weekly_gift_close_popup"
+        ],
+        "on_error": "back_main_screen_and_stop"
+    },
+    "vip_weekly_gift_already_claimed": {
+        "recognition": "OCR",
+        "roi": [
+            490,
+            580,
+            300,
+            100
+        ],
+        "expected": [
+            "已领取",
+            "充值",
+            "未达成",
+            "解锁"
+        ],
+        "replace": [
+            [
+                "己",
+                "已"
+            ],
+            [
+                "巳",
+                "已"
+            ]
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "vip_weekly_gift_close_popup",
+            "vip_weekly_gift_popup_closed",
+            "back_main_screen_and_stop"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">V等级周礼包已领取</font>"
+        }
+    },
+    "vip_weekly_gift_claim": {
+        "max_hit": 3,
+        "recognition": "OCR",
+        "roi": [
+            490,
+            580,
+            300,
+            100
+        ],
+        "expected": "^领取$",
+        "replace": [
+            [
+                "已领取",
+                ""
+            ],
+            [
+                "己领取",
+                ""
+            ],
+            [
+                "巳领取",
+                ""
+            ]
+        ],
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": 400,
+        "post_delay": 300,
+        "next": [
+            "[JumpBack]direct_hit_quit",
+            "vip_weekly_gift_claimed_done",
+            "vip_weekly_gift_claim",
+            "vip_weekly_gift_popup_closed",
+            "back_main_screen_and_stop"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取V等级周礼包</font>"
+        }
+    },
+    "vip_weekly_gift_claimed_done": {
+        "recognition": "OCR",
+        "roi": [
+            490,
+            580,
+            300,
+            100
+        ],
+        "expected": "已领取",
+        "replace": [
+            [
+                "己",
+                "已"
+            ],
+            [
+                "巳",
+                "已"
+            ]
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "vip_weekly_gift_close_popup",
+            "vip_weekly_gift_popup_closed",
+            "back_main_screen_and_stop"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">V等级周礼包领取完成</font>"
+        }
+    },
+    "vip_weekly_gift_close_popup": {
+        "max_hit": 3,
+        "recognition": "OCR",
+        "roi": [
+            490,
+            45,
+            300,
+            70
+        ],
+        "expected": "每周礼包",
+        "pre_delay": 0,
+        "action": "Click",
+        "target": [
+            120,
+            260,
+            80,
+            80
+        ],
+        "post_wait_freezes": 300,
+        "post_delay": 200,
+        "next": [
+            "vip_weekly_gift_popup_closed",
+            "vip_weekly_gift_close_popup",
+            "back_main_screen_and_stop"
+        ]
+    },
+    "vip_weekly_gift_popup_closed": {
+        "recognition": "OCR",
+        "roi": [
+            490,
+            45,
+            300,
+            70
+        ],
+        "expected": "每周礼包",
+        "inverse": true,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "vip_weekly_gift_close_page",
+            "check_main_screen_and_stop",
+            "back_main_screen_and_stop"
+        ]
+    },
+    "vip_weekly_gift_close_page": {
+        "max_hit": 3,
+        "recognition": "TemplateMatch",
+        "roi": [
+            1150,
+            0,
+            130,
+            110
+        ],
+        "template": "SharedNode/x.png",
+        "threshold": 0.8,
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": 400,
+        "post_delay": 200,
+        "next": [
+            "check_main_screen_and_stop",
+            "vip_weekly_gift_close_page",
+            "back_main_screen_and_stop"
+        ]
+    }
+}

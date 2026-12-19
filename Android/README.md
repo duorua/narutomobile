@@ -12,7 +12,7 @@ python Android/MaaFwApp/scripts/setup_maa_framework.py --abi arm64-v8a --tag v6.
 python Android/MaaFwApp/scripts/build_agent_bundle.py --out Android/agent-dist \
     --core-tag 3.13.15-maafw6.0.0 \
     --requirements requirements.txt \
-    --exclude ruff --exclude pillow --exclude win32-setctime --exclude colorama --exclude jeepney \
+    --exclude ruff --exclude pillow --exclude opencv-python --exclude win32-setctime --exclude colorama --exclude jeepney \
     --require pillow==11.0.0 --extra-index-url https://chaquo.com/pypi-13.1/
 ```
 

@@ -7,7 +7,31 @@
             "description": "进入忍者-忍传,先领取可领取的忍者之魂,再连续感悟直到魂玉不足;没有可领取的奖励时直接感悟,魂玉不足后结束任务",
             "group": [
                 "event"
+            ],
+            "option": [
+                "忍传感悟升级次数上限"
             ]
         }
-    ]
+    ],
+    "option": {
+        "忍传感悟升级次数上限": {
+            "type": "input",
+            "description": "这次升级最多升级多少级,不是到多少级别",
+            "inputs": [
+                {
+                    "name": "本次升级次数上限",
+                    "label": "本次升级次数上限",
+                    "description": "只能输入1-1800的整数",
+                    "default": "100",
+                    "pipeline_type": "int",
+                    "verify": "^(?:[1-9]\\d{0,2}|1[0-7]\\d{2}|1800)$"
+                }
+            ],
+            "pipeline_override": {
+                "ninja_biography_ganwu": {
+                    "max_hit": "{本次升级次数上限}"
+                }
+            }
+        }
+    }
 }

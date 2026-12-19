@@ -104,8 +104,10 @@
         "post_delay": 0,
         "next": [
             "limited_time_point_done",
+            "limited_time_point_stage_1_done",
             "[JumpBack]limited_time_point_get",
-            "[JumpBack]swipes_for_limited_time_point_get"
+            "[JumpBack]swipes_for_limited_time_point_get",
+            "select_limited_time_point_stage_1"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">选中限时点券签到爽</font>"
@@ -126,6 +128,101 @@
         "action": "Click",
         "post_delay": 500
     },
+    "limited_time_point_stage_1_get": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            1178,
+            481,
+            101,
+            153
+        ],
+        "template": "Limited_time_point/point.png",
+        "method": 10001,
+        "threshold": 0.95,
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 500
+    },
+    "limited_time_point_stage_1_done": {
+        "recognition": "OCR",
+        "roi": [
+            1178,
+            481,
+            101,
+            153
+        ],
+        "expected": "已领",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "limited_time_point_to_stage_2"
+    },
+    "limited_time_point_to_stage_2": {
+        "recognition": "OCR",
+        "roi": [
+            172,
+            587,
+            185,
+            44
+        ],
+        "expected": "限时点券",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 600,
+            "target": [
+                520,
+                285,
+                261,
+                150
+            ],
+            "threshold": 0.8
+        },
+        "post_delay": 0,
+        "next": [
+            "limited_time_point_stage_2_lock",
+            "limited_time_point_to_stage_2"
+        ]
+    },
+    "limited_time_point_stage_2_lock": {
+        "recognition": "OCR",
+        "roi": [
+            854,
+            280,
+            101,
+            66
+        ],
+        "expected": "开启",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "back_main_screen_and_stop"
+    },
+    "limited_time_point_stage_2_unlock": {
+        "recognition": "OCR",
+        "roi": [
+            854,
+            280,
+            101,
+            66
+        ],
+        "expected": "前往",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 600,
+            "target": [
+                520,
+                285,
+                261,
+                150
+            ],
+            "threshold": 0.8
+        },
+        "post_delay": 0,
+        "next": [
+            "select_limited_time_point",
+            "limited_time_point_stage_2_unlock"
+        ]
+    },
     "limited_time_point_done": {
         "recognition": "OCR",
         "roi": [
@@ -140,7 +237,7 @@
         "next": "back_main_screen_and_stop"
     },
     "swipes_for_limited_time_point_get": {
-        "max_hit": 7,
+        "max_hit": 5,
         "recognition": "OCR",
         "roi": [
             172,
@@ -165,5 +262,22 @@
         ],
         "duration": 100,
         "post_delay": 500
+    },
+    "select_limited_time_point_stage_1": {
+        "recognition": "OCR",
+        "roi": [
+            172,
+            587,
+            185,
+            44
+        ],
+        "expected": "限时点券",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "limited_time_point_done",
+            "limited_time_point_stage_1_done",
+            "[JumpBack]limited_time_point_stage_1_get"
+        ]
     }
 }

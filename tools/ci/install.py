@@ -140,6 +140,13 @@ def install_chores():
         ignore=shutil.ignore_patterns("*.yaml"),
     )
 
+    shutil.copytree(
+        working_dir / "extension",
+        install_path / "extension",
+        dirs_exist_ok=True,
+        ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.pyo"),
+    )
+
     shutil.copy2(
         working_dir / "docs" / "imgs" / "logo.ico",
         install_path / "resource" / "logo.ico",
