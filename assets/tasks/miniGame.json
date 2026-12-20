@@ -134,6 +134,18 @@
                     }
                 },
                 {
+                    "name": "赛事观赛领奖",
+                    "option": [
+                        "观赛最长等待时长",
+                        "忍界指引寻找赛事观赛"
+                    ],
+                    "pipeline_override": {
+                        "mini_game": {
+                            "next": "event_watch"
+                        }
+                    }
+                },
+                {
                     "name": "山中花店",
                     "pipeline_override": {
                         "mini_game": {

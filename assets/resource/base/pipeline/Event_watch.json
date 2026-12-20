@@ -1,0 +1,179 @@
+{
+    "event_watch": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "event_watch_in_watch_reward",
+            "event_watch_to_watch_reward",
+            "event_watch_in_activity_no_watch",
+            "event_watch_to_activity",
+            "event_watch_to_event_center",
+            "ninja_guide_returning_player",
+            "ninja_guide_in_ninja_guide",
+            "[JumpBack]open_ninja_guide",
+            "[JumpBack]back_main_screen_before_task"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入赛事观赛领奖任务</font>"
+        }
+    },
+    "event_watch_to_event_center": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            1108,
+            86,
+            88,
+            85
+        ],
+        "template": "Champion_gift/event_center.png",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 500,
+        "timeout": 10000,
+        "next": [
+            "event_watch_in_watch_reward",
+            "event_watch_to_watch_reward",
+            "event_watch_in_activity_no_watch",
+            "event_watch_to_activity",
+            "event_watch_to_event_center"
+        ],
+        "on_error": "back_main_screen_and_stop"
+    },
+    "event_watch_to_activity": {
+        "max_hit": 3,
+        "recognition": "OCR",
+        "roi": [
+            846,
+            0,
+            88,
+            63
+        ],
+        "expected": "活动",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 300,
+            "target": [
+                30,
+                50,
+                140,
+                660
+            ]
+        },
+        "post_delay": 200,
+        "timeout": 5000,
+        "next": [
+            "event_watch_in_watch_reward",
+            "event_watch_to_watch_reward",
+            "event_watch_in_activity_no_watch",
+            "event_watch_to_activity"
+        ],
+        "on_error": "event_watch_not_open"
+    },
+    "event_watch_to_watch_reward": {
+        "recognition": "OCR",
+        "roi": [
+            30,
+            50,
+            140,
+            660
+        ],
+        "expected": "观赛领奖",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 300,
+            "target": [
+                840,
+                65,
+                360,
+                520
+            ]
+        },
+        "post_delay": 0,
+        "next": [
+            "event_watch_in_watch_reward",
+            "event_watch_to_watch_reward"
+        ]
+    },
+    "event_watch_in_activity_no_watch": {
+        "recognition": "OCR",
+        "roi": [
+            30,
+            50,
+            140,
+            660
+        ],
+        "expected": [
+            "赛事日历",
+            "赛事竞猜"
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "event_watch_not_open"
+    },
+    "event_watch_in_watch_reward": {
+        "recognition": "OCR",
+        "roi": [
+            840,
+            65,
+            360,
+            65
+        ],
+        "expected": [
+            "观看赛事",
+            "丰厚奖励"
+        ],
+        "pre_delay": 0,
+        "action": "Custom",
+        "custom_action": "EventWatchRewardLoop",
+        "custom_action_param": {
+            "max_wait_minutes": 20
+        },
+        "post_delay": 0,
+        "next": "event_watch_complete",
+        "on_error": "event_watch_incomplete",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">已进入观赛领奖，开始检查进度与领取奖励</font>"
+        }
+    },
+    "event_watch_complete": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "back_main_screen_and_stop",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">今日赛事观赛奖励已全部领取完成</font>"
+        }
+    },
+    "event_watch_incomplete": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "back_main_screen_and_stop",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DarkGoldenRod\">本次未领满全部观赛奖励，已安全返回主界面</font>"
+        }
+    },
+    "event_watch_not_open": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "back_main_screen_and_stop",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DarkGoldenRod\">未检测到观赛领奖活动，安全返回主界面</font>"
+        }
+    },
+    "event_watch_ocr_probe": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    840,
+                    120,
+                    360,
+                    460
+                ]
+            }
+        },
+        "pre_delay": 0,
+        "post_delay": 0
+    }
+}
