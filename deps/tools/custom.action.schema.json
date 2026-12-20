@@ -16,7 +16,8 @@
                 "SecondaryPasswordAction",
                 "ClickWithConsent",
                 "SecondaryPasswordClear",
-                "ReplayMMOR"
+                "ReplayMMOR",
+                "EventWatchRewardLoop"
             ]
         },
         "custom_action_param": {
@@ -56,6 +57,12 @@
                 },
                 {
                     "$ref": "#/$defs/SecondaryPasswordClearParam"
+                },
+                {
+                    "$ref": "#/$defs/ReplayMMORParam"
+                },
+                {
+                    "$ref": "#/$defs/EventWatchRewardLoopParam"
                 }
             ]
         }
@@ -63,18 +70,18 @@
     "$defs": {
         "ScreenshotParam": {
             "type": "object",
-            "description": "自定义截图动作，保存当前屏幕截图到日志目录",
+            "description": "自定义截图动作,保存当前屏幕截图到日志目录",
             "markdownDescription": "自定义截图动作\n\n**功能说明：**\n- 获取当前屏幕截图\n- 检查分辨率是否为 16:9（允许1%误差）\n- 转换图像格式为 RGB\n- 保存为 PNG 格式到日志目录\n\n**文件命名：**\n- 使用时间戳命名：`YYYYMMDD_HHMMSS.png`\n- 保存路径：日志目录（log_dir）\n\n**返回值：**\n- `success`: 始终返回 true",
             "properties": {}
         },
         "GoIntoEntryParam": {
             "type": "object",
-            "description": "从主界面获取功能入口，支持左右滑动查找",
-            "markdownDescription": "从主界面获取功能入口\n\n**功能说明：**\n- 在主界面识别指定的功能入口图标\n- 支持单个或多个模板匹配\n- 如果未找到，会自动滑动屏幕查找\n- 滑动顺序：右滑2次 → 左滑2次\n\n**查找流程：**\n1. 在当前屏幕识别功能入口\n2. 未找到则右滑，重新识别（最多2次）\n3. 仍未找到则左滑，重新识别（最多2次）\n4. 找到后点击对应位置\n\n**参数说明：**\n- `template`: 功能入口的匹配模板名称\n  - 类型：字符串或字符串数组\n  - 必填\n  - 示例：`\"template_name\"` 或 `[\"template1\", \"template2\"]`\n\n**返回值：**\n- `success`: 找到并点击返回 true，否则返回 false",
+            "description": "从主界面获取功能入口,支持左右滑动查找",
+            "markdownDescription": "从主界面获取功能入口\n\n**功能说明：**\n- 在主界面识别指定的功能入口图标\n- 支持单个或多个模板匹配\n- 如果未找到,会自动滑动屏幕查找\n- 滑动顺序：右滑2次 → 左滑2次\n\n**查找流程：**\n1. 在当前屏幕识别功能入口\n2. 未找到则右滑,重新识别（最多2次）\n3. 仍未找到则左滑,重新识别（最多2次）\n4. 找到后点击对应位置\n\n**参数说明：**\n- `template`: 功能入口的匹配模板名称\n  - 类型：字符串或字符串数组\n  - 必填\n  - 示例：`\"template_name\"` 或 `[\"template1\", \"template2\"]`\n\n**返回值：**\n- `success`: 找到并点击返回 true,否则返回 false",
             "properties": {
                 "template": {
                     "title": "Template Property",
-                    "description": "功能入口的匹配模板名称，支持单个模板（字符串）或多个模板（字符串数组）",
+                    "description": "功能入口的匹配模板名称,支持单个模板（字符串）或多个模板（字符串数组）",
                     "anyOf": [
                         {
                             "type": "string"
@@ -87,7 +94,7 @@
                             "minItems": 1
                         }
                     ],
-                    "markdownDescription": "*string* | *array<string,>*\n\n功能入口的匹配模板名称。必填。\n\n- *string*: 单个模板名称\n- *array<string,>*: 多个模板名称，匹配任意一个即可"
+                    "markdownDescription": "*string* | *array<string,>*\n\n功能入口的匹配模板名称。必填。\n\n- *string*: 单个模板名称\n- *array<string,>*: 多个模板名称,匹配任意一个即可"
                 }
             },
             "required": [
@@ -96,12 +103,12 @@
         },
         "GoIntoEntryByGuideParam": {
             "type": "object",
-            "description": "通过忍界指引进入功能入口，支持普通账号和回归账号",
-            "markdownDescription": "通过忍界指引进入功能入口\n\n**功能说明：**\n- 自动检测账号类型（普通/回归）\n- 根据账号类型调整滑动区域\n- 在任务列表中查找指定功能入口\n- 支持多次滑动查找（最多20次）\n\n**账号类型检测：**\n- **普通账号**：未检测到\"回流\"文本\n  - 滑动区域：[70, 500] → [70, 200]\n- **回归账号**：检测到\"回流\"文本\n  - 先点击\"忍界指引\"按钮\n  - 滑动区域：[300, 500] → [300, 200]\n\n**查找流程：**\n1. 检测账号类型并设置对应参数\n2. 尝试滑动到列表最顶端（识别到\"天赋\"或目标项）\n3. 在列表中查找指定入口文本\n4. 未找到则滑动列表（最多20次）\n5. 找到后点击入口，再点击\"前往\"按钮\n\n**参数说明：**\n- `entry_name`: 功能入口的文本名称\n  - 类型：字符串或字符串数组\n  - 必填\n  - 示例：`\"决斗场\"` 或 `[\"决斗场\", \"段位赛\"]`\n\n**返回值：**\n- `success`: 找到入口并成功点击\"前往\"返回 true，否则返回 false",
+            "description": "通过忍界指引进入功能入口,支持普通账号和回归账号",
+            "markdownDescription": "通过忍界指引进入功能入口\n\n**功能说明：**\n- 自动检测账号类型（普通/回归）\n- 根据账号类型调整滑动区域\n- 在任务列表中查找指定功能入口\n- 支持多次滑动查找（最多20次）\n\n**账号类型检测：**\n- **普通账号**：未检测到\"回流\"文本\n  - 滑动区域：[70, 500] → [70, 200]\n- **回归账号**：检测到\"回流\"文本\n  - 先点击\"忍界指引\"按钮\n  - 滑动区域：[300, 500] → [300, 200]\n\n**查找流程：**\n1. 检测账号类型并设置对应参数\n2. 尝试滑动到列表最顶端（识别到\"天赋\"或目标项）\n3. 在列表中查找指定入口文本\n4. 未找到则滑动列表（最多20次）\n5. 找到后点击入口,再点击\"前往\"按钮\n\n**参数说明：**\n- `entry_name`: 功能入口的文本名称\n  - 类型：字符串或字符串数组\n  - 必填\n  - 示例：`\"决斗场\"` 或 `[\"决斗场\", \"段位赛\"]`\n\n**返回值：**\n- `success`: 找到入口并成功点击\"前往\"返回 true,否则返回 false",
             "properties": {
                 "entry_name": {
                     "title": "Entry Name Property",
-                    "description": "功能入口的文本名称，支持单个或多个名称，匹配任意一个即可。必须写入功能对应的全称，而非简称。必填。",
+                    "description": "功能入口的文本名称,支持单个或多个名称,匹配任意一个即可。必须写入功能对应的全称,而非简称。必填。",
                     "anyOf": [
                         {
                             "type": "string"
@@ -114,7 +121,7 @@
                             "minItems": 1
                         }
                     ],
-                    "markdownDescription": "*string* | *array<string,>*\n\n功能入口的文本名称。必填。\n\n- *string*: 单个入口名称\n- *array<string,>*: 多个入口名称，匹配任意一个即可"
+                    "markdownDescription": "*string* | *array<string,>*\n\n功能入口的文本名称。必填。\n\n- *string*: 单个入口名称\n- *array<string,>*: 多个入口名称,匹配任意一个即可"
                 }
             },
             "required": [
@@ -183,6 +190,52 @@
             "description": "二级密码字段脱敏,直接替换maafw.log的密文成******.苦手的馊主意,如果任务没有执行或者炸了就不会脱敏",
             "markdownDescription": "",
             "properties": {}
+        },
+        "ReplayMMORParam": {
+            "type": "object",
+            "description": "重放 .mmor 录制文件,通过 MuMu模拟器IPC 接口发送触控事件;通过配置回放.bat获取或生成下面的字段",
+            "properties": {
+                "path": {
+                    "description": ".mmor 录制文件路径"
+                },
+                "adb_path": {
+                    "description": "adb 可执行文件路径,用于推导 MuMu 安装路径"
+                },
+                "speed": {
+                    "description": "重放倍速"
+                },
+                "instance_index": {
+                    "description": "MuMu 实例索引,默认值为0"
+                },
+                "package": {
+                    "description": "游戏包名,不填则从 .mmor 的 info.package_name 读取,仍缺失时回退为 com.tencent.KiHan"
+                }
+            },
+            "required": [
+                "path",
+                "adb_path"
+            ]
+        },
+        "EventWatchRewardLoopParam": {
+            "type": "object",
+            "description": "赛事中心观赛领奖循环;自动领取奖励并根据进度精准挂机等待,支持直播中/重播中状态",
+            "properties": {
+                "max_wait_minutes": {
+                    "description": "最大挂机等待时长(分钟),默认值为20,设为0则仅领取不挂机"
+                },
+                "probe_seconds": {
+                    "description": "首轮探测等待秒数,默认值为130"
+                },
+                "buffer_seconds": {
+                    "description": "进度计算缓冲秒数,默认值为25"
+                },
+                "check_interval_seconds": {
+                    "description": "挂机期间直播状态复核间隔秒数,默认值为30"
+                },
+                "max_rounds": {
+                    "description": "最大循环轮数,默认值为4"
+                }
+            }
         }
     }
 }

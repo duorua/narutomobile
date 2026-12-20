@@ -104,7 +104,7 @@ def parse_watch_panel(items: Sequence[OcrItem]) -> WatchPanelState:
 
 
 def parse_open_time_minutes(items: Sequence[OcrItem]) -> tuple[int, str] | None:
-    """从底部提示提取今日观赛任务开启时间，返回 (总分钟数, 'HH:MM')。"""
+    """从底部提示提取今日观赛任务开启时间,返回 (总分钟数, 'HH:MM')。"""
     for item in items:
         match = OPEN_TIME_PATTERN.search(item.text)
         if not match:
@@ -188,7 +188,7 @@ def _find_text_box(
 
 
 def _sleep_interruptible(context: Context, seconds: float, sleep_fn: Callable[[float], None] = sleep) -> bool:
-    """可中断等待，返回 True 表示完整等待结束，False 表示收到停止信号。"""
+    """可中断等待,返回 True 表示完整等待结束,False 表示收到停止信号。"""
     end = monotonic() + seconds
     while monotonic() < end:
         if context.tasker.stopping:
@@ -229,12 +229,12 @@ def _ensure_watch_reward_page(context: Context, sleep_fn: Callable[[float], None
 
 
 def _switch_to_live_tab(context: Context, sleep_fn: Callable[[float], None] = sleep) -> bool:
-    """切回顶部「直播」页签并确认处于「直播中」状态。"""
+    """切回顶部「直播」页签并确认处于「直播中/重播中」状态。"""
     for attempt in range(2):
         if context.tasker.stopping:
             return False
 
-        if _find_text_box(context, ROI_LIVE_BADGE, ["直播中"]) is not None:
+        if _find_text_box(context, ROI_LIVE_BADGE, ["直播中", "重播中"]) is not None:
             return True
 
         live_tab = _find_text_box(context, ROI_TOP_LIVE_TAB, ["直播"])
@@ -247,11 +247,11 @@ def _switch_to_live_tab(context: Context, sleep_fn: Callable[[float], None] = sl
             if not _sleep_interruptible(context, 1.0, sleep_fn):
                 return False
 
-    return _find_text_box(context, ROI_LIVE_BADGE, ["直播中"]) is not None
+    return _find_text_box(context, ROI_LIVE_BADGE, ["直播中", "重播中"]) is not None
 
 
 def _claim_all_rewards(context: Context, sleep_fn: Callable[[float], None] = sleep) -> tuple[int, WatchPanelState]:
-    """点击右侧面板全部「领取奖励」按钮，返回 (本次领取次数, 最新面板状态)。"""
+    """点击右侧面板全部「领取奖励」按钮,返回 (本次领取次数, 最新面板状态)。"""
     claimed_clicks = 0
     state = WatchPanelState()
 
@@ -272,7 +272,7 @@ def _claim_all_rewards(context: Context, sleep_fn: Callable[[float], None] = sle
         logger.info(f"点击「领取奖励」按钮: {target_box}")
         click(context, *target_box)
         claimed_clicks += 1
-        # 等待「领取成功，奖励已发送到邮箱~」提示条淡出，避免遮挡后续档位 OCR
+        # 等待「领取成功,奖励已发送到邮箱~」提示条淡出,避免遮挡后续档位 OCR
         if not _sleep_interruptible(context, 2.0, sleep_fn):
             break
 
@@ -302,12 +302,12 @@ def _wait_while_live(
             return "completed"
 
         if now >= next_live_check:
-            if _find_text_box(context, ROI_LIVE_BADGE, ["直播中"]) is None:
-                # 二次复核，避免切换画面或瞬间缓冲误判
+            if _find_text_box(context, ROI_LIVE_BADGE, ["直播中", "重播中"]) is None:
+                # 二次复核,避免切换画面或瞬间缓冲误判
                 if not _sleep_interruptible(context, 2.0, sleep_fn):
                     return "stopped"
-                if _find_text_box(context, ROI_LIVE_BADGE, ["直播中"]) is None:
-                    logger.warning("直播页未检测到「直播中」，提前结束本轮等待")
+                if _find_text_box(context, ROI_LIVE_BADGE, ["直播中", "重播中"]) is None:
+                    logger.warning("直播页未检测到「直播中/重播中」,提前结束本轮等待")
                     return "not_live"
             next_live_check = clock_fn() + check_interval_seconds
 
@@ -334,7 +334,7 @@ def _parse_params(raw_param: str | None) -> dict[str, int]:
                     if (key == "max_wait_minutes" and val >= 0) or val > 0:
                         defaults[key] = val
     except (ValueError, TypeError) as exc:
-        logger.warning(f"EventWatchRewardLoop 参数解析失败，使用默认值: {exc}")
+        logger.warning(f"EventWatchRewardLoop 参数解析失败,使用默认值: {exc}")
     return defaults
 
 
@@ -342,10 +342,10 @@ def _parse_params(raw_param: str | None) -> dict[str, int]:
 class EventWatchRewardLoop(CustomAction):
     """
     赛事中心每日观赛领奖闭环：
-    1. 检查「活动 -> 观赛领奖」面板，领掉所有可领奖励；
+    1. 检查「活动 -> 观赛领奖」面板,领掉所有可领奖励；
     2. 若已全部领取则立刻结束；
-    3. 若仍有未完成档位，切回「直播」确认处于「直播中」并精准等待剩余时长；
-    4. 首轮探测若进度未增长（如未到当日开启时间）则安全提前退出，避免空挂。
+    3. 若仍有未完成档位,切回「直播」确认处于「直播中/重播中」并精准等待剩余时长；
+    4. 首轮探测若进度未增长（如未到当日开启时间）则安全提前退出,避免空挂。
     """
 
     def run(
@@ -366,11 +366,11 @@ class EventWatchRewardLoop(CustomAction):
 
         for round_idx in range(1, max_rounds + 1):
             if context.tasker.stopping:
-                logger.info("赛事观赛领奖收到停止信号，退出")
+                logger.info("赛事观赛领奖收到停止信号,退出")
                 return CustomAction.RunResult(success=False)
 
             if not _ensure_watch_reward_page(context):
-                logger.info("未进入「观赛领奖」页面（可能当前休赛期无此活动），安全退出")
+                logger.info("未进入「观赛领奖」页面（可能当前休赛期无此活动）,安全退出")
                 return CustomAction.RunResult(success=True)
 
             claimed_clicks, state = _claim_all_rewards(context)
@@ -385,15 +385,15 @@ class EventWatchRewardLoop(CustomAction):
                 return CustomAction.RunResult(success=True)
 
             if not state.has_any_status:
-                logger.warning("观赛领奖面板未识别到有效状态，安全退出")
+                logger.warning("观赛领奖面板未识别到有效状态,安全退出")
                 return CustomAction.RunResult(success=False)
 
             if params["max_wait_minutes"] == 0:
-                logger.info("当前为「仅领取不挂机」模式，已完成当前可领奖励领取")
+                logger.info("当前为「仅领取不挂机」模式,已完成当前可领奖励领取")
                 return CustomAction.RunResult(success=True)
 
             if live_ended:
-                logger.info("直播已结束，已领取当前可领奖励，本次未领满全部档位")
+                logger.info("直播已结束,已领取当前可领奖励,本次未领满全部档位")
                 return CustomAction.RunResult(success=False)
 
             if round_idx == 1:
@@ -404,7 +404,7 @@ class EventWatchRewardLoop(CustomAction):
                     if now_minutes < open_minutes:
                         logger.info(
                             f"当前北京时间 {now_minutes // 60:02d}:{now_minutes % 60:02d} "
-                            f"早于今日观赛开启时间 {open_label}，跳过挂机"
+                            f"早于今日观赛开启时间 {open_label},跳过挂机"
                         )
                         return CustomAction.RunResult(success=False)
 
@@ -415,15 +415,15 @@ class EventWatchRewardLoop(CustomAction):
                     and state.current_minutes <= prev_minutes
                 ):
                     logger.warning(
-                        f"观赛进度未增长 ({prev_minutes} -> {state.current_minutes})，"
-                        "可能未到今日任务开启时间或当前直播不计入时长，提前安全退出"
+                        f"观赛进度未增长 ({prev_minutes} -> {state.current_minutes}),"
+                        "可能未到今日任务开启时间或当前直播不计入时长,提前安全退出"
                     )
                     return CustomAction.RunResult(success=False)
 
             elapsed = monotonic() - start_ts
             budget = max_wait_seconds - elapsed
             if budget <= 0:
-                logger.info(f"已达最大等待时长上限 ({params['max_wait_minutes']} 分钟)，本次未领满全部档位")
+                logger.info(f"已达最大等待时长上限 ({params['max_wait_minutes']} 分钟),本次未领满全部档位")
                 return CustomAction.RunResult(success=False)
 
             wait_seconds = compute_wait_seconds(
@@ -439,12 +439,12 @@ class EventWatchRewardLoop(CustomAction):
             prev_minutes = state.current_minutes
 
             if not _switch_to_live_tab(context):
-                logger.info("当前未检测到「直播中」，跳过挂机并安全退出")
+                logger.info("当前未检测到「直播中/重播中」,跳过挂机并安全退出")
                 return CustomAction.RunResult(success=False)
 
             logger.info(
                 f"开始观赛挂机: 预计等待 {wait_seconds} 秒 "
-                f"(当前进度 {state.current_minutes}/{state.max_total}，第{round_idx}轮)"
+                f"(当前进度 {state.current_minutes}/{state.max_total},第{round_idx}轮)"
             )
             wait_status = _wait_while_live(
                 context=context,
@@ -452,7 +452,7 @@ class EventWatchRewardLoop(CustomAction):
                 check_interval_seconds=check_interval_seconds,
             )
             if wait_status == "stopped":
-                logger.info("挂机等待期间收到停止信号，退出")
+                logger.info("挂机等待期间收到停止信号,退出")
                 return CustomAction.RunResult(success=False)
             if wait_status == "not_live":
                 live_ended = True
@@ -463,5 +463,5 @@ class EventWatchRewardLoop(CustomAction):
             if final_state.is_all_claimed:
                 logger.info("今日赛事观赛奖励已全部领取完成！")
                 return CustomAction.RunResult(success=True)
-        logger.info("赛事观赛领奖达到轮次上限，本次未领满全部档位")
+        logger.info("赛事观赛领奖达到轮次上限,本次未领满全部档位")
         return CustomAction.RunResult(success=False)
