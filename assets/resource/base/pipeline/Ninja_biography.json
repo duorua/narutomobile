@@ -8,7 +8,7 @@
             "ninja_biography_nav_dispatch"
         ],
         "focus": {
-            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入忍传感悟</font>"
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入忍传</font>"
         }
     },
     "ninja_biography_nav_dispatch": {
@@ -109,8 +109,16 @@
         "next": [
             "ninja_biography_one_key",
             "ninja_biography_claim",
-            "ninja_biography_ganwu_dispatch"
+            "ninja_biography_mode_dispatch"
         ]
+    },
+    "ninja_biography_mode_dispatch": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "ninja_biography_ganwu_dispatch"
+        ],
+        "$doc": "模式分发节点：默认走忍传感悟,羁绊升级选项通过 pipeline_override 改写 next"
     },
     "ninja_biography_one_key": {
         "recognition": "OCR",
@@ -176,10 +184,10 @@
     "ninja_biography_no_soul_dialog": {
         "recognition": "OCR",
         "roi": [
-            530,
-            180,
-            220,
-            70
+            500,
+            175,
+            280,
+            80
         ],
         "expected": [
             "魂玉",
@@ -248,5 +256,237 @@
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">感悟</font>"
         }
+    },
+    "ninja_biography_bond_enter_tab": {
+        "max_hit": 3,
+        "recognition": "OCR",
+        "roi": [
+            140,
+            0,
+            80,
+            160
+        ],
+        "expected": "羁绊升级",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 800,
+        "timeout": 2500,
+        "next": [
+            "ninja_biography_bond_list_gate",
+            "ninja_biography_bond_enter_tab"
+        ],
+        "on_error": "back_main_screen_and_stop",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">切换到羁绊升级</font>"
+        },
+        "$doc": "点击忍传左上角羁绊升级页签;未满1800级无法切换时超过重试上限后安全退出"
+    },
+    "ninja_biography_bond_list_gate": {
+        "recognition": "OCR",
+        "roi": [
+            340,
+            640,
+            260,
+            65
+        ],
+        "expected": "忍传羁绊总加成",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "timeout": 3000,
+        "next": [
+            "ninja_biography_bond_list_dispatch"
+        ],
+        "$doc": "确认已进入羁绊升级列表页"
+    },
+    "ninja_biography_bond_list_dispatch": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "timeout": 5000,
+        "next": [
+            "[JumpBack]ninja_biography_bond_sort_open",
+            "ninja_biography_bond_all_done",
+            "ninja_biography_bond_pick_first"
+        ],
+        "on_error": "back_main_screen_and_stop",
+        "$doc": "确保按羁绊从高到低排序,检查最左侧第1张卡片:已满级/未招募则结束,否则进入详情升级"
+    },
+    "ninja_biography_bond_sort_open": {
+        "max_hit": 3,
+        "recognition": "OCR",
+        "roi": [
+            1045,
+            25,
+            185,
+            60
+        ],
+        "expected": "从低到高",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 400,
+        "timeout": 2000,
+        "next": [
+            "ninja_biography_bond_sort_pick_desc"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">切换排序为羁绊从高到低</font>"
+        }
+    },
+    "ninja_biography_bond_sort_pick_desc": {
+        "recognition": "OCR",
+        "roi": [
+            1020,
+            95,
+            220,
+            145
+        ],
+        "expected": "从高到低",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 600,
+        "timeout": 2000
+    },
+    "ninja_biography_bond_all_done": {
+        "recognition": "OCR",
+        "roi": [
+            35,
+            450,
+            195,
+            100
+        ],
+        "expected": [
+            "满级",
+            "100级",
+            "尚未招募"
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "timeout": 1000,
+        "next": [
+            "back_main_screen_and_stop"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">所有已招募忍者羁绊均已满级,结束任务</font>"
+        }
+    },
+    "ninja_biography_bond_pick_first": {
+        "max_hit": 20,
+        "recognition": "OCR",
+        "roi": [
+            35,
+            450,
+            195,
+            100
+        ],
+        "expected": "羁绊等级",
+        "pre_delay": 0,
+        "action": "Click",
+        "target": [
+            85,
+            260,
+            100,
+            160
+        ],
+        "post_delay": 800,
+        "timeout": 3000,
+        "next": [
+            "ninja_biography_bond_detail_dispatch"
+        ],
+        "on_error": "back_main_screen_and_stop",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入最左侧未满级忍者</font>"
+        }
+    },
+    "ninja_biography_bond_detail_dispatch": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "timeout": 5000,
+        "next": [
+            "ninja_biography_no_soul_dialog",
+            "ninja_biography_bond_max_level",
+            "ninja_biography_bond_upgrade_batch",
+            "[JumpBack]ninja_biography_bond_close_popup"
+        ],
+        "on_error": "back_main_screen_and_stop",
+        "$doc": "详情页分发:优先检测材料不足与满级,否则点击右侧档位升级按钮(升至10/30/100级)"
+    },
+    "ninja_biography_bond_max_level": {
+        "recognition": "OCR",
+        "roi": [
+            840,
+            560,
+            340,
+            80
+        ],
+        "expected": "已达最大",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "timeout": 1000,
+        "next": [
+            "ninja_biography_bond_back_to_list"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">当前忍者羁绊已满级,返回切换下一个</font>"
+        }
+    },
+    "ninja_biography_bond_back_to_list": {
+        "recognition": "OCR",
+        "roi": [
+            20,
+            630,
+            180,
+            85
+        ],
+        "expected": "返回",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 800,
+        "timeout": 3000,
+        "next": [
+            "ninja_biography_bond_list_gate"
+        ],
+        "on_error": "back_main_screen_and_stop"
+    },
+    "ninja_biography_bond_upgrade_batch": {
+        "max_hit": 50,
+        "recognition": "OCR",
+        "roi": [
+            1030,
+            560,
+            210,
+            80
+        ],
+        "expected": "升至\\d+级",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 800,
+        "timeout": 3000,
+        "next": [
+            "ninja_biography_bond_detail_dispatch"
+        ],
+        "on_error": "back_main_screen_and_stop",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">羁绊升级</font>"
+        },
+        "$doc": "点击右侧档位按钮(升至10/30/100级),一次性投入当前可用资源;若有余量跨档会循环再点"
+    },
+    "ninja_biography_bond_close_popup": {
+        "max_hit": 5,
+        "recognition": "OCR",
+        "roi": [
+            380,
+            420,
+            520,
+            220
+        ],
+        "expected": [
+            "确定",
+            "点击屏幕继续",
+            "点击空白处继续"
+        ],
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 400,
+        "timeout": 1000,
+        "$doc": "关闭羁绊跨档升级时可能出现的提示或奖励弹窗"
     }
 }
