@@ -195,10 +195,10 @@
     "get_red_envelope": {
         "recognition": "TemplateMatch",
         "roi": [
-            138,
-            179,
-            1044,
-            382
+            118,
+            157,
+            214,
+            200
         ],
         "template": "Red_envelope/christmas_stocking.png",
         "pre_delay": 0,
@@ -206,7 +206,10 @@
         "post_delay": 500,
         "next": [
             "red_envelope_celebreate",
-            "[JumpBack]get_red_envelope"
+            "red_envelope_bless",
+            "check_main_screen",
+            "[JumpBack]check_has_x",
+            "get_red_envelope"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取红包雨</font>"
@@ -239,6 +242,44 @@
         "expected": [
             "恭喜你",
             "你获得"
+        ],
+        "pre_delay": 0,
+        "action": "Click",
+        "target": [
+            800,
+            683,
+            29,
+            22
+        ],
+        "post_delay": 0
+    },
+    "red_envelope_bless": {
+        "recognition": "Or",
+        "any_of": [
+            {
+                "recognition": "OCR",
+                "roi": [
+                    459,
+                    140,
+                    303,
+                    353
+                ],
+                "expected": [
+                    "绚烂冬日"
+                ]
+            },
+            {
+                "recognition": "OCR",
+                "roi": [
+                    735,
+                    582,
+                    56,
+                    41
+                ],
+                "expected": [
+                    "送上"
+                ]
+            }
         ],
         "pre_delay": 0,
         "action": "Click",
