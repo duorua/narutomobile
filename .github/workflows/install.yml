@@ -212,14 +212,31 @@ jobs:
         run: |
           python3 tools/ci/download_deps.py --deps-dir ./install/python/lib/python3.13/site-packages --os ${{ matrix.os }} --arch ${{ matrix.arch }}
 
-      - name: Package macOS artifact
-        if: matrix.os == 'macos'
+      - name: Package macOS and Linux artifacts
+        if: matrix.os == 'macos' || matrix.os == 'linux'
         shell: bash
         run: |
           OUT="MaaAutoNaruto-${{ matrix.os }}-${{ matrix.arch }}-${{ needs.meta.outputs.tag }}"
-          chmod +x install/python/bin/* 2>/dev/null || true
-          find install -type f -name "*.sh" -exec chmod +x {} \; 2>/dev/null || true
+          if [[ "${{ matrix.os }}" == "linux" ]]; then
+            chmod +x install/MFAAvalonia
+          else
+            chmod +x install/python/bin/* 2>/dev/null || true
+          fi
+          find install -type f -name "*.sh" -exec chmod +x {} +
           tar -czf "${OUT}.tar.gz" -C install .
+
+      - name: Verify Linux archive permissions
+        if: matrix.os == 'linux'
+        shell: bash
+        run: |
+          check_dir=$(mktemp -d)
+          tar -xzf MaaAutoNaruto-linux-*.tar.gz -C "$check_dir" ./MFAAvalonia ./deploy_python_env_linux.sh ./get_cli.sh
+          for file in MFAAvalonia deploy_python_env_linux.sh get_cli.sh; do
+            if [[ ! -x "$check_dir/$file" ]]; then
+              echo "::error::Missing execute bit on $file"
+              exit 1
+            fi
+          done
 
       - name: Verify macOS archive permissions
         if: matrix.os == 'macos'
@@ -248,5 +265,5 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: MaaAutoNaruto-${{ matrix.os }}-${{ matrix.arch }}-${{ needs.meta.outputs.tag }}
-          path: ${{ matrix.os == 'macos' && 'MaaAutoNaruto-macos-*.tar.gz' || 'install' }}
+          path: ${{ (matrix.os == 'macos' || matrix.os == 'linux') && 'MaaAutoNaruto-*.tar.gz' || 'install' }}
           include-hidden-files: true
