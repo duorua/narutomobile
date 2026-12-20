@@ -105,6 +105,7 @@
         "tasks/asuraInstance.json",
         "tasks/miniGame.json",
         "tasks/bettingCoin.json",
+        "tasks/eventWatch.json",
         "tasks/blackMarketMerchant.json",
         "tasks/huanZhi.json",
         "tasks/globalCommunityBan.json",
