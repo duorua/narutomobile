@@ -205,7 +205,7 @@
         "action": "Click",
         "post_delay": 500,
         "next": [
-            "without_red_envelope",
+            "red_envelope_celebreate",
             "[JumpBack]get_red_envelope"
         ],
         "focus": {
@@ -227,5 +227,27 @@
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">离开红包雨</font>"
         }
+    },
+    "red_envelope_celebreate": {
+        "recognition": "OCR",
+        "roi": [
+            464,
+            98,
+            360,
+            138
+        ],
+        "expected": [
+            "恭喜你",
+            "你获得"
+        ],
+        "pre_delay": 0,
+        "action": "Click",
+        "target": [
+            800,
+            683,
+            29,
+            22
+        ],
+        "post_delay": 0
     }
 }

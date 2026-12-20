@@ -524,7 +524,8 @@
             "get_aoyi_picture_challenge_option",
             "[JumpBack]get_aoyi_picture_challenge_dice_quit_confirm",
             "get_aoyi_picture_challenge_quit_in_icon",
-            "get_aoyi_picture_challenge_quit_back_to_icon"
+            "get_aoyi_picture_challenge_quit_back_to_icon",
+            "check_main_screen_and_stop"
         ]
     },
     "get_aoyi_picture_challenge_quit_in_icon": {
@@ -550,15 +551,15 @@
     "get_aoyi_picture_challenge_option": {
         "recognition": "TemplateMatch",
         "roi": [
-            530,
-            353,
-            93,
-            125
+            518,
+            347,
+            172,
+            143
         ],
         "template": [
             "aoyi_picture/option.png"
         ],
-        "threshold": 0.95,
+        "threshold": 0.9,
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 500,
