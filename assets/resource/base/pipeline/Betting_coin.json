@@ -176,7 +176,7 @@
         "next": "betting_coin_to_betting_coin"
     },
     "betting_coin_where_to_bet": {
-        "max_hit": 3,
+        "max_hit": 4,
         "recognition": "OCR",
         "roi": [
             272,
@@ -185,6 +185,7 @@
             44
         ],
         "expected": "瑞士轮",
+        "order_by": "Random",
         "pre_delay": 0,
         "action": "Click",
         "post_delay": 300,
@@ -204,7 +205,7 @@
         "pre_delay": 200,
         "action": "Click",
         "post_wait_freezes": {
-            "time": 400,
+            "time": 300,
             "target": [
                 404,
                 251,
@@ -214,10 +215,30 @@
         },
         "post_delay": 0,
         "next": [
+            "betting_coin_expired",
             "betting_coin_get",
             "betting_coin_done",
             "betting_coin_to_betting_coin"
         ]
+    },
+    "betting_coin_expired": {
+        "recognition": "OCR",
+        "roi": [
+            441,
+            335,
+            400,
+            44
+        ],
+        "expected": [
+            "竞猜任务将于",
+            "00开启"
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "back_main_screen_and_stop",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">赛事竞猜币不在活动时间</font>"
+        }
     },
     "betting_coin_get": {
         "recognition": "ColorMatch",
