@@ -28,7 +28,7 @@
 
 4. Q: 感觉没有xxx的xxx好用 / 为什么不做xxx功能？
 
-    A: 开发组现在缺人，这些功能你来写吧。
+    A: 开发组现在缺人,软件开源并且有开发文档和教程视频,开发群随时可以提问,来加入开发实现这些功能。
 
 5. Q: 打不开Github？
 
@@ -47,14 +47,6 @@
     A: 如果报错 `403 rate limit exceeded`，说明 GitHub 匿名请求已达到限制。可以点击“关于 token”，前往 GitHub 生成个人 token，并填入“更新 token”栏。token 以 `github_pat` 开头。
 
     新版本下载失败可能是 GitHub 链接不稳定导致，请尝试更稳定的 GitHub 链接方式，或使用 [Mirror酱](https://mirrorchyan.com/zh/projects?rid=MaaAutoNaruto&os=windows&arch=x64&channel=stable&source=MaaAutoNarutogh-doc)下载。
-
-8. Q: 报错Agent 'python/python.exe' failed to start：External component has thrown an exception.
-
-    A: 这个报错可能是没法创建C盘Temp文件夹,导致socket文件创建不了.可以手动创建该文件夹,之后文件夹属性->安全->选择你当前的用户,给读写权限(或全部权限/完全控制)
-
-9. Q: 报错Agent 'python/python.exe' failed to start: Basepath argument is not fully qualified. (Parameter"basePath') 或 Access to the path 'X:\System Volume Information' is denied
-
-    A: 这个报错可能是因为放在了磁盘根目录,放在别的文件夹即可
 
 ## 软件启动问题
 
@@ -111,6 +103,18 @@
 8. Q: 下过.net依赖还是跳下载.net提示
 
     A: 可能是文件损坏,可以先尝试重启电脑,不行则重下man,还不行重下.net
+
+9. Q: 报错Agent 'python/python.exe' failed to start：External component has thrown an exception.
+
+    A: 这个报错可能是没法创建C盘Temp文件夹,导致socket文件创建不了.可以手动创建该文件夹,之后文件夹属性->安全->选择你当前的用户,给读写权限(或全部权限/完全控制)
+
+10. Q: 报错Agent 'python/python.exe' failed to start: Basepath argument is not fully qualified. (Parameter"basePath') 或 Access to the path 'X:\System Volume Information' is denied
+
+    A: 这个报错可能是因为放在了磁盘根目录,放在别的文件夹即可
+
+11. Q: 框架初始化失败 The input does not contain any JSON tokens
+
+    A: json文件损坏,可能是appsetting.json或者其他json文件.此时替换正常的json文件,或者重下软件
 
 #### 模拟器相关问题
 
