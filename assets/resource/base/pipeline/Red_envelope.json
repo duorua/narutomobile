@@ -254,42 +254,36 @@
         "post_delay": 0
     },
     "red_envelope_bless": {
-        "recognition": "Or",
-        "any_of": [
-            {
-                "recognition": "OCR",
-                "roi": [
-                    459,
-                    140,
-                    303,
-                    353
-                ],
-                "expected": [
-                    "绚烂冬日",
-                    "冬日快乐"
-                ]
-            },
-            {
-                "recognition": "OCR",
-                "roi": [
-                    735,
-                    582,
-                    56,
-                    41
-                ],
-                "expected": [
-                    "送上"
-                ]
-            }
+        "recognition": "OCR",
+        "roi": [
+            29,
+            580,
+            1241,
+            49
+        ],
+        "expected": "送上",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 300,
+        "next": [
+            "red_envelope_post_bless",
+            "red_envelope_bless"
+        ]
+    },
+    "red_envelope_post_bless": {
+        "recognition": "OCR",
+        "roi": [
+            79,
+            207,
+            1132,
+            113
+        ],
+        "expected": [
+            "的祝福",
+            "领到"
         ],
         "pre_delay": 0,
         "action": "Click",
-        "target": [
-            800,
-            683,
-            29,
-            22
-        ],
-        "post_delay": 0
+        "post_delay": 300
     }
 }
