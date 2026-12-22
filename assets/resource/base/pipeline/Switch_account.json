@@ -357,10 +357,10 @@
     "switch_account_in_switch_qq": {
         "recognition": "OCR",
         "roi": [
-            982,
-            209,
-            297,
-            510
+            1165,
+            120,
+            114,
+            599
         ],
         "expected": [
             "添加账号"
@@ -398,10 +398,10 @@
         "max_hit": 7,
         "recognition": "OCR",
         "roi": [
-            982,
-            209,
-            297,
-            510
+            1165,
+            120,
+            114,
+            599
         ],
         "expected": [
             "添加账号"
@@ -425,10 +425,10 @@
     "switch_account_not_find_target_qq_account": {
         "recognition": "OCR",
         "roi": [
-            982,
-            209,
-            297,
-            510
+            1165,
+            120,
+            114,
+            599
         ],
         "expected": [
             "添加账号"
