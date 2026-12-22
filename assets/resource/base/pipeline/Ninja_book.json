@@ -1252,7 +1252,10 @@
         "custom_recognition": "CheckIsAndroid",
         "next": [
             "ninja_book_mission_undone",
-            "ninja_book_mission_done"
+            "ninja_book_mission_done",
+            "[JumpBack]hit_to_enter_ninja_book",
+            "[JumpBack]hit_to_enter_ninja_book_x",
+            "[JumpBack]ninja_book_skip"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"darkorange\">安卓端man-MaaFwApp目前不尝试唤起qq</font>"
