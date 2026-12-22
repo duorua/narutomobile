@@ -1,4 +1,5 @@
 import os
+import re
 from pathlib import Path
 from urllib import request
 
@@ -7,10 +8,20 @@ def get_maafw_version():
     self_path = Path(__file__)
     requirements_path = self_path.parent.parent / "requirements.txt"
 
-    with open(requirements_path) as f:
+    pattern = re.compile(
+        r"^\s*maafw\s*==\s*([^\s;#]+)",
+        re.IGNORECASE,
+    )
+
+    with open(requirements_path, encoding="utf-8") as f:
         for line in f:
-            if "maafw" in line:
-                return line.split("==")[1].strip()
+            stripped = line.strip()
+            if not stripped or stripped.startswith("#"):
+                continue  # 跳过空行和注释行
+
+            m = pattern.match(line)
+            if m:
+                return m.group(1)
 
     raise ValueError(f"MaaFramework not found in {requirements_path}")
 
