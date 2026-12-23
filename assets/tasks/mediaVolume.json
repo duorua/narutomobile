@@ -44,7 +44,7 @@
                     "description": "范围0-100",
                     "default": "10",
                     "pipeline_type": "string",
-                    "verify": "^([1-9]|1[0-4])$"
+                    "verify": "^(0|[1-9]|[1-9][0-9]|100)$"
                 }
             ],
             "pipeline_override": {
