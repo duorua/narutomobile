@@ -351,7 +351,8 @@
         "post_delay": 0,
         "next": [
             "sky_ground_selected_ninja",
-            "[JumpBack]sky_ground_recommended_ninja"
+            "sky_ground_recommended_ninja",
+            "sky_ground_select_ninja"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">选择推荐忍者</font>"
