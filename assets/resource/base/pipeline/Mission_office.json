@@ -8,7 +8,9 @@
             "[JumpBack]open_ninja_guide",
             "[JumpBack]back_main_screen_before_task"
         ],
-        "focus": "[color:DeepSkyBlue]进入任务集会所任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入任务集会所任务</font>"
+        }
     },
     "mission_office_in_ninja_guide": {
         "recognition": "Custom",
@@ -24,7 +26,9 @@
             "check_in_mission_office",
             "[JumpBack]ninja_guide_to_funtion_retry"
         ],
-        "focus": "[color:DeepSkyBlue]检测是否已在忍界指引[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">检测是否已在忍界指引</font>"
+        }
     },
     "check_in_mission_office": {
         "recognition": "TemplateMatch",
@@ -41,7 +45,9 @@
             "check_no_mission_office_award",
             "[JumpBack]get_mission_office_award"
         ],
-        "focus": "[color:DeepSkyBlue]已在任务集会所[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">已在任务集会所</font>"
+        }
     },
     "check_no_mission_office_award": {
         "recognition": "TemplateMatch",
@@ -60,7 +66,9 @@
             "mission_office_get_mission",
             "[JumpBack]celebrate_mission_office_award"
         ],
-        "focus": "[color:DeepSkyBlue]检测有没有任务集会所奖励可领取[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">检测有没有任务集会所奖励可领取</font>"
+        }
     },
     "get_mission_office_award": {
         "recognition": "TemplateMatch",
@@ -78,9 +86,12 @@
         "next": [
             "confirm_mission_office_award",
             "[JumpBack]celebrate_mission_office_award",
-            "get_mission_office_award"
+            "get_mission_office_award",
+            "check_no_mission_office_award"
         ],
-        "focus": "[color:DeepSkyBlue]领取任务集会所奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取任务集会所奖励</font>"
+        }
     },
     "confirm_mission_office_award": {
         "recognition": "OCR",
@@ -98,11 +109,14 @@
         "post_wait_freezes": 300,
         "post_delay": 0,
         "next": [
+            "confirm_mission_office_award",
             "celebrate_mission_office_award",
-            "check_no_mission_office_award",
-            "[JumpBack]get_mission_office_award"
+            "[JumpBack]get_mission_office_award",
+            "check_no_mission_office_award"
         ],
-        "focus": "[color:DeepSkyBlue]确认领取任务集会所奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认领取任务集会所奖励</font>"
+        }
     },
     "celebrate_mission_office_award": {
         "recognition": "TemplateMatch",
@@ -121,7 +135,9 @@
             "check_no_mission_office_award",
             "[JumpBack]get_mission_office_award"
         ],
-        "focus": "[color:DeepSkyBlue]关闭任务集会所奖励界面[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">关闭任务集会所奖励界面</font>"
+        }
     },
     "mission_office_get_mission": {
         "recognition": "TemplateMatch",
@@ -143,7 +159,9 @@
             "[JumpBack]mission_office_complete",
             "[JumpBack]take_mission_done"
         ],
-        "focus": "[color:DeepSkyBlue]接任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">接任务</font>"
+        }
     },
     "mission_office_complete": {
         "recognition": "OCR",
@@ -161,7 +179,9 @@
         "next": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]任务已领完[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">任务已领完</font>"
+        }
     },
     "mission_office_3_advance_mission": {
         "recognition": "TemplateMatch",
@@ -186,11 +206,15 @@
         ],
         "post_wait_freezes": 300,
         "post_delay": 0,
+        "timeout": 5000,
         "next": [
             "mission_office_recommended_team",
             "[JumpBack]mission_office_3_advance_mission"
         ],
-        "focus": "[color:DeepSkyBlue]接高级任务[/color]"
+        "on_error": "mission_office_get_mission",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">接高级任务</font>"
+        }
     },
     "mission_office_recommended_team": {
         "recognition": "TemplateMatch",
@@ -206,11 +230,13 @@
         "post_wait_freezes": 200,
         "post_delay": 0,
         "next": [
-            "mission_office_recommended_team_check",
             "mission_office_no_recommended_team",
+            "mission_office_recommended_team_check",
             "[JumpBack]mission_office_recommended_team"
         ],
-        "focus": "[color:DeepSkyBlue]使用推荐配队[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">使用推荐配队</font>"
+        }
     },
     "mission_office_no_recommended_team": {
         "recognition": "OCR",
@@ -221,6 +247,7 @@
             214
         ],
         "expected": [
+            "无法",
             "推荐",
             "已经没有",
             "可用忍者",
@@ -233,25 +260,17 @@
         ]
     },
     "mission_office_recommended_team_check": {
-        "recognition": "OCR",
+        "recognition": "TemplateMatch",
         "roi": [
-            20,
-            505,
-            390,
-            165
+            32,
+            175,
+            580,
+            172
         ],
-        "expected": [
-            "1",
-            "2",
-            "3",
-            "4",
-            "5",
-            "6",
-            "7",
-            "8",
-            "9",
-            "需要"
+        "template": [
+            "Mission_office/star.png"
         ],
+        "green_mask": true,
         "pre_delay": 0,
         "post_wait_freezes": 400,
         "post_delay": 0,
@@ -287,11 +306,15 @@
         ],
         "post_wait_freezes": 200,
         "post_delay": 0,
+        "timeout": 5000,
         "next": [
             "mission_office_recommended_team",
             "[JumpBack]mission_office_3_mission"
         ],
-        "focus": "[color:DeepSkyBlue]接三人任务[/color]"
+        "on_error": "mission_office_get_mission",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">接三人任务</font>"
+        }
     },
     "mission_office_Sharingan_mission": {
         "recognition": "TemplateMatch",
@@ -342,11 +365,15 @@
         ],
         "post_wait_freezes": 300,
         "post_delay": 0,
+        "timeout": 5000,
         "next": [
             "mission_office_recommended_team",
             "[JumpBack]mission_office_relation_mission"
         ],
-        "focus": "[color:DeepSkyBlue]接羁绊任务[/color]"
+        "on_error": "mission_office_get_mission",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">接羁绊任务</font>"
+        }
     },
     "take_mission_office_relation_mission": {
         "pre_delay": 0,
@@ -677,11 +704,15 @@
         ],
         "post_wait_freezes": 300,
         "post_delay": 0,
+        "timeout": 5000,
         "next": [
             "select_ninja_for_solo_mission_by_frame",
             "[JumpBack]mission_office_solo_mission"
         ],
-        "focus": "[color:DeepSkyBlue]接单人任务[/color]"
+        "on_error": "mission_office_get_mission",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">接单人任务</font>"
+        }
     },
     "tack_mission_office_solo_mission": {
         "pre_delay": 0,
@@ -1189,7 +1220,9 @@
             "mission_office_greedy_strategy",
             "mission_office_safe_strategy"
         ],
-        "focus": "[color:DeepSkyBlue]任务集会所超影模式[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">任务集会所超影模式</font>"
+        }
     },
     "mission_office_greedy_strategy": {
         "recognition": "Custom",
@@ -1218,6 +1251,7 @@
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
+            "mission_office_greedy_strategy",
             "[JumpBack]mission_office_peak_3_mission",
             "[JumpBack]mission_office_peak_relation_mission",
             "[JumpBack]mission_office_mid_mission",
@@ -1404,7 +1438,9 @@
             "mission_office_above_kage_recommended_team_check",
             "[JumpBack]mission_office_above_kage_recommended_team"
         ],
-        "focus": "[color:DeepSkyBlue]使用推荐配队[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">使用推荐配队</font>"
+        }
     },
     "mission_office_above_kage_no_recommended_team": {
         "recognition": "OCR",
@@ -1415,6 +1451,7 @@
             214
         ],
         "expected": [
+            "无法",
             "推荐",
             "已经没有",
             "可用忍者",
@@ -1476,8 +1513,55 @@
         "template": "Mission_office/take_mission.png",
         "inverse": true,
         "pre_delay": 0,
+        "post_delay": 300,
+        "next": [
+            "mission_office_gold_refresh",
+            "above_kage_take_mission_done",
+            "mission_office_complete",
+            "check_mission_office_reflash_done"
+        ]
+    },
+    "check_mission_office_reflash_done": {
+        "recognition": "Or",
+        "any_of": [
+            {
+                "recognition": "TemplateMatch",
+                "roi": [
+                    1123,
+                    263,
+                    93,
+                    44
+                ],
+                "template": "Mission_office/get.png"
+            },
+            {
+                "recognition": "TemplateMatch",
+                "roi": [
+                    1123,
+                    377,
+                    96,
+                    44
+                ],
+                "template": "Mission_office/get.png"
+            },
+            {
+                "recognition": "TemplateMatch",
+                "roi": [
+                    1123,
+                    488,
+                    93,
+                    44
+                ],
+                "template": "Mission_office/get.png"
+            }
+        ],
+        "pre_delay": 0,
         "post_wait_freezes": 300,
-        "post_delay": 0
+        "post_delay": 0,
+        "next": [
+            "mission_office_greedy_strategy",
+            "mission_office_safe_strategy"
+        ]
     },
     "take_mission_done": {
         "recognition": "TemplateMatch",
@@ -1493,7 +1577,9 @@
         "next": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]任务已经接取完毕[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">任务已经接取完毕</font>"
+        }
     },
     "above_kage_take_mission_done": {
         "recognition": "TemplateMatch",
@@ -1506,11 +1592,16 @@
         "template": "Mission_office/main_page_done.png",
         "pre_delay": 0,
         "post_delay": 0,
+        "timeout": 10000,
         "next": [
             "mission_office_gold_refresh",
-            "mission_office_above_kage_refresh"
+            "mission_office_above_kage_refresh",
+            "mission_office_complete"
         ],
-        "focus": "[color:DeepSkyBlue]任务已经接取完毕[/color]"
+        "on_error": "back_main_screen_and_stop",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">任务已经接取完毕</font>"
+        }
     },
     "mission_office_above_kage_refresh": {
         "recognition": "TemplateMatch",
@@ -1526,12 +1617,14 @@
         "post_wait_freezes": 500,
         "post_delay": 0,
         "next": [
-            "mission_office_greedy_strategy",
-            "mission_office_safe_strategy"
+            "check_mission_office_reflash_done"
         ],
-        "focus": "[color:DeepSkyBlue]任务集会所超影刷新[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">任务集会所超影刷新</font>"
+        }
     },
     "mission_office_gold_refresh": {
+        "max_hit": 3,
         "recognition": "TemplateMatch",
         "roi": [
             1069,
@@ -1543,6 +1636,8 @@
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
+            "mission_office_complete",
+            "mission_office_safe_strategy",
             "back_main_screen_and_stop"
         ]
     },
@@ -1563,7 +1658,9 @@
             "ac_entry_mission_done",
             "[JumpBack]swipe_for_award_center_find"
         ],
-        "focus": "[color:DeepSkyBlue]检测是否已在奖励中心[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">检测是否已在奖励中心</font>"
+        }
     },
     "mission_office_ac_entry_undone": {
         "recognition": "TemplateMatch",
@@ -1589,6 +1686,8 @@
             "check_in_mission_office",
             "[JumpBack]mission_office_ac_entry_undone"
         ],
-        "focus": "[color:DeepSkyBlue]任务集会所未完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">任务集会所未完成</font>"
+        }
     }
 }

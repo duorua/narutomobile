@@ -1,0 +1,174 @@
+{
+    "task": [
+        {
+            "name": "天地",
+            "entry": "sky_ground",
+            "description": "默认找空柱子,人多开循坏找柱子或者开挑战,否则一段时间找不到空柱子会结束任务,只吃低保分;建议不要开挑战和额外奖励柱子,如果人多会乱点有人的柱子",
+            "group": [
+                "weekly"
+            ],
+            "option": [
+                "天地选择战场",
+                "守擂后游走避战",
+                "你的名字",
+                "天地选择额外奖励柱子",
+                "天地挑战",
+                "无限循环找柱子",
+                "天地玩法未开启时退出",
+                "忍界指引寻找天地",
+                "串行连点器(beta)"
+            ]
+        }
+    ],
+    "option": {
+        "天地选择战场": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "天战场",
+                    "pipeline_override": {
+                        "ground_battlefield": {
+                            "enabled": false
+                        }
+                    }
+                },
+                {
+                    "name": "地战场",
+                    "pipeline_override": {
+                        "sky_battlefield": {
+                            "enabled": false
+                        }
+                    }
+                }
+            ],
+            "default_case": "天战场"
+        },
+        "守擂后游走避战": {
+            "type": "switch",
+            "description": "需要输入自己的游戏名,可以只输入易识别的部分,可能识别失败依旧游走,输入的和别人类似可能误识别,导致不动",
+            "cases": [
+                {
+                    "name": "Yes",
+                    "pipeline_override": {
+                        "sky_ground_on_column": {
+                            "enabled": false
+                        }
+                    }
+                },
+                {
+                    "name": "No"
+                }
+            ],
+            "default_case": "Yes"
+        },
+        "你的名字": {
+            "type": "input",
+            "description": "为上面的选项不开的时候提供游戏名,可以只输入易识别的部分,识别游戏名成功时,不会点空柱子避战",
+            "inputs": [
+                {
+                    "name": "你的名字",
+                    "label": "输入游戏名",
+                    "default": "MaaAutoNaruto",
+                    "pipeline_type": "string"
+                }
+            ],
+            "pipeline_override": {
+                "sky_ground_on_column": {
+                    "expected": "{你的名字}"
+                }
+            }
+        },
+        "天地选择额外奖励柱子": {
+            "type": "switch",
+            "cases": [
+                {
+                    "name": "No",
+                    "pipeline_override": {
+                        "sky_ground_to_award_column": {
+                            "enabled": false
+                        }
+                    }
+                },
+                {
+                    "name": "Yes"
+                }
+            ],
+            "default_case": "No"
+        },
+        "天地挑战": {
+            "type": "switch",
+            "cases": [
+                {
+                    "name": "No",
+                    "pipeline_override": {
+                        "sky_ground_to_fight_column": {
+                            "enabled": false
+                        }
+                    }
+                },
+                {
+                    "name": "Yes"
+                }
+            ],
+            "default_case": "No"
+        },
+        "无限循环找柱子": {
+            "type": "switch",
+            "description": "测试功能无限寻找空柱子",
+            "cases": [
+                {
+                    "name": "No"
+                },
+                {
+                    "name": "Yes",
+                    "pipeline_override": {
+                        "left_swipe_for_empty_column": {
+                            "max_hit": 976105668
+                        },
+                        "right_swipe_for_empty_column": {
+                            "max_hit": 976105668
+                        },
+                        "up_swipe_for_empty_column": {
+                            "max_hit": 976105668
+                        },
+                        "down_swipe_for_empty_column": {
+                            "max_hit": 976105668
+                        }
+                    }
+                }
+            ],
+            "name": "Yes"
+        },
+        "天地玩法未开启时退出": {
+            "type": "switch",
+            "description": "开启会在识别到玩法未开启的时候退出",
+            "cases": [
+                {
+                    "name": "No",
+                    "pipeline_override": {
+                        "group_mode_not_open": {
+                            "enabled": false
+                        }
+                    }
+                },
+                {
+                    "name": "Yes",
+                    "pipeline_override": {
+                        "sky_ground_mode": {
+                            "max_hit": 5
+                        },
+                        "sky_ground_battlefield_selection": {
+                            "next": [
+                                "sky_battlefield",
+                                "ground_battlefield",
+                                "sky_ground_settlement",
+                                "sky_ground_not_open"
+                            ]
+                        }
+                    }
+                }
+            ],
+            "default_case": "No"
+        }
+    }
+}

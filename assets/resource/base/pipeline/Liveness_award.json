@@ -7,7 +7,9 @@
             "liveness_award_in_center_enter",
             "[JumpBack]back_main_screen"
         ],
-        "focus": "[color:DeepSkyBlue]进入活跃度宝箱任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入活跃度宝箱任务</font>"
+        }
     },
     "liveness_award_undone": {
         "recognition": "TemplateMatch",
@@ -63,7 +65,9 @@
             "liveness_award_in_center_enter",
             "liveness_award_not_in_center_enter"
         ],
-        "focus": "[color:DeepSkyBlue]奖励中心有奖励没领取[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">奖励中心有奖励没领取</font>"
+        }
     },
     "liveness_award_done": {
         "pre_delay": 0,
@@ -72,7 +76,9 @@
             "weekly_liveness_award_undone",
             "weekly_liveness_award_done"
         ],
-        "focus": "[color:DeepSkyBlue]活跃度宝箱已领取[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">活跃度宝箱已领取</font>"
+        }
     },
     "get_liveness_award": {
         "recognition": "TemplateMatch",
@@ -93,7 +99,9 @@
         "action": "Click",
         "post_wait_freezes": 300,
         "post_delay": 0,
-        "focus": "[color:DeepSkyBlue]领取活跃度宝箱[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取活跃度宝箱</font>"
+        }
     },
     "liveness_award_box_1_done": {
         "recognition": "TemplateMatch",
@@ -111,7 +119,8 @@
             "liveness_award_box_2_done",
             "liveness_award_box_2_locked",
             "get_liveness_award_box_2",
-            "[JumpBack]liveness_award_background"
+            "[JumpBack]liveness_award_background",
+            "[JumpBack]liveness_award_detail"
         ]
     },
     "get_liveness_award_box_1": {
@@ -134,9 +143,12 @@
         "post_delay": 0,
         "next": [
             "liveness_award_box_1_done",
-            "get_liveness_award_box_1"
+            "get_liveness_award_box_1",
+            "[JumpBack]liveness_award_detail"
         ],
-        "focus": "[color:DeepSkyBlue]领取活跃度宝箱[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取活跃度宝箱</font>"
+        }
     },
     "liveness_award_box_2_done": {
         "recognition": "TemplateMatch",
@@ -154,7 +166,8 @@
             "liveness_award_box_3_done",
             "liveness_award_box_3_locked",
             "get_liveness_award_box_3",
-            "[JumpBack]liveness_award_background"
+            "[JumpBack]liveness_award_background",
+            "[JumpBack]liveness_award_detail"
         ]
     },
     "get_liveness_award_box_2": {
@@ -177,9 +190,12 @@
         "post_delay": 0,
         "next": [
             "liveness_award_box_2_done",
-            "get_liveness_award_box_2"
+            "get_liveness_award_box_2",
+            "[JumpBack]liveness_award_detail"
         ],
-        "focus": "[color:DeepSkyBlue]领取活跃度宝箱[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取活跃度宝箱</font>"
+        }
     },
     "liveness_award_box_3_done": {
         "recognition": "TemplateMatch",
@@ -197,7 +213,8 @@
             "liveness_award_box_4_done",
             "liveness_award_box_4_locked",
             "get_liveness_award_box_4",
-            "[JumpBack]liveness_award_background"
+            "[JumpBack]liveness_award_background",
+            "[JumpBack]liveness_award_detail"
         ]
     },
     "get_liveness_award_box_3": {
@@ -220,9 +237,12 @@
         "post_delay": 0,
         "next": [
             "liveness_award_box_3_done",
-            "get_liveness_award_box_3"
+            "get_liveness_award_box_3",
+            "[JumpBack]liveness_award_detail"
         ],
-        "focus": "[color:DeepSkyBlue]领取活跃度宝箱[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取活跃度宝箱</font>"
+        }
     },
     "liveness_award_box_4_done": {
         "recognition": "TemplateMatch",
@@ -261,9 +281,12 @@
         "post_delay": 0,
         "next": [
             "liveness_award_box_4_done",
-            "get_liveness_award_box_4"
+            "get_liveness_award_box_4",
+            "[JumpBack]liveness_award_detail"
         ],
-        "focus": "[color:DeepSkyBlue]领取活跃度宝箱[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取活跃度宝箱</font>"
+        }
     },
     "liveness_award_box_1_locked": {
         "recognition": "TemplateMatch",
@@ -341,6 +364,42 @@
             "weekly_liveness_award_done"
         ]
     },
+    "liveness_award_detail": {
+        "recognition": "OCR",
+        "roi": [
+            602,
+            174,
+            74,
+            41
+        ],
+        "expected": "奖励",
+        "pre_delay": 0,
+        "action": "Click",
+        "target": [
+            279,
+            661,
+            66,
+            34
+        ],
+        "post_delay": 300,
+        "next": [
+            "liveness_award_without_detail",
+            "liveness_award_detail"
+        ]
+    },
+    "liveness_award_without_detail": {
+        "recognition": "OCR",
+        "roi": [
+            602,
+            174,
+            74,
+            41
+        ],
+        "expected": "奖励",
+        "inverse": true,
+        "pre_delay": 0,
+        "post_delay": 0
+    },
     "liveness_award_background": {
         "recognition": "TemplateMatch",
         "roi": [
@@ -371,7 +430,9 @@
             "confirm_weekly_liveness_award",
             "weekly_liveness_award_undone"
         ],
-        "focus": "[color:DeepSkyBlue]周度500活跃奖励可领取[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">周度500活跃奖励可领取</font>"
+        }
     },
     "confirm_weekly_liveness_award": {
         "recognition": "TemplateMatch",
@@ -386,7 +447,9 @@
         "next": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]确认领取周度500活跃奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认领取周度500活跃奖励</font>"
+        }
     },
     "weekly_liveness_award_done": {
         "recognition": "TemplateMatch",
@@ -401,6 +464,8 @@
         "next": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]周度500活跃奖励不可领取[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">周度500活跃奖励不可领取</font>"
+        }
     }
 }

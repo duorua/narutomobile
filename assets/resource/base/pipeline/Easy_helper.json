@@ -1,14 +1,67 @@
 {
     "easy_helper": {
+        "max_hit": 2,
         "pre_delay": 0,
         "post_delay": 0,
         "timeout": 3000,
         "next": [
             "easy_helper_enter",
             "easy_helper_done",
+            "easy_helper_may_be_in_more",
             "[JumpBack]back_main_screen"
         ],
-        "focus": "[color:DeepSkyBlue]进入轻松助手任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入轻松助手任务</font>"
+        }
+    },
+
+    "easy_helper_may_be_in_more": {
+        "max_hit": 3,
+        "recognition": "TemplateMatch",
+        "roi": [
+            1066,
+            1,
+            145,
+            533
+        ],
+        "template": "Easy_season/more.png",
+        "green_mask": true,
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 400,
+        "timeout": 2000,
+        "next": [
+            "easy_helper_in_more",
+            "easy_helper_may_be_in_more",
+            "easy_helper_one_key",
+            "[JumpBack]easy_helper_daily"
+        ]
+    },
+    "easy_helper_in_more": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            866,
+            375,
+            316,
+            165
+        ],
+        "template": [
+            "Easy_helper/easy_helper_undone_masked.png",
+            "Easy_helper/easy_helper_undone_masked_1.png"
+        ],
+        "green_mask": true,
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 0,
+        "next": [
+            "easy_helper_one_key",
+            "[JumpBack]easy_helper_daily",
+            "easy_helper_in_more",
+            "easy_helper_may_be_in_more"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入轻松季</font>"
+        }
     },
     "easy_helper_done": {
         "recognition": "TemplateMatch",
@@ -25,7 +78,9 @@
         "pre_delay": 0,
         "action": "StopTask",
         "post_delay": 0,
-        "focus": "[color:DeepSkyBlue]轻松助手已完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">轻松助手已完成</font>"
+        }
     },
     "easy_helper_enter": {
         "recognition": "TemplateMatch",
@@ -35,7 +90,10 @@
             145,
             533
         ],
-        "template": "Easy_helper/easy_helper_undone_masked.png",
+        "template": [
+            "Easy_helper/easy_helper_undone_masked.png",
+            "Easy_helper/easy_helper_undone_masked_1.png"
+        ],
         "green_mask": true,
         "method": 10001,
         "threshold": 0.95,
@@ -44,9 +102,12 @@
         "post_delay": 700,
         "next": [
             "easy_helper_one_key",
-            "[JumpBack]easy_helper_daily"
+            "[JumpBack]easy_helper_daily",
+            "easy_helper_enter"
         ],
-        "focus": "[color:DeepSkyBlue]进入轻松助手[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入轻松助手</font>"
+        }
     },
     "easy_helper_daily": {
         "recognition": "TemplateMatch",
@@ -60,7 +121,9 @@
         "pre_delay": 0,
         "action": "Click",
         "post_delay": 700,
-        "focus": "[color:DeepSkyBlue]点击一键审批[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击一键审批</font>"
+        }
     },
     "easy_helper_one_key": {
         "recognition": "TemplateMatch",
@@ -83,7 +146,9 @@
             "easy_helper_no_gold_sweep",
             "[JumpBack]easy_helper_one_key"
         ],
-        "focus": "[color:DeepSkyBlue]打开轻松助手[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">打开轻松助手</font>"
+        }
     },
     "easy_helper_one_key_done": {
         "recognition": "OCR",
@@ -123,7 +188,9 @@
             "easy_helper_one_key_done",
             "confirm_easy_helper_one_key"
         ],
-        "focus": "[color:DeepSkyBlue]不进行金币扫荡[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">不进行金币扫荡</font>"
+        }
     },
     "confirm_easy_helper_one_key": {
         "recognition": "OCR",
@@ -150,7 +217,9 @@
             "confirm_easy_helper_one_key",
             "confirm_easy_helper_one_key_done"
         ],
-        "focus": "[color:DeepSkyBlue]一键审批[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">一键审批</font>"
+        }
     },
     "confirm_easy_helper_one_key_done": {
         "recognition": "TemplateMatch",
@@ -167,7 +236,9 @@
             "easy_helper_log_on_award_undone",
             "easy_helper_log_on_award_done"
         ],
-        "focus": "[color:DeepSkyBlue]确认一键审批已完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认一键审批已完成</font>"
+        }
     },
     "easy_helper_log_on_award_undone": {
         "recognition": "TemplateMatch",
@@ -187,7 +258,9 @@
             "easy_helper_check_in_log_on_award",
             "[JumpBack]easy_helper_log_on_award_undone"
         ],
-        "focus": "[color:DeepSkyBlue]轻松助手奖励未领取[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">轻松助手奖励未领取</font>"
+        }
     },
     "easy_helper_check_in_log_on_award": {
         "recognition": "TemplateMatch",
@@ -225,7 +298,9 @@
             "easy_helper_privilege_undone",
             "easy_helper_privilege_done"
         ],
-        "focus": "[color:DeepSkyBlue]轻松助手奖励已领取[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">轻松助手奖励已领取</font>"
+        }
     },
     "get_easy_helper_without_log_on_award": {
         "recognition": "TemplateMatch",
@@ -238,8 +313,7 @@
         "template": "Easy_helper/log_on_award.png",
         "inverse": true,
         "pre_delay": 0,
-        "post_wait_freezes": 300,
-        "post_delay": 0,
+        "post_delay": 300,
         "next": [
             "easy_helper_privilege_undone",
             "easy_helper_privilege_done"
@@ -258,7 +332,9 @@
         "action": "Click",
         "post_wait_freezes": 300,
         "post_delay": 0,
-        "focus": "[color:DeepSkyBlue]领取签到奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取签到奖励</font>"
+        }
     },
     "easy_helper_privilege_done": {
         "recognition": "TemplateMatch",
@@ -275,9 +351,12 @@
         "post_wait_freezes": 100,
         "post_delay": 0,
         "next": [
-            "easy_helper_sweep"
+            "easy_helper_sweep",
+            "easy_helper_privilege_done"
         ],
-        "focus": "[color:DeepSkyBlue]轻松特权已完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">轻松特权已完成</font>"
+        }
     },
     "easy_helper_privilege_undone": {
         "recognition": "TemplateMatch",
@@ -297,7 +376,9 @@
             "easy_helper_sweep",
             "easy_helper_privilege_undone"
         ],
-        "focus": "[color:DeepSkyBlue]轻松特权未完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">轻松特权未完成</font>"
+        }
     },
     "easy_helper_sweep": {
         "recognition": "TemplateMatch",
@@ -329,12 +410,43 @@
         "threshold": 0.9,
         "inverse": true,
         "pre_delay": 0,
-        "post_wait_freezes": 100,
-        "post_delay": 0,
-        "next": [
-            "easy_helper_team_dash_sweep"
+        "post_delay": 100,
+        "next": "easy_helper_team_dash_sweep",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">检查能否进行扫荡</font>"
+        }
+    },
+    "easy_helper_team_dash_sweep_check_4x": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            963,
+            498,
+            39,
+            41
         ],
-        "focus": "[color:DeepSkyBlue]检查能否进行扫荡[/color]"
+        "template": "Easy_helper/uncheck.png",
+        "threshold": 0.9,
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 300,
+        "next": [
+            "easy_helper_team_dash_sweep_checked_4x",
+            "easy_helper_team_dash_sweep_check_4x"
+        ]
+    },
+    "easy_helper_team_dash_sweep_checked_4x": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            963,
+            498,
+            39,
+            41
+        ],
+        "template": "Easy_helper/check.png",
+        "threshold": 0.9,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "easy_helper_team_dash_sweep"
     },
     "get_easy_helper_sweep": {
         "recognition": "TemplateMatch",
@@ -358,7 +470,9 @@
             "secret_realm_old_settlement",
             "easy_season_plus_find_sweep_card_event"
         ],
-        "focus": "[color:DeepSkyBlue]点击扫荡按钮[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击扫荡按钮</font>"
+        }
     },
     "easy_helper_can_not_sweep": {
         "recognition": "OCR",
@@ -373,9 +487,7 @@
         ],
         "pre_delay": 0,
         "post_delay": 0,
-        "next": [
-            "easy_helper_team_dash_sweep"
-        ]
+        "next": "easy_helper_team_dash_sweep"
     },
     "check_without_easy_helper_back_to_sweep": {
         "recognition": "TemplateMatch",
@@ -389,8 +501,7 @@
         "threshold": 0.85,
         "inverse": true,
         "pre_delay": 0,
-        "post_wait_freezes": 300,
-        "post_delay": 0,
+        "post_delay": 300,
         "next": [
             "easy_helper_sweep",
             "[JumpBack]easy_helper_celebrate_sweep",
@@ -417,7 +528,9 @@
             "check_no_easy_helper_sweep",
             "[JumpBack]get_easy_helper_sweep"
         ],
-        "focus": "[color:DeepSkyBlue]返回扫荡界面[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">返回扫荡界面</font>"
+        }
     },
     "easy_helper_celebrate_sweep": {
         "recognition": "TemplateMatch",
@@ -433,14 +546,25 @@
         "action": "Click",
         "post_wait_freezes": 100,
         "post_delay": 0,
-        "focus": "[color:DeepSkyBlue]领取扫荡奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取扫荡奖励</font>"
+        }
     },
     "easy_helper_team_dash_sweep": {
+        "recognition": "OCR",
+        "roi": [
+            795,
+            486,
+            474,
+            98
+        ],
+        "expected": "扫荡",
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
             "check_no_easy_helper_team_dash_sweep",
-            "[JumpBack]get_easy_helper_team_dash_sweep"
+            "[JumpBack]get_easy_helper_team_dash_sweep",
+            "easy_helper_back_to_team_dash_sweep"
         ]
     },
     "check_no_easy_helper_team_dash_sweep": {
@@ -454,14 +578,14 @@
         "template": "Easy_helper/team_dash_undone.png",
         "threshold": 0.9,
         "inverse": true,
-        "pre_wait_freezes": 200,
-        "pre_delay": 0,
-        "post_wait_freezes": 100,
-        "post_delay": 0,
+        "pre_delay": 200,
+        "post_delay": 100,
         "next": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]领取扫荡奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取扫荡奖励</font>"
+        }
     },
     "get_easy_helper_team_dash_sweep": {
         "recognition": "TemplateMatch",
@@ -479,9 +603,12 @@
         "post_delay": 0,
         "next": [
             "confirm_easy_helper_team_dash_sweep",
-            "[JumpBack]easy_helper_back_to_team_dash_sweep"
+            "get_easy_helper_team_dash_sweep",
+            "easy_helper_back_to_team_dash_sweep"
         ],
-        "focus": "[color:DeepSkyBlue]开始小队扫荡[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">开始小队扫荡</font>"
+        }
     },
     "confirm_easy_helper_team_dash_sweep": {
         "recognition": "TemplateMatch",
@@ -497,10 +624,12 @@
         "post_wait_freezes": 300,
         "post_delay": 0,
         "next": [
-            "check_easy_helper_back_to_team_dash_sweep",
-            "[JumpBack]easy_helper_back_to_team_dash_sweep"
+            "easy_helper_back_to_team_dash_sweep",
+            "easy_helper_team_dash_sweep"
         ],
-        "focus": "[color:DeepSkyBlue]继续扫荡[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">继续扫荡</font>"
+        }
     },
     "check_easy_helper_back_to_team_dash_sweep": {
         "recognition": "TemplateMatch",
@@ -513,13 +642,14 @@
         "template": "Easy_helper/team_dash_back_to_sweep.png",
         "threshold": 0.9,
         "inverse": true,
-        "pre_delay": 0,
-        "post_wait_freezes": 100,
+        "pre_delay": 100,
         "post_delay": 0,
         "next": [
             "easy_helper_team_dash_sweep"
         ],
-        "focus": "[color:DeepSkyBlue]检测返回图标[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">检测返回图标</font>"
+        }
     },
     "easy_helper_back_to_team_dash_sweep": {
         "recognition": "TemplateMatch",
@@ -535,6 +665,12 @@
         "action": "Click",
         "post_wait_freezes": 100,
         "post_delay": 0,
-        "focus": "[color:DeepSkyBlue]返回小队扫荡界面[/color]"
+        "next": [
+            "easy_helper_back_to_team_dash_sweep",
+            "check_easy_helper_back_to_team_dash_sweep"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">返回小队扫荡界面</font>"
+        }
     }
 }

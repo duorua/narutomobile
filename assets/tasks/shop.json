@@ -1,0 +1,1519 @@
+{
+    "task": [
+        {
+            "name": "商店兑换(beta)",
+            "entry": "shop",
+            "description": "测试商店日常兑换,该功能暂时不受理bug上报<font color=\"tomato\">玉石商店需要二级密码,你需要非常小心,MaaAutoNaruto不会对任何损失负责</font>",
+            "group": [
+                "redeem"
+            ],
+            "option": [
+                "玉石商店",
+                "生存商店",
+                "积分赛商店",
+                "组织商店",
+                "商店结束不返回主界面"
+            ]
+        }
+    ],
+    "option": {
+        "玉石商店": {
+            "type": "switch",
+            "description": "不想代码太乱,只做两个兑换位;目前还没优化好,可能有的选项出错",
+            "cases": [
+                {
+                    "name": "No"
+                },
+                {
+                    "name": "Yes",
+                    "option": [
+                        "玉石商店兑换",
+                        "兑换玉石"
+                    ],
+                    "pipeline_override": {
+                        "shop_to_shop_parent_shop": {
+                            "enabled": true
+                        },
+                        "shop_to_jade_child_shop": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ],
+            "default_case": "No"
+        },
+        "玉石商店兑换": {
+            "type": "select",
+            "description": "一号兑换位物品最好在二号兑换位物品的前面",
+            "cases": [
+                {
+                    "name": "一个兑换位",
+                    "option": [
+                        "玉石一号兑换位",
+                        "玉石一号位兑换数量"
+                    ],
+                    "pipeline_override": {
+                        "shop_jade_child_shop_slot_1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "不兑换"
+                },
+                {
+                    "name": "两个兑换位",
+                    "option": [
+                        "玉石一号兑换位",
+                        "玉石一号位兑换数量",
+                        "玉石二号兑换位",
+                        "玉石二号位兑换数量"
+                    ],
+                    "pipeline_override": {
+                        "shop_jade_child_shop_slot_1": {
+                            "enabled": true
+                        },
+                        "shop_jade_child_shop_slot_2": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ],
+            "default_case": "一个兑换位"
+        },
+        "兑换玉石": {
+            "type": "switch",
+            "description": "将多余的碎片兑换成玉石,只有批量兑换;需要二级密码,你需要非常小心,MaaAutoNaruto不会对任何损失负责",
+            "cases": [
+                {
+                    "name": "No"
+                },
+                {
+                    "name": "Yes",
+                    "option": [
+                        "兑换玉石规则"
+                    ],
+                    "pipeline_override": {
+                        "shop_exchange_jade": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ],
+            "default_case": "No"
+        },
+        "兑换玉石规则": {
+            "type": "select",
+            "description": "设置玉石商店兑换玉石的规则;只会勾选,不会取消",
+            "cases": [
+                {
+                    "name": "按忍者等级",
+                    "option": [
+                        "分级兑换玉石"
+                    ]
+                },
+                {
+                    "name": "自由选择",
+                    "option": [
+                        "自由兑换玉石"
+                    ]
+                }
+            ],
+            "default_case": "按忍者等级"
+        },
+        "分级兑换玉石": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "A忍及以下",
+                    "pipeline_override": {
+                        "shop_exchange_jade_not_check_A": {
+                            "enabled": true
+                        },
+                        "shop_exchange_jade_not_check_B": {
+                            "enabled": true
+                        },
+                        "shop_exchange_jade_not_check_C": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "S忍及以下",
+                    "pipeline_override": {
+                        "shop_exchange_jade_not_check_S": {
+                            "enabled": true
+                        },
+                        "shop_exchange_jade_not_check_A": {
+                            "enabled": true
+                        },
+                        "shop_exchange_jade_not_check_B": {
+                            "enabled": true
+                        },
+                        "shop_exchange_jade_not_check_C": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "B忍及以下",
+                    "pipeline_override": {
+                        "shop_exchange_jade_not_check_B": {
+                            "enabled": true
+                        },
+                        "shop_exchange_jade_not_check_C": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "C忍",
+                    "pipeline_override": {
+                        "shop_exchange_jade_not_check_C": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ],
+            "default_case": "A忍及以下"
+        },
+        "自由兑换玉石": {
+            "type": "checkbox",
+            "cases": [
+                {
+                    "name": "兑换S忍",
+                    "pipeline_override": {
+                        "shop_exchange_jade_not_check_S": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "兑换A忍",
+                    "pipeline_override": {
+                        "shop_exchange_jade_not_check_B": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "兑换B忍",
+                    "pipeline_override": {
+                        "shop_exchange_jade_not_check_C": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "兑换C忍",
+                    "pipeline_override": {
+                        "shop_exchange_jade_not_check_C": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ],
+            "default_case": [
+                "兑换S忍",
+                "兑换A忍",
+                "兑换B忍",
+                "兑换C忍"
+            ]
+        },
+        "玉石一号兑换位": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "old蛇"
+                },
+                {
+                    "name": "百战蛇",
+                    "pipeline_override": {
+                        "shop_jade_child_shop_slot_1": {
+                            "anchor": {
+                                "jade_child_shop_slot_1": "shop_jade_child_shop_fight_snake"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "old水",
+                    "pipeline_override": {
+                        "shop_jade_child_shop_slot_1": {
+                            "anchor": {
+                                "jade_child_shop_slot_1": "shop_jade_child_shop_old_water"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "百战水",
+                    "pipeline_override": {
+                        "shop_jade_child_shop_slot_1": {
+                            "anchor": {
+                                "jade_child_shop_slot_1": "shop_jade_child_shop_fight_water"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "old自",
+                    "pipeline_override": {
+                        "shop_jade_child_shop_slot_1": {
+                            "anchor": {
+                                "jade_child_shop_slot_1": "shop_jade_child_shop_the_oldest"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "一尾鸣人",
+                    "pipeline_override": {
+                        "shop_jade_child_shop_slot_1": {
+                            "anchor": {
+                                "jade_child_shop_slot_1": "shop_jade_child_shop_one_tail_naruto"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "6级红勾玉",
+                    "pipeline_override": {
+                        "shop_jade_child_shop_slot_1": {
+                            "anchor": {
+                                "jade_child_shop_slot_1": "shop_jade_child_shop_red_jade"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "6级青勾玉",
+                    "pipeline_override": {
+                        "shop_jade_child_shop_slot_1": {
+                            "anchor": {
+                                "jade_child_shop_slot_1": "shop_jade_child_shop_cyan_jade"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "轮回石",
+                    "pipeline_override": {
+                        "shop_jade_child_shop_slot_1": {
+                            "anchor": {
+                                "jade_child_shop_slot_1": "shop_jade_child_shop_reincarnation_stone"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "声望",
+                    "description": "推荐一个雷霆",
+                    "pipeline_override": {
+                        "shop_jade_child_shop_slot_1": {
+                            "anchor": {
+                                "jade_child_shop_slot_1": "shop_jade_child_shop_fame"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "奥秘精华",
+                    "pipeline_override": {
+                        "shop_jade_child_shop_slot_1": {
+                            "anchor": {
+                                "jade_child_shop_slot_1": "shop_jade_child_shop_mystery_essence"
+                            }
+                        }
+                    }
+                }
+            ],
+            "default_case": "old蛇"
+        },
+        "玉石二号兑换位": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "old蛇"
+                },
+                {
+                    "name": "百战蛇",
+                    "pipeline_override": {
+                        "shop_jade_child_shop_slot_2": {
+                            "anchor": {
+                                "jade_child_shop_slot_1": "",
+                                "jade_child_shop_slot_2": "shop_jade_child_shop_fight_snake"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "old水",
+                    "pipeline_override": {
+                        "shop_jade_child_shop_slot_2": {
+                            "anchor": {
+                                "jade_child_shop_slot_1": "",
+                                "jade_child_shop_slot_2": "shop_jade_child_shop_old_water"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "百战水",
+                    "pipeline_override": {
+                        "shop_jade_child_shop_slot_2": {
+                            "anchor": {
+                                "jade_child_shop_slot_1": "",
+                                "jade_child_shop_slot_2": "shop_jade_child_shop_fight_water"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "old自",
+                    "pipeline_override": {
+                        "shop_jade_child_shop_slot_2": {
+                            "anchor": {
+                                "jade_child_shop_slot_1": "",
+                                "jade_child_shop_slot_2": "shop_jade_child_shop_the_oldest"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "一尾鸣人",
+                    "pipeline_override": {
+                        "shop_jade_child_shop_slot_2": {
+                            "anchor": {
+                                "jade_child_shop_slot_1": "",
+                                "jade_child_shop_slot_2": "shop_jade_child_shop_one_tail_naruto"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "6级红勾玉",
+                    "pipeline_override": {
+                        "shop_jade_child_shop_slot_2": {
+                            "anchor": {
+                                "jade_child_shop_slot_1": "",
+                                "jade_child_shop_slot_2": "shop_jade_child_shop_red_jade"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "6级青勾玉",
+                    "pipeline_override": {
+                        "shop_jade_child_shop_slot_2": {
+                            "anchor": {
+                                "jade_child_shop_slot_1": "",
+                                "jade_child_shop_slot_2": "shop_jade_child_shop_cyan_jade"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "轮回石",
+                    "pipeline_override": {
+                        "shop_jade_child_shop_slot_2": {
+                            "anchor": {
+                                "jade_child_shop_slot_1": "",
+                                "jade_child_shop_slot_2": "shop_jade_child_shop_reincarnation_stone"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "声望",
+                    "description": "推荐一个雷霆",
+                    "pipeline_override": {
+                        "shop_jade_child_shop_slot_2": {
+                            "anchor": {
+                                "jade_child_shop_slot_1": "",
+                                "jade_child_shop_slot_2": "shop_jade_child_shop_fame"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "奥秘精华",
+                    "pipeline_override": {
+                        "shop_jade_child_shop_slot_2": {
+                            "anchor": {
+                                "jade_child_shop_slot_1": "",
+                                "jade_child_shop_slot_2": "shop_jade_child_shop_mystery_essence"
+                            }
+                        }
+                    }
+                }
+            ],
+            "default_case": "old蛇"
+        },
+        "玉石一号位兑换数量": {
+            "type": "input",
+            "description": "兑换多个可能存在问题",
+            "inputs": [
+                {
+                    "name": "一号数量",
+                    "label": "一号数量",
+                    "description": "输入需要兑换的数量,最大10",
+                    "default": "1",
+                    "pipeline_type": "int",
+                    "verify": "^([1-9]|10)$"
+                }
+            ],
+            "pipeline_override": {
+                "jade_good_slot_1_set": {
+                    "max_hit": "{一号数量}"
+                }
+            }
+        },
+        "玉石二号位兑换数量": {
+            "type": "input",
+            "description": "兑换多个可能存在问题",
+            "inputs": [
+                {
+                    "name": "二号数量",
+                    "label": "二号数量",
+                    "description": "输入需要兑换的数量,最大10",
+                    "default": "1",
+                    "pipeline_type": "int",
+                    "verify": "^([1-9]|10)$"
+                }
+            ],
+            "pipeline_override": {
+                "jade_good_slot_2_set": {
+                    "max_hit": "{二号数量}"
+                }
+            }
+        },
+        "生存商店": {
+            "type": "switch",
+            "description": "不想代码太乱,只做两个兑换位;目前还没优化好,可能有的选项出错",
+            "cases": [
+                {
+                    "name": "No"
+                },
+                {
+                    "name": "Yes",
+                    "option": [
+                        "生存商店兑换"
+                    ],
+                    "pipeline_override": {
+                        "shop_to_play_methon_parent_shop": {
+                            "enabled": true
+                        },
+                        "shop_to_survival_child_shop": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ],
+            "default_case": "No"
+        },
+        "生存商店兑换": {
+            "type": "select",
+            "description": "一号兑换位物品最好在二号兑换位物品的前面",
+            "cases": [
+                {
+                    "name": "一个兑换位",
+                    "option": [
+                        "生存一号兑换位",
+                        "生存一号位兑换数量"
+                    ],
+                    "pipeline_override": {
+                        "shop_survival_child_shop_slot_1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "不兑换"
+                },
+                {
+                    "name": "两个兑换位",
+                    "option": [
+                        "生存一号兑换位",
+                        "生存一号位兑换数量",
+                        "生存二号兑换位",
+                        "生存二号位兑换数量"
+                    ],
+                    "pipeline_override": {
+                        "shop_survival_child_shop_slot_1": {
+                            "enabled": true
+                        },
+                        "shop_survival_child_shop_slot_2": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ],
+            "default_case": "一个兑换位"
+        },
+        "生存一号兑换位": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "凯",
+                    "pipeline_override": {
+                        "shop_survival_child_shop_slot_1": {
+                            "anchor": {
+                                "survival_child_shop_slot_1": "shop_survival_child_shop_gai"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "红豆"
+                },
+                {
+                    "name": "土台",
+                    "pipeline_override": {
+                        "shop_survival_child_shop_slot_1": {
+                            "anchor": {
+                                "survival_child_shop_slot_1": "shop_survival_child_shop_dodai"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "一尾鸣人",
+                    "pipeline_override": {
+                        "shop_survival_child_shop_slot_1": {
+                            "anchor": {
+                                "survival_child_shop_slot_1": "shop_survival_child_shop_one_tail_naruto"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "重铸符",
+                    "pipeline_override": {
+                        "shop_survival_child_shop_slot_1": {
+                            "anchor": {
+                                "survival_child_shop_slot_1": "shop_survival_child_shop_recast_rune"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "疾风传井野",
+                    "pipeline_override": {
+                        "shop_survival_child_shop_slot_1": {
+                            "anchor": {
+                                "survival_child_shop_slot_1": "shop_survival_child_shop_ino_Shippuden"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "疾风传手鞠",
+                    "pipeline_override": {
+                        "shop_survival_child_shop_slot_1": {
+                            "anchor": {
+                                "survival_child_shop_slot_1": "shop_survival_child_shop_temari_Shippuden"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "声望",
+                    "pipeline_override": {
+                        "shop_survival_child_shop_slot_1": {
+                            "anchor": {
+                                "survival_child_shop_slot_1": "shop_survival_child_shop_fame"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "轮回石",
+                    "pipeline_override": {
+                        "shop_survival_child_shop_slot_1": {
+                            "anchor": {
+                                "survival_child_shop_slot_1": "shop_survival_child_shop_reincarnation_stone"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "忍玉",
+                    "pipeline_override": {
+                        "shop_survival_child_shop_slot_1": {
+                            "anchor": {
+                                "survival_child_shop_slot_1": "shop_survival_child_shop_ninja_jade"
+                            }
+                        }
+                    }
+                }
+            ],
+            "default_case": "凯"
+        },
+        "生存二号兑换位": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "凯",
+                    "pipeline_override": {
+                        "shop_survival_child_shop_slot_2": {
+                            "anchor": {
+                                "survival_child_shop_slot_1": "",
+                                "survival_child_shop_slot_2": "shop_survival_child_shop_gai"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "红豆"
+                },
+                {
+                    "name": "土台",
+                    "pipeline_override": {
+                        "shop_survival_child_shop_slot_2": {
+                            "anchor": {
+                                "survival_child_shop_slot_1": "",
+                                "survival_child_shop_slot_2": "shop_survival_child_shop_dodai"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "一尾鸣人",
+                    "pipeline_override": {
+                        "shop_survival_child_shop_slot_2": {
+                            "anchor": {
+                                "survival_child_shop_slot_1": "",
+                                "survival_child_shop_slot_2": "shop_survival_child_shop_one_tail_naruto"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "重铸符",
+                    "pipeline_override": {
+                        "shop_survival_child_shop_slot_2": {
+                            "anchor": {
+                                "survival_child_shop_slot_1": "",
+                                "survival_child_shop_slot_2": "shop_survival_child_shop_recast_rune"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "疾风传井野",
+                    "pipeline_override": {
+                        "shop_survival_child_shop_slot_2": {
+                            "anchor": {
+                                "survival_child_shop_slot_1": "",
+                                "survival_child_shop_slot_2": "shop_survival_child_shop_ino_Shippuden"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "疾风传手鞠",
+                    "pipeline_override": {
+                        "shop_survival_child_shop_slot_2": {
+                            "anchor": {
+                                "survival_child_shop_slot_1": "",
+                                "survival_child_shop_slot_2": "shop_survival_child_shop_temari_Shippuden"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "声望",
+                    "pipeline_override": {
+                        "shop_survival_child_shop_slot_2": {
+                            "anchor": {
+                                "survival_child_shop_slot_1": "",
+                                "survival_child_shop_slot_2": "shop_survival_child_shop_fame"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "轮回石",
+                    "pipeline_override": {
+                        "shop_survival_child_shop_slot_2": {
+                            "anchor": {
+                                "survival_child_shop_slot_1": "",
+                                "survival_child_shop_slot_2": "shop_survival_child_shop_reincarnation_stone"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "忍玉",
+                    "pipeline_override": {
+                        "shop_survival_child_shop_slot_2": {
+                            "anchor": {
+                                "survival_child_shop_slot_1": "",
+                                "survival_child_shop_slot_2": "shop_survival_child_shop_ninja_jade"
+                            }
+                        }
+                    }
+                }
+            ],
+            "default_case": "凯"
+        },
+        "生存一号位兑换数量": {
+            "type": "input",
+            "description": "兑换多个可能存在问题",
+            "inputs": [
+                {
+                    "name": "一号数量",
+                    "label": "一号数量",
+                    "description": "输入需要兑换的数量,最大10",
+                    "default": "1",
+                    "pipeline_type": "int",
+                    "verify": "^([1-9]|1[0-4])$"
+                }
+            ],
+            "pipeline_override": {
+                "survival_good_slot_1_set": {
+                    "max_hit": "{一号数量}"
+                }
+            }
+        },
+        "生存二号位兑换数量": {
+            "type": "input",
+            "description": "兑换多个可能存在问题",
+            "inputs": [
+                {
+                    "name": "二号数量",
+                    "label": "二号数量",
+                    "description": "输入需要兑换的数量,最大10",
+                    "default": "1",
+                    "pipeline_type": "int",
+                    "verify": "^([1-9]|1[0-4])$"
+                }
+            ],
+            "pipeline_override": {
+                "survival_good_slot_2_set": {
+                    "max_hit": "{二号数量}"
+                }
+            }
+        },
+        "积分赛商店": {
+            "type": "switch",
+            "description": "不想代码太乱,只做两个兑换位;目前还没优化好,可能有的选项出错",
+            "cases": [
+                {
+                    "name": "No"
+                },
+                {
+                    "name": "Yes",
+                    "option": [
+                        "积分赛商店兑换"
+                    ],
+                    "pipeline_override": {
+                        "shop_to_play_methon_parent_shop": {
+                            "enabled": true
+                        },
+                        "shop_to_point_race_child_shop": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ],
+            "default_case": "No"
+        },
+        "积分赛商店兑换": {
+            "type": "select",
+            "description": "一号兑换位物品最好在二号兑换位物品的前面",
+            "cases": [
+                {
+                    "name": "一个兑换位",
+                    "option": [
+                        "积分赛一号兑换位",
+                        "积分赛一号位兑换数量"
+                    ],
+                    "pipeline_override": {
+                        "shop_point_race_child_shop_slot_1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "不兑换"
+                },
+                {
+                    "name": "两个兑换位",
+                    "option": [
+                        "积分赛一号兑换位",
+                        "积分赛一号位兑换数量",
+                        "积分赛二号兑换位",
+                        "积分赛二号位兑换数量"
+                    ],
+                    "pipeline_override": {
+                        "shop_point_race_child_shop_slot_1": {
+                            "enabled": true
+                        },
+                        "shop_point_race_child_shop_slot_2": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ],
+            "default_case": "一个兑换位"
+        },
+        "积分赛一号兑换位": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "蝎"
+                },
+                {
+                    "name": "死司凭血飞段",
+                    "pipeline_override": {
+                        "shop_point_race_child_shop_slot_1": {
+                            "anchor": {
+                                "point_race_child_shop_slot_1": "shop_point_race_child_shop_black_fly"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "高级通灵卷轴",
+                    "pipeline_override": {
+                        "shop_point_race_child_shop_slot_1": {
+                            "anchor": {
+                                "point_race_child_shop_slot_1": "shop_point_race_child_shop_advance_summon_scroll"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "积分赛宝箱",
+                    "pipeline_override": {
+                        "shop_point_race_child_shop_slot_1": {
+                            "anchor": {
+                                "point_race_child_shop_slot_1": "shop_point_race_child_shop_point_race_box"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "鬼鲛",
+                    "pipeline_override": {
+                        "shop_point_race_child_shop_slot_1": {
+                            "anchor": {
+                                "point_race_child_shop_slot_1": "shop_point_race_child_shop_kisame"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "咒印君麻吕",
+                    "pipeline_override": {
+                        "shop_point_race_child_shop_slot_1": {
+                            "anchor": {
+                                "point_race_child_shop_slot_1": "shop_point_race_child_shop_kimimaro_Curse_Mark"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "疾风传木叶丸",
+                    "pipeline_override": {
+                        "shop_point_race_child_shop_slot_1": {
+                            "anchor": {
+                                "point_race_child_shop_slot_1": "shop_point_race_child_shop_konohamaru_Shippuden"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "忍玉",
+                    "pipeline_override": {
+                        "shop_point_race_child_shop_slot_1": {
+                            "anchor": {
+                                "point_race_child_shop_slot_1": "shop_point_race_child_shop_ninja_jade"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "声望",
+                    "pipeline_override": {
+                        "shop_point_race_child_shop_slot_1": {
+                            "anchor": {
+                                "point_race_child_shop_slot_1": "shop_point_race_child_shop_fame"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "轮回石",
+                    "pipeline_override": {
+                        "shop_point_race_child_shop_slot_1": {
+                            "anchor": {
+                                "point_race_child_shop_slot_1": "shop_point_race_child_shop_reincarnation_stone"
+                            }
+                        }
+                    }
+                }
+            ],
+            "default_case": "蝎"
+        },
+        "积分赛二号兑换位": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "蝎"
+                },
+                {
+                    "name": "死司凭血飞段",
+                    "pipeline_override": {
+                        "shop_point_race_child_shop_slot_2": {
+                            "anchor": {
+                                "point_race_child_shop_slot_1": "",
+                                "point_race_child_shop_slot_2": "shop_point_race_child_shop_black_fly"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "高级通灵卷轴",
+                    "pipeline_override": {
+                        "shop_point_race_child_shop_slot_2": {
+                            "anchor": {
+                                "point_race_child_shop_slot_1": "",
+                                "point_race_child_shop_slot_2": "shop_point_race_child_shop_advance_summon_scroll"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "积分赛宝箱",
+                    "pipeline_override": {
+                        "shop_point_race_child_shop_slot_2": {
+                            "anchor": {
+                                "point_race_child_shop_slot_1": "",
+                                "point_race_child_shop_slot_2": "shop_point_race_child_shop_point_race_box"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "鬼鲛",
+                    "pipeline_override": {
+                        "shop_point_race_child_shop_slot_2": {
+                            "anchor": {
+                                "point_race_child_shop_slot_1": "",
+                                "point_race_child_shop_slot_2": "shop_point_race_child_shop_kisame"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "咒印君麻吕",
+                    "pipeline_override": {
+                        "shop_point_race_child_shop_slot_2": {
+                            "anchor": {
+                                "point_race_child_shop_slot_1": "",
+                                "point_race_child_shop_slot_2": "shop_point_race_child_shop_kimimaro_Curse_Mark"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "疾风传木叶丸",
+                    "pipeline_override": {
+                        "shop_point_race_child_shop_slot_2": {
+                            "anchor": {
+                                "point_race_child_shop_slot_1": "",
+                                "point_race_child_shop_slot_2": "shop_point_race_child_shop_konohamaru_Shippuden"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "忍玉",
+                    "pipeline_override": {
+                        "shop_point_race_child_shop_slot_2": {
+                            "anchor": {
+                                "point_race_child_shop_slot_1": "",
+                                "point_race_child_shop_slot_2": "shop_point_race_child_shop_ninja_jade"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "声望",
+                    "pipeline_override": {
+                        "shop_point_race_child_shop_slot_2": {
+                            "anchor": {
+                                "point_race_child_shop_slot_1": "",
+                                "point_race_child_shop_slot_2": "shop_point_race_child_shop_fame"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "轮回石",
+                    "pipeline_override": {
+                        "shop_point_race_child_shop_slot_2": {
+                            "anchor": {
+                                "point_race_child_shop_slot_1": "",
+                                "point_race_child_shop_slot_2": "shop_point_race_child_shop_reincarnation_stone"
+                            }
+                        }
+                    }
+                }
+            ],
+            "default_case": "蝎"
+        },
+        "积分赛一号位兑换数量": {
+            "type": "input",
+            "description": "兑换多个可能存在问题",
+            "inputs": [
+                {
+                    "name": "一号数量",
+                    "label": "一号数量",
+                    "description": "输入需要兑换的数量,最大10",
+                    "default": "1",
+                    "pipeline_type": "int",
+                    "verify": "^([1-9]|10)$"
+                }
+            ],
+            "pipeline_override": {
+                "point_race_good_slot_1_set": {
+                    "max_hit": "{一号数量}"
+                }
+            }
+        },
+        "积分赛二号位兑换数量": {
+            "type": "input",
+            "description": "兑换多个可能存在问题",
+            "inputs": [
+                {
+                    "name": "二号数量",
+                    "label": "二号数量",
+                    "description": "输入需要兑换的数量,最大10",
+                    "default": "1",
+                    "pipeline_type": "int",
+                    "verify": "^([1-9]|10)$"
+                }
+            ],
+            "pipeline_override": {
+                "point_race_good_slot_2_set": {
+                    "max_hit": "{二号数量}"
+                }
+            }
+        },
+        "组织商店": {
+            "type": "switch",
+            "description": "不想代码太乱,只做两个兑换位;目前还没优化好,可能有的选项出错",
+            "cases": [
+                {
+                    "name": "No"
+                },
+                {
+                    "name": "Yes",
+                    "option": [
+                        "组织商店兑换"
+                    ],
+                    "pipeline_override": {
+                        "shop_to_play_methon_parent_shop": {
+                            "enabled": true
+                        },
+                        "shop_to_group_child_shop": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ],
+            "default_case": "No"
+        },
+        "组织商店兑换": {
+            "type": "select",
+            "description": "一号兑换位物品最好在二号兑换位物品的前面",
+            "cases": [
+                {
+                    "name": "一个兑换位",
+                    "option": [
+                        "组织一号兑换位",
+                        "组织一号位兑换数量"
+                    ],
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "不兑换"
+                },
+                {
+                    "name": "两个兑换位",
+                    "option": [
+                        "组织一号兑换位",
+                        "组织一号位兑换数量",
+                        "组织二号兑换位",
+                        "组织二号位兑换数量"
+                    ],
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_1": {
+                            "enabled": true
+                        },
+                        "shop_group_child_shop_slot_2": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ],
+            "default_case": "一个兑换位"
+        },
+        "组织一号兑换位": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "阿斯玛"
+                },
+                {
+                    "name": "疾风传鸣人",
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_1": {
+                            "anchor": {
+                                "group_child_shop_slot_1": "shop_group_child_shop_naruto_Shippuden"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "疾风传樱",
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_1": {
+                            "anchor": {
+                                "group_child_shop_slot_1": "shop_group_child_shop_sakura_Shippuden"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "疾风传井野",
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_1": {
+                            "anchor": {
+                                "group_child_shop_slot_1": "shop_group_child_shop_ino_Shippuden"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "随机忍者",
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_1": {
+                            "anchor": {
+                                "group_child_shop_slot_1": "shop_group_child_shop_random_ninja"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "组织饰品礼盒",
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_1": {
+                            "anchor": {
+                                "group_child_shop_slot_1": "shop_group_child_shop_group_box"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "轮回石",
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_1": {
+                            "anchor": {
+                                "group_child_shop_slot_1": "shop_group_child_shop_reincarnation_stone"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "忍玉",
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_1": {
+                            "anchor": {
+                                "group_child_shop_slot_1": "shop_group_child_shop_ninja_jade"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "铜币",
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_1": {
+                            "anchor": {
+                                "group_child_shop_slot_1": "shop_group_child_shop_copper"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "秘术之尘",
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_1": {
+                            "anchor": {
+                                "group_child_shop_slot_1": "shop_group_child_shop_magic_dust"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "秘术之星",
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_1": {
+                            "anchor": {
+                                "group_child_shop_slot_1": "shop_group_child_shop_magic_star"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "奥秘精华",
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_1": {
+                            "anchor": {
+                                "group_child_shop_slot_1": "shop_group_child_shop_mystery_essence"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "声望",
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_1": {
+                            "anchor": {
+                                "group_child_shop_slot_1": "shop_group_child_shop_fame"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "随机三级勾玉",
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_1": {
+                            "anchor": {
+                                "group_child_shop_slot_1": "shop_group_child_shop_random_level_3_magatama"
+                            }
+                        }
+                    }
+                }
+            ],
+            "default_case": "阿斯玛"
+        },
+        "组织二号兑换位": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "阿斯玛"
+                },
+                {
+                    "name": "疾风传鸣人",
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_2": {
+                            "anchor": {
+                                "group_child_shop_slot_1": "",
+                                "group_child_shop_slot_2": "shop_group_child_shop_naruto_Shippuden"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "疾风传樱",
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_2": {
+                            "anchor": {
+                                "group_child_shop_slot_1": "",
+                                "group_child_shop_slot_2": "shop_group_child_shop_sakura_Shippuden"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "疾风传井野",
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_2": {
+                            "anchor": {
+                                "group_child_shop_slot_1": "",
+                                "group_child_shop_slot_2": "shop_group_child_shop_ino_Shippuden"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "随机忍者",
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_2": {
+                            "anchor": {
+                                "group_child_shop_slot_1": "",
+                                "group_child_shop_slot_2": "shop_group_child_shop_random_ninja"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "组织饰品礼盒",
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_2": {
+                            "anchor": {
+                                "group_child_shop_slot_1": "",
+                                "group_child_shop_slot_2": "shop_group_child_shop_group_box"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "轮回石",
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_2": {
+                            "anchor": {
+                                "group_child_shop_slot_1": "",
+                                "group_child_shop_slot_2": "shop_group_child_shop_reincarnation_stone"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "忍玉",
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_2": {
+                            "anchor": {
+                                "group_child_shop_slot_1": "",
+                                "group_child_shop_slot_2": "shop_group_child_shop_ninja_jade"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "铜币",
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_2": {
+                            "anchor": {
+                                "group_child_shop_slot_1": "",
+                                "group_child_shop_slot_2": "shop_group_child_shop_copper"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "秘术之尘",
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_2": {
+                            "anchor": {
+                                "group_child_shop_slot_1": "",
+                                "group_child_shop_slot_2": "shop_group_child_shop_magic_dust"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "秘术之星",
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_2": {
+                            "anchor": {
+                                "group_child_shop_slot_1": "",
+                                "group_child_shop_slot_2": "shop_group_child_shop_magic_star"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "奥秘精华",
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_2": {
+                            "anchor": {
+                                "group_child_shop_slot_1": "",
+                                "group_child_shop_slot_2": "shop_group_child_shop_mystery_essence"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "声望",
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_2": {
+                            "anchor": {
+                                "group_child_shop_slot_1": "",
+                                "group_child_shop_slot_2": "shop_group_child_shop_fame"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "随机三级勾玉",
+                    "pipeline_override": {
+                        "shop_group_child_shop_slot_2": {
+                            "anchor": {
+                                "group_child_shop_slot_1": "",
+                                "group_child_shop_slot_2": "shop_group_child_shop_random_level_3_magatama"
+                            }
+                        }
+                    }
+                }
+            ],
+            "default_case": "阿斯玛"
+        },
+        "组织一号位兑换数量": {
+            "type": "input",
+            "description": "兑换多个可能存在问题",
+            "inputs": [
+                {
+                    "name": "一号数量",
+                    "label": "一号数量",
+                    "description": "输入需要兑换的数量,最大10",
+                    "default": "1",
+                    "pipeline_type": "int",
+                    "verify": "^([1-9]|[1-2][0-9]|3[0-5])$"
+                }
+            ],
+            "pipeline_override": {
+                "group_good_slot_1_set": {
+                    "max_hit": "{一号数量}"
+                }
+            }
+        },
+        "组织二号位兑换数量": {
+            "type": "input",
+            "description": "兑换多个可能存在问题",
+            "inputs": [
+                {
+                    "name": "二号数量",
+                    "label": "二号数量",
+                    "description": "输入需要兑换的数量,最大10",
+                    "default": "1",
+                    "pipeline_type": "int",
+                    "verify": "^([1-9]|[1-2][0-9]|3[0-5])$"
+                }
+            ],
+            "pipeline_override": {
+                "group_good_slot_2_set": {
+                    "max_hit": "{二号数量}"
+                }
+            }
+        },
+        "商店结束不返回主界面": {
+            "type": "switch",
+            "description": "方便拼接商店兑换任务,节约时间;开启后任务结束不返回主界面",
+
+            "cases": [
+                {
+                    "name": "No"
+                },
+                {
+                    "name": "Yes",
+                    "pipeline_override": {
+                        "shop_done": {
+                            "action": "StopTask"
+                        }
+                    }
+                }
+            ],
+            "default_case": "No"
+        }
+    }
+}

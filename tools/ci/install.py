@@ -94,6 +94,12 @@ def install_resource(version):
         dirs_exist_ok=True,
     )
 
+    shutil.copytree(
+        working_dir / "assets" / "tasks",
+        install_path / "tasks",
+        dirs_exist_ok=True,
+    )
+
     shutil.copy2(
         working_dir / "assets" / "interface.json",
         install_path,
@@ -103,17 +109,25 @@ def install_resource(version):
         interface = jsonc.load(f)
 
     interface["version"] = version
+    announcements = interface.get("welcome", [])
+    if isinstance(announcements, str):
+        announcements = [announcements]
+    elif not isinstance(announcements, list):
+        announcements = []
+
     if "beta" in version:
-        interface["welcome"] = "你正在使用的是公测版，这不是一个稳定版本！"
-    if "ci" in version:
-        interface["welcome"] = "欢迎使用内部测试版本，包含最不稳定但是最新的功能。"
+        announcements.insert(0, "你正在使用的是公测版，这不是一个稳定版本！")
+    elif "ci" in version:
+        announcements.insert(0, "欢迎使用内部测试版本，包含最不稳定但是最新的功能。")
+
+    interface["welcome"] = announcements
 
     with open(install_path / "interface.json", "w", encoding="utf-8") as f:
         jsonc.dump(interface, f, ensure_ascii=False, indent=4)
 
 
 def install_chores():
-    for file in ["README.md", "LICENSE", "requirements.txt", "CONTACT"]:
+    for file in ["README.md", "LICENSE", "requirements.txt", "CONTACT", "DISCLAIMER.md"]:
         shutil.copy2(
             working_dir / file,
             install_path,

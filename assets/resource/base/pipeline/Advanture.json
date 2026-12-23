@@ -7,7 +7,9 @@
             "[JumpBack]advanture_entry",
             "[JumpBack]back_main_screen"
         ],
-        "focus": "[color:DeepSkyBlue]进入冒险副本任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入冒险副本任务</font>"
+        }
     },
     "advanture_entry": {
         "recognition": "TemplateMatch",
@@ -18,9 +20,12 @@
             177
         ],
         "template": "Advanture/advanture_entry.png",
+        "pre_delay": 0,
         "action": "Click",
         "post_delay": 3000,
-        "focus": "[color:DeepSkyBlue]进入冒险副本入口[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入冒险副本入口</font>"
+        }
     },
     "advanture_in_level_roll": {
         "recognition": "TemplateMatch",
@@ -32,11 +37,41 @@
         ],
         "template": "Advanture/level_roll.png",
         "threshold": 0.9,
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "advanture_check_no_next_roll",
             "[JumpBack]advanture_to_next_roll"
         ],
-        "focus": "[color:DeepSkyBlue]已经在冒险副本[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">已经在冒险副本</font>"
+        }
+    },
+    "advanture_no_next_roll": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            0,
+            0,
+            363,
+            258
+        ],
+        "template": "Advanture/in_advanture.png",
+        "threshold": 0.9,
+        "pre_delay": 0,
+        "action": "Click",
+        "target": [
+            593,
+            318,
+            81,
+            88
+        ],
+        "post_delay": 0,
+        "next": [
+            "advanture_new_level_undone",
+            "naruto_journey_new_level_undone",
+            "advanture_check_no_next_roll"
+        ],
+        "on_error": ["advanture_new_level_done"]
     },
     "advanture_check_no_next_roll": {
         "recognition": "TemplateMatch",
@@ -48,19 +83,18 @@
         ],
         "template": "Advanture/next_roll.png",
         "inverse": true,
-        "action": "Click",
-        "target": [
-            593,
-            318,
-            81,
-            88
-        ],
-        "post_delay": 900,
+        "pre_delay": 0,
+        "post_wait_freezes": 500,
+        "post_delay": 0,
         "next": [
             "advanture_new_level_undone",
-            "naruto_journey_new_level_undone"
+            "naruto_journey_new_level_undone",
+            "advanture_no_next_roll"
         ],
-        "focus": "[color:DeepSkyBlue]确定没有下一个章节[/color]"
+        "on_error": ["advanture_new_level_done"],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确定没有下一个章节</font>"
+        }
     },
     "advanture_to_next_roll": {
         "recognition": "TemplateMatch",
@@ -71,6 +105,7 @@
             83
         ],
         "template": "Advanture/next_roll.png",
+        "pre_delay": 0,
         "action": "Click",
         "target": [
             1109,
@@ -79,7 +114,9 @@
             82
         ],
         "post_delay": 900,
-        "focus": "[color:DeepSkyBlue]进入冒险副本下一个章节[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入冒险副本下一个章节</font>"
+        }
     },
     "advanture_new_level_undone": {
         "recognition": "TemplateMatch",
@@ -90,6 +127,8 @@
             204
         ],
         "template": "Advanture/new_level_undone.png",
+        "threshold": 0.8,
+        "pre_delay": 0,
         "action": "Click",
         "post_delay": 900,
         "next": [
@@ -98,7 +137,17 @@
             "level_not_enough",
             "advanture_new_level_undone"
         ],
-        "focus": "[color:DeepSkyBlue]进入冒险副本新关卡[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入冒险副本新关卡</font>"
+        }
+    },
+    "advanture_new_level_done": {
+        "pre_delay": 0,
+        "action": "StopTask",
+        "post_delay": 0,
+        "focus": {
+            "Node.Action.Starting": "<font color=\"tomato\">关卡可能已经打完了,也可能是未适配的关卡ui</font>"
+        }
     },
     "level_not_enough": {
         "recognition": "TemplateMatch",
@@ -109,8 +158,12 @@
             151
         ],
         "template": "Advanture/level_not_enough.png",
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": "back_main_screen_and_stop",
-        "focus": "等级不足"
+        "focus": {
+            "Node.Action.Starting": "等级不足"
+        }
     },
     "naruto_journey_new_level_undone": {
         "recognition": "TemplateMatch",
@@ -121,6 +174,7 @@
             130
         ],
         "template": "Advanture/naruto_journey_new_level_undone.png",
+        "pre_delay": 0,
         "action": "Click",
         "post_delay": 900,
         "next": [
@@ -128,7 +182,9 @@
             "[JumpBack]get_red_envelope",
             "naruto_journey_new_level_undone"
         ],
-        "focus": "[color:DeepSkyBlue]进入冒险副本鸣人征程新关卡[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入冒险副本鸣人征程新关卡</font>"
+        }
     },
     "advanture_go_fight": {
         "recognition": "TemplateMatch",
@@ -139,6 +195,7 @@
             301
         ],
         "template": "Advanture/go_fight.png",
+        "pre_delay": 0,
         "action": "Click",
         "post_delay": 900,
         "rate_limit": 500,
@@ -153,7 +210,9 @@
             "advanture_go_fight",
             "[JumpBack]advanture_skip_dialogue"
         ],
-        "focus": "[color:DeepSkyBlue]开始战斗[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">开始战斗</font>"
+        }
     },
     "advanture_skip_dialogue": {
         "recognition": "TemplateMatch",
@@ -166,6 +225,7 @@
         "template": [
             "Advanture/dialogue.png"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "post_delay": 500
     },
@@ -185,7 +245,9 @@
         "next": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:tomato]高级任务无法自动战斗[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"tomato\">高级任务无法自动战斗</font>"
+        }
     },
     "advanture_anime": {
         "recognition": "Or",
@@ -236,7 +298,9 @@
         "pre_delay": 0,
         "action": "Click",
         "post_delay": 300,
-        "focus": "[color:DeepSkyBlue]剧情动画[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">剧情动画</font>"
+        }
     },
     "advanture_anime_skip": {
         "recognition": "OCR",
@@ -249,6 +313,7 @@
         "expected": [
             "跳过"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "post_delay": 300
     },
@@ -274,7 +339,9 @@
         "pre_delay": 0,
         "action": "Click",
         "post_delay": 300,
-        "focus": "[color:DeepSkyBlue]过场动画上黑框[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">过场动画上黑框</font>"
+        }
     },
     "advanture_in_fight": {
         "recognition": "OCR",
@@ -305,13 +372,16 @@
             "advanture_win",
             "advanture_lost",
             "advanture_skip_revive",
+            "[JumpBack]advanture_skip_dialogue",
             "[JumpBack]advanture_in_level_roll"
         ],
         "on_error": [
             "[JumpBack]advanture_entry",
             "[JumpBack]back_main_screen"
         ],
-        "focus": "[color:DeepSkyBlue]进入战斗[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入战斗</font>"
+        }
     },
     "has_stop_button": {
         "recognition": "TemplateMatch",
@@ -351,10 +421,11 @@
             "战斗中"
         ],
         "inverse": true,
-        "post_delay": 500,
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "check_in_auto_fight",
-            "advanture_auto_fight",
+            "[JumpBack]advanture_auto_fight",
             "advanture_win",
             "advanture_lost",
             "advanture_skip_revive",
@@ -362,7 +433,9 @@
             "[JumpBack]advanture_anime",
             "[JumpBack]advanture_skip_dialogue"
         ],
-        "focus": "检查自动战斗状态"
+        "focus": {
+            "Node.Action.Starting": "检查自动战斗状态"
+        }
     },
     "check_in_auto_fight": {
         "recognition": "OCR",
@@ -375,7 +448,9 @@
         "expected": [
             "自动",
             "战斗中"
-        ]
+        ],
+        "pre_delay": 0,
+        "post_delay": 300
     },
     "advanture_auto_fight": {
         "recognition": "OCR",
@@ -391,9 +466,10 @@
         ],
         "pre_delay": 0,
         "action": "Click",
-        "post_delay": 0,
-        "timeout": 30000,
-        "focus": "[color:DeepSkyBlue]开启自动战斗[/color]"
+        "post_delay": 500,
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">开启自动战斗</font>"
+        }
     },
     "advanture_win": {
         "recognition": "TemplateMatch",
@@ -404,13 +480,16 @@
             413
         ],
         "template": "Advanture/win.png",
+        "pre_delay": 0,
         "action": "Click",
         "post_delay": 900,
         "next": [
             "quit_advanture_battle_from_win",
             "advanture_win"
         ],
-        "focus": "[color:DeepSkyBlue]胜利啦[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">胜利啦</font>"
+        }
     },
     "advanture_new_function_unlock": {
         "recognition": "OCR",
@@ -423,12 +502,15 @@
         "expected": [
             "开启新功能"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "post_delay": 300,
         "next": [
             "advanture"
         ],
-        "focus": "新功能解锁"
+        "focus": {
+            "Node.Action.Starting": "新功能解锁"
+        }
     },
     "quit_advanture_battle_from_win": {
         "recognition": "TemplateMatch",
@@ -440,7 +522,7 @@
         ],
         "template": "Advanture/win.png",
         "inverse": true,
-        "action": "DoNothing",
+        "pre_delay": 0,
         "post_delay": 300,
         "next": [
             "[JumpBack]loading_page",
@@ -451,7 +533,12 @@
             "advanture_in_level_roll",
             "advanture_rank_up"
         ],
-        "focus": "返回主页检查是否有新功能"
+        "on_error": [
+            "advanture"
+        ],
+        "focus": {
+            "Node.Action.Starting": "返回主页检查是否有新功能"
+        }
     },
     "advanture_lost": {
         "recognition": "OCR",
@@ -464,13 +551,17 @@
         "expected": [
             "点击"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 500,
+        "post_delay": 0,
         "next": [
             "advanture_not_in_lost",
             "advanture_lost"
         ],
-        "focus": "[color:tomato]胜败乃兵家常事[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"tomato\">胜败乃兵家常事</font>"
+        }
     },
     "advanture_skip_revive": {
         "recognition": "OCR",
@@ -483,6 +574,8 @@
         "expected": [
             "复活"
         ],
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "back_main_screen_and_stop"
         ]
@@ -499,11 +592,14 @@
             "点击"
         ],
         "inverse": true,
-        "post_wait_freezes": 500,
+        "pre_delay": 0,
+        "post_delay": 500,
         "next": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:tomato]胜败乃兵家常事[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"tomato\">胜败乃兵家常事</font>"
+        }
     },
     "advanture_daily_award_unlock": {
         "recognition": "OCR",
@@ -516,6 +612,7 @@
         "expected": [
             "每日任务开启"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "target": [
             1202,
@@ -542,6 +639,7 @@
         "expected": [
             "等级达到"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "post_delay": 500,
         "next": [
@@ -563,6 +661,7 @@
         "expected": [
             "继续挑战"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "post_delay": 600,
         "next": [
@@ -582,6 +681,7 @@
             "继续挑战"
         ],
         "inverse": true,
+        "pre_delay": 0,
         "post_delay": 600,
         "next": [
             "advanture_in_fight",

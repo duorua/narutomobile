@@ -1,12 +1,15 @@
 {
     "naruto_club": {
+        "max_hit": 1,
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
             "click_club_icon",
             "[JumpBack]back_main_screen"
         ],
-        "focus": "[color:DeepSkyBlue]进入情报社任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入情报社任务</font>"
+        }
     },
     "click_club_icon": {
         "recognition": "TemplateMatch",
@@ -17,9 +20,11 @@
             36
         ],
         "template": "Naruto_club/club_icon.png",
+        "pre_delay": 0,
         "action": "Swipe",
         "duration": 50,
         "post_wait_freezes": 300,
+        "post_delay": 0,
         "next": [
             "check_surf_post",
             "[JumpBack]surf_post",
@@ -30,7 +35,9 @@
             "[JumpBack]without_naruto_club",
             "unknow_error"
         ],
-        "focus": "[color:DeepSkyBlue]点击情报社[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击情报社</font>"
+        }
     },
     "without_naruto_club": {
         "max_hit": 10,
@@ -43,7 +50,7 @@
         ],
         "template": "Naruto_club/club_icon.png",
         "inverse": true,
-        "post_wait_freezes": 300,
+        "pre_delay": 0,
         "post_delay": 2000
     },
     "naruto_club_too_many_people": {
@@ -58,10 +65,14 @@
             "访问人数过多",
             "稍后再试"
         ],
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "confirm_naruto_club_too_many_people"
         ],
-        "focus": "[color:DeepSkyBlue]情报社访问人数过多[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">情报社访问人数过多</font>"
+        }
     },
     "confirm_naruto_club_too_many_people": {
         "recognition": "OCR",
@@ -74,7 +85,9 @@
         "expected": [
             "确定"
         ],
+        "pre_delay": 0,
         "action": "Click",
+        "post_delay": 300,
         "next": [
             "back_main_screen_and_stop"
         ]
@@ -91,6 +104,8 @@
             "推荐",
             "忍者"
         ],
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "surf_post_try_reflash_to_follow"
         ]
@@ -107,14 +122,18 @@
         "expected": [
             "关注"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 300,
+        "post_delay": 0,
         "next": [
             "surf_post_try_reflash_in_follow",
             "[JumpBack]surf_post_try_reflash_to_follow",
             "try_esc"
         ],
-        "focus": "[color:DarkGoldenRod]从没有话题的地狱回来了[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DarkGoldenRod\">从没有话题的地狱回来了</font>"
+        }
     },
     "surf_post_try_reflash_in_follow": {
         "recognition": "TemplateMatch",
@@ -125,7 +144,9 @@
             86
         ],
         "template": "Naruto_club/follow_select.png",
+        "pre_delay": 0,
         "post_wait_freezes": 300,
+        "post_delay": 0,
         "timeout": 7000,
         "next": [
             "check_surf_post",
@@ -147,6 +168,7 @@
         "expected": [
             "关注"
         ],
+        "pre_delay": 0,
         "action": "Swipe",
         "begin": [
             500,
@@ -174,11 +196,14 @@
         "expected": [
             "评论区"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "next": [
             "club_like_mission"
         ],
-        "focus": "[color:DeepSkyBlue]检测是否开始话题冲浪[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">检测是否开始话题冲浪</font>"
+        }
     },
     "surf_post": {
         "max_hit": 8,
@@ -192,13 +217,18 @@
         "template": [
             "Naruto_club/surf_post.png"
         ],
-        "threshold": 0.85,
+        "threshold": 0.8,
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 500,
-        "focus": "[color:DeepSkyBlue]选择有评论话题[/color]"
+        "post_delay": 0,
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">选择有评论话题</font>"
+        }
     },
     "club_like_mission": {
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "first_like",
             "[JumpBack]cancel_club_follow",
@@ -217,13 +247,16 @@
         "expected": [
             "已关注"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "post_delay": 700,
         "next": [
             "cancel_club_has_follow",
             "cancel_club_follow"
         ],
-        "focus": "[color:DeepSkyBlue]取消误关注[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">取消误关注</font>"
+        }
     },
     "cancel_club_has_follow": {
         "recognition": "OCR",
@@ -236,6 +269,7 @@
         "expected": [
             "取消关注"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "post_delay": 900
     },
@@ -243,6 +277,7 @@
         "recognition": "TemplateMatch",
         "template": "Naruto_club/club_like.png",
         "threshold": 0.8,
+        "pre_delay": 0,
         "action": "Click",
         "post_delay": 1500,
         "next": [
@@ -251,9 +286,12 @@
             "[JumpBack]cancel_club_follow",
             "[JumpBack]swipe_for_club_like"
         ],
-        "focus": "[color:DeepSkyBlue]第一个点赞任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">第一个点赞任务</font>"
+        }
     },
     "swipe_for_club_like": {
+        "pre_delay": 0,
         "action": "Swipe",
         "begin": [
             900,
@@ -269,7 +307,9 @@
         ],
         "post_delay": 1500,
         "timeout": 1000,
-        "focus": "[color:DeepSkyBlue]滑动点赞[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">滑动点赞</font>"
+        }
     },
     "no_comment_now": {
         "recognition": "OCR",
@@ -280,16 +320,21 @@
             670
         ],
         "expected": "暂无评论",
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "surf_post_try_reflash_comment",
             "unknow_error"
         ],
-        "focus": "[color:red]暂无评论可供点赞[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"red\">暂无评论可供点赞</font>"
+        }
     },
     "second_like": {
         "recognition": "TemplateMatch",
         "template": "Naruto_club/club_like.png",
         "threshold": 0.8,
+        "pre_delay": 0,
         "action": "Click",
         "post_delay": 1500,
         "next": [
@@ -298,12 +343,15 @@
             "[JumpBack]cancel_club_follow",
             "[JumpBack]swipe_for_club_like"
         ],
-        "focus": "[color:DeepSkyBlue]第二个点赞任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">第二个点赞任务</font>"
+        }
     },
     "third_like": {
         "recognition": "TemplateMatch",
         "template": "Naruto_club/club_like.png",
         "threshold": 0.8,
+        "pre_delay": 0,
         "action": "Click",
         "post_delay": 1500,
         "next": [
@@ -312,12 +360,15 @@
             "[JumpBack]cancel_club_follow",
             "[JumpBack]swipe_for_club_like"
         ],
-        "focus": "[color:DeepSkyBlue]第三个点赞任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">第三个点赞任务</font>"
+        }
     },
     "fourth_like": {
         "recognition": "TemplateMatch",
         "template": "Naruto_club/club_like.png",
         "threshold": 0.8,
+        "pre_delay": 0,
         "action": "Click",
         "post_delay": 1500,
         "next": [
@@ -325,7 +376,9 @@
             "scroll",
             "fourth_like"
         ],
-        "focus": "[color:DeepSkyBlue]第四个点赞任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">第四个点赞任务</font>"
+        }
     },
     "surf_post_try_reflash_comment": {
         "max_hit": 3,
@@ -339,8 +392,10 @@
         "expected": [
             "后退"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 700,
+        "post_delay": 0,
         "next": [
             "check_surf_post",
             "[JumpBack]surf_post",
@@ -348,9 +403,12 @@
             "surf_post_try_reflash",
             "unknow_error"
         ],
-        "focus": "[color:DarkGoldenRod]没有评论的世界还有什么意义[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DarkGoldenRod\">没有评论的世界还有什么意义</font>"
+        }
     },
     "close_surf_post": {
+        "max_hit": 5,
         "recognition": "OCR",
         "roi": [
             59,
@@ -361,13 +419,21 @@
         "expected": [
             "后退"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 500,
+        "post_delay": 0,
+        "timeout": 15000,
         "next": [
             "scroll",
             "close_surf_post"
         ],
-        "focus": "[color:DeepSkyBlue]关闭话题[/color]"
+        "on_error": [
+            "award_kale"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">关闭话题</font>"
+        }
     },
     "scroll": {
         "recognition": "OCR",
@@ -380,6 +446,7 @@
         "expected": [
             "卷轴"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 500,
         "post_delay": 1000,
@@ -387,27 +454,30 @@
             "close_scroll",
             "scroll"
         ],
-        "focus": "[color:DeepSkyBlue]进入卷轴[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入卷轴</font>"
+        }
     },
     "close_scroll": {
         "recognition": "OCR",
         "roi": [
-            1029,
-            0,
-            112,
-            55
+            1150,
+            123,
+            61,
+            44
         ],
-        "expected": [
-            "后退"
-        ],
-        "threshold": 0.4,
+        "expected": "首页",
+        "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 500,
+        "post_delay": 0,
         "next": [
             "ninja_station",
             "close_scroll"
         ],
-        "focus": "[color:DeepSkyBlue]关闭卷轴[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">关闭卷轴</font>"
+        }
     },
     "ninja_station": {
         "recognition": "OCR",
@@ -420,13 +490,17 @@
         "expected": [
             "忍者"
         ],
+        "pre_delay": 0,
         "action": "Click",
-        "post_wait_freezes": 8000,
+        "post_wait_freezes": 4000,
+        "post_delay": 0,
         "next": [
             "close_ninja_station",
             "ninja_station"
         ],
-        "focus": "[color:DeepSkyBlue]进入忍者站[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入忍者站</font>"
+        }
     },
     "close_ninja_station": {
         "recognition": "OCR",
@@ -440,13 +514,17 @@
             "推荐"
         ],
         "threshold": 0.4,
+        "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 500,
+        "post_delay": 0,
         "next": [
             "village_entry",
             "close_ninja_station"
         ],
-        "focus": "[color:DeepSkyBlue]关闭忍者站[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">关闭忍者站</font>"
+        }
     },
     "village_entry": {
         "recognition": "OCR",
@@ -457,15 +535,20 @@
             82
         ],
         "expected": [
-            "村口"
+            "村口",
+            "村□"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 400,
+        "post_delay": 0,
         "next": [
             "close_village_entry",
             "village_entry"
         ],
-        "focus": "[color:DeepSkyBlue]进入村口[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入村口</font>"
+        }
     },
     "close_village_entry": {
         "max_hit": 5,
@@ -479,14 +562,18 @@
         "expected": [
             "首页"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 500,
+        "post_delay": 0,
         "next": [
             "benefit_station",
             "close_village_entry",
             "without_benefit_station"
         ],
-        "focus": "[color:DeepSkyBlue]关闭村口[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">关闭村口</font>"
+        }
     },
     "without_benefit_station": {
         "recognition": "TemplateMatch",
@@ -498,11 +585,14 @@
         ],
         "template": "Naruto_club/benefit_station.png",
         "inverse": true,
-        "post_wait_freezes": 400,
+        "pre_delay": 0,
+        "post_delay": 400,
         "next": [
             "try_flash_benefit_station_by_village_entry"
         ],
-        "focus": "[color:DarkGoldenRod]可以把福利站还给我吗[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DarkGoldenRod\">可以把福利站还给我吗</font>"
+        }
     },
     "try_flash_benefit_station_by_village_entry": {
         "recognition": "OCR",
@@ -513,14 +603,19 @@
             82
         ],
         "expected": [
-            "村口"
+            "村口",
+            "村□"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 400,
+        "post_delay": 0,
         "next": [
             "try_flash_benefit_station_close_village_entry"
         ],
-        "focus": "[color:DeepSkyBlue]进入村口刷新福利站[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入村口刷新福利站</font>"
+        }
     },
     "try_flash_benefit_station_close_village_entry": {
         "max_hit": 5,
@@ -534,6 +629,7 @@
         "expected": [
             "首页"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "timeout": 2000,
         "next": [
@@ -542,28 +638,34 @@
         "on_error": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]关闭村口[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">关闭村口</font>"
+        }
     },
     "benefit_station": {
         "recognition": "TemplateMatch",
         "roi": [
-            735,
-            221,
-            61,
-            83
+            716,
+            60,
+            113,
+            343
         ],
         "template": "Naruto_club/benefit_station.png",
+        "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 500,
+        "post_delay": 0,
         "next": [
             "confirm_naruto_club_sign",
             "naruto_club_sign",
-            "sign_done",
+            "naruto_club_sign_done",
             "benefit_station"
         ],
-        "focus": "[color:DeepSkyBlue]进入福利站[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入福利站</font>"
+        }
     },
-    "sign_done": {
+    "naruto_club_sign_done": {
         "recognition": "OCR",
         "roi": [
             581,
@@ -572,15 +674,20 @@
             39
         ],
         "expected": [
-            "今日已签"
+            "今日已",
+            "已签"
         ],
+        "pre_delay": 0,
         "post_wait_freezes": 500,
+        "post_delay": 0,
         "next": [
             "feed_pig",
             "without_feed_pig",
             "check_club_mission_done"
         ],
-        "focus": "[color:DeepSkyBlue]签到已经完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">签到已经完成</font>"
+        }
     },
     "naruto_club_sign": {
         "recognition": "OCR",
@@ -591,16 +698,22 @@
             39
         ],
         "expected": [
-            "一",
-            "键签到"
+            "一键",
+            "键签",
+            "签到"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 1000,
+        "post_delay": 0,
         "next": [
             "confirm_naruto_club_sign",
-            "naruto_club_sign"
+            "naruto_club_sign",
+            "naruto_club_sign_done"
         ],
-        "focus": "[color:DeepSkyBlue]进行签到[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进行签到</font>"
+        }
     },
     "confirm_naruto_club_sign": {
         "recognition": "OCR",
@@ -614,13 +727,18 @@
             "立即签到"
         ],
         "pre_wait_freezes": 800,
+        "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 500,
+        "post_delay": 0,
         "next": [
             "roger_naruto_club_sign",
-            "confirm_naruto_club_sign"
+            "confirm_naruto_club_sign",
+            "naruto_club_sign_done"
         ],
-        "focus": "[color:DeepSkyBlue]确认签到[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认签到</font>"
+        }
     },
     "roger_naruto_club_sign": {
         "recognition": "OCR",
@@ -633,15 +751,20 @@
         "expected": [
             "我知道了"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 500,
+        "post_delay": 0,
         "next": [
             "feed_pig",
             "without_feed_pig",
             "roger_naruto_club_sign",
-            "check_club_mission_done"
+            "check_club_mission_done",
+            "naruto_club_sign_done"
         ],
-        "focus": "[color:DeepSkyBlue]收到签到提醒[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">收到签到提醒</font>"
+        }
     },
     "without_feed_pig": {
         "recognition": "OCR",
@@ -649,29 +772,30 @@
             "去参与"
         ],
         "inverse": true,
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "check_club_mission_done"
         ],
-        "focus": "[color:DarkGoldenRod]大事不妙雷霆猪[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DarkGoldenRod\">大事不妙雷霆猪</font>"
+        }
     },
     "feed_pig": {
         "recognition": "OCR",
-        "roi": [
-            693,
-            157,
-            456,
-            232
-        ],
         "expected": [
             "去参与"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "post_delay": 500,
         "next": [
             "feed_pig_work",
             "feed_pig"
         ],
-        "focus": "[color:DeepSkyBlue]喂豚豚[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">喂豚豚</font>"
+        }
     },
     "feed_pig_work": {
         "recognition": "OCR",
@@ -679,6 +803,7 @@
             "去参与"
         ],
         "inverse": true,
+        "pre_delay": 0,
         "post_delay": 1500,
         "timeout": 7000,
         "next": [
@@ -688,13 +813,19 @@
         "on_error": [
             "feed_pig_not_found"
         ],
-        "focus": "[color:DeepSkyBlue]已进入喂豚豚[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">已进入喂豚豚</font>"
+        }
     },
     "feed_pig_not_found": {
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "close_feed_pig"
         ],
-        "focus": "[color:DeepSkyBlue]无法找到喂豚豚按钮[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">无法找到喂豚豚按钮</font>"
+        }
     },
     "weekly_feed_pig": {
         "max_hit": 5,
@@ -702,50 +833,65 @@
         "template": [
             "Naruto_club/feed_pig.png"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 600,
+        "post_delay": 0,
         "next": [
             "confirm_feed_pig",
             "weekly_feed_pig",
             "feed_pig_done",
             "close_feed_pig"
         ],
-        "focus": "[color:DeepSkyBlue]点击喂豚豚[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击喂豚豚</font>"
+        }
     },
     "feed_pig_done": {
         "recognition": "OCR",
         "expected": [
             "本周已参与"
         ],
+        "pre_delay": 0,
         "action": "Click",
-        "post_wait_freezes": 500,
+        "post_delay": 300,
         "next": [
             "close_feed_pig"
         ],
-        "focus": "[color:DeepSkyBlue]喂豚豚已完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">喂豚豚已完成</font>"
+        }
     },
     "confirm_feed_pig": {
         "recognition": "OCR",
         "expected": [
             "确认"
         ],
+        "pre_delay": 0,
         "action": "Click",
-        "post_wait_freezes": 500,
+        "post_delay": 300,
         "next": [
             "close_feed_pig"
         ],
-        "focus": "[color:DeepSkyBlue]确认喂豚豚[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认喂豚豚</font>"
+        }
     },
     "close_feed_pig": {
+        "pre_delay": 0,
         "action": "ClickKey",
         "key": 4,
-        "post_wait_freezes": 500,
+        "post_delay": 500,
         "next": [
             "check_club_mission_done"
         ],
-        "focus": "[color:DeepSkyBlue]关闭喂豚豚[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">关闭喂豚豚</font>"
+        }
     },
     "check_club_mission_done": {
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "club_third_award_done",
             "benefit_station",
@@ -766,6 +912,7 @@
             "本周"
         ],
         "pre_wait_freezes": 1000,
+        "pre_delay": 0,
         "action": "Swipe",
         "begin": [
             320,
@@ -780,24 +927,32 @@
             50
         ],
         "post_wait_freezes": 500,
+        "post_delay": 0,
         "next": [
             "gold_helper_undone",
             "gold_helper_wait",
             "gold_helper_done",
             "glod_helper_not_found"
         ],
-        "focus": "[color:DeepSkyBlue]上滑动去金币助手[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">上滑动去金币助手</font>"
+        }
     },
     "glod_helper_not_found": {
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "swipe_for_club_submit"
         ],
-        "focus": "[color:red]没有找到金币助手任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"red\">没有找到金币助手任务</font>"
+        }
     },
     "gold_helper_undone": {
         "recognition": "TemplateMatch",
         "template": "Naruto_club/gold_helper.png",
         "threshold": 0.95,
+        "pre_delay": 0,
         "action": "Click",
         "target_offset": [
             500,
@@ -805,40 +960,53 @@
             -500,
             -10
         ],
-        "post_wait_freezes": 1000,
+        "post_delay": 1000,
         "next": [
             "close_gold_helper"
         ],
-        "focus": "[color:DeepSkyBlue]金币助手未完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">金币助手未完成</font>"
+        }
     },
     "gold_helper_wait": {
         "recognition": "TemplateMatch",
         "template": "Naruto_club/gold_helper_wait.png",
         "threshold": 0.95,
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "swipe_for_club_submit"
         ],
-        "focus": "[color:DeepSkyBlue]可以领取金币助手活跃度奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">可以领取金币助手活跃度奖励</font>"
+        }
     },
     "gold_helper_done": {
         "recognition": "TemplateMatch",
         "template": "Naruto_club/gold_helper_done.png",
         "threshold": 0.95,
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "swipe_for_club_submit"
         ],
-        "focus": "[color:DeepSkyBlue]金币助手已完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">金币助手已完成</font>"
+        }
     },
     "close_gold_helper": {
+        "pre_delay": 0,
         "action": "ClickKey",
         "key": 4,
-        "post_wait_freezes": 500,
+        "post_delay": 500,
         "next": [
             "benefit_station",
             "swipe_for_club_submit",
-            "[JumpBack]close_gold_helper"
+            "close_gold_helper"
         ],
-        "focus": "[color:DeepSkyBlue]关闭金币助手[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">关闭金币助手</font>"
+        }
     },
     "swipe_for_club_submit": {
         "recognition": "OCR",
@@ -853,6 +1021,7 @@
             "领取",
             "完成"
         ],
+        "pre_delay": 0,
         "action": "Swipe",
         "begin": [
             320,
@@ -867,10 +1036,12 @@
             50
         ],
         "post_wait_freezes": 1000,
+        "post_delay": 0,
         "next": [
-            "[JumpBack]naruto_club_duplicate_claim",
-            "[JumpBack]club_submit",
             "club_submit_blank",
+            "[JumpBack]naruto_club_duplicate_claim",
+            "[JumpBack]submit_lag",
+            "[JumpBack]club_submit",
             "check_club_all_submit"
         ],
         "on_error": [
@@ -890,7 +1061,9 @@
         "pre_delay": 0,
         "post_delay": 0,
         "next": "back_main_screen_and_stop",
-        "focus": "[color:DarkGoldenRod]这里已经空了,可能是系统繁忙,退出请报社[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DarkGoldenRod\">这里已经空了,可能是系统繁忙,退出请报社</font>"
+        }
     },
     "check_club_all_submit": {
         "max_hit": 5,
@@ -898,40 +1071,105 @@
         "template": "Naruto_club/mission_submit.png",
         "threshold": 0.8,
         "inverse": true,
-        "pre_wait_freezes": 300,
+        "pre_delay": 0,
+        "post_delay": 300,
         "timeout": 10000,
         "next": [
             "[JumpBack]naruto_club_duplicate_claim",
+            "[JumpBack]submit_lag",
             "[JumpBack]club_submit",
-            "roger_club_first_award",
-            "club_first_award_done",
-            "[JumpBack]club_first_award",
-            "naruto_club_in_loop_wheel",
             "benefit_station",
-            "check_club_all_submit",
-            "[JumpBack]club_first_award_on_error"
+            "club_third_award",
+            "club_third_award_done",
+            "check_club_all_submit"
         ],
         "on_error": [
+            "club_second_award_done",
+            "club_second_award",
+            "club_first_award",
+            "club_first_award_done",
             "try_esc"
         ],
-        "focus": "[color:DeepSkyBlue]检测任务是否已经全部提交[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">检测任务是否已经全部提交</font>"
+        }
     },
     "club_submit": {
-        "recognition": "TemplateMatch",
+        "recognition": "ColorMatch",
         "roi": [
-            555,
-            68,
-            123,
-            651
+            483,
+            43,
+            190,
+            676
         ],
-        "template": "Naruto_club/mission_submit.png",
-        "method": 10001,
-        "threshold": 0.98,
+        "method": 4,
+        "lower": [
+            100,
+            186,
+            151
+        ],
+        "upper": [
+            100,
+            186,
+            151
+        ],
+        "connected": true,
+        "count": 500,
+        "order_by": "Vertical",
         "pre_wait_freezes": 300,
         "pre_delay": 0,
         "action": "Click",
-        "post_wait_freezes": 400,
+        "post_wait_freezes": 600,
         "post_delay": 0
+    },
+    "submit_lag": {
+        "recognition": "Or",
+        "any_of": [
+            {
+                "recognition": "ColorMatch",
+                "roi": [
+                    570,
+                    291,
+                    140,
+                    135
+                ],
+                "method": 4,
+                "lower": [
+                    44,
+                    44,
+                    43
+                ],
+                "upper": [
+                    45,
+                    44,
+                    44
+                ],
+                "count": 500
+            },
+            {
+                "recognition": "ColorMatch",
+                "roi": [
+                    570,
+                    291,
+                    140,
+                    135
+                ],
+                "method": 4,
+                "lower": [
+                    74,
+                    72,
+                    71
+                ],
+                "upper": [
+                    75,
+                    74,
+                    73
+                ],
+                "count": 500
+            }
+        ],
+        "pre_delay": 0,
+        "post_delay": 300
     },
     "naruto_club_duplicate_claim": {
         "recognition": "OCR",
@@ -944,87 +1182,115 @@
         "expected": [
             "重复"
         ],
-        "post_wait_freezes": 400,
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "naruto_club_back_post"
         ],
-        "focus": "[color:DarkGoldenRod]土豆[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DarkGoldenRod\">土豆</font>"
+        }
     },
     "naruto_club_back_post": {
+        "max_hit": 9,
         "recognition": "OCR",
         "expected": [
             "后退"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 500,
+        "post_delay": 0,
         "next": [
+            "check_main_screen",
             "benefit_station",
             "naruto_club_back_post"
         ],
-        "focus": "[color:DeepSkyBlue]退回话题[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">退回话题</font>"
+        }
     },
     "start_qq": {
         "pre_delay": 1000,
         "action": "StartApp",
         "package": "com.tencent.mobileqq",
         "post_delay": 1000,
-        "focus": "[color:DeepSkyBlue]打开qq[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">打开qq</font>"
+        }
     },
     "club_first_award_done": {
         "recognition": "TemplateMatch",
         "roi": [
-            261,
-            396,
-            78,
-            52
+            226,
+            95,
+            155,
+            624
         ],
         "template": "Naruto_club/club_first_award_done.png",
-        "threshold": 0.9,
+        "threshold": 0.8,
         "pre_wait_freezes": 300,
+        "pre_delay": 0,
         "post_wait_freezes": 300,
-        "next": [
-            "club_second_award_done",
-            "[JumpBack]club_second_award"
-        ],
-        "focus": "[color:DeepSkyBlue]第一个奖励已领取[/color]"
+        "post_delay": 0,
+        "next": "close_naruto_club",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">第一个奖励已领取</font>"
+        }
     },
     "club_first_award": {
         "max_hit": 3,
         "recognition": "TemplateMatch",
         "roi": [
-            231,
-            385,
-            140,
-            75
+            226,
+            95,
+            155,
+            624
         ],
         "template": "Naruto_club/first_award.png",
         "threshold": 0.9,
         "pre_wait_freezes": 300,
+        "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 300,
+        "post_delay": 0,
+        "timeout": 10000,
         "next": [
-            "confirm_club_first_award"
+            "first_award_lock",
+            "confirm_club_first_award",
+            "roger_club_first_award",
+            "club_first_award_done",
+            "club_first_award",
+            "naruto_club_in_loop_wheel"
         ],
-        "focus": "[color:DeepSkyBlue]领取第一个奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取第一个奖励</font>"
+        }
     },
     "club_first_award_on_error": {
         "max_hit": 3,
         "recognition": "TemplateMatch",
         "roi": [
-            231,
-            385,
-            140,
-            75
+            226,
+            95,
+            155,
+            624
         ],
         "template": "Naruto_club/first_award.png",
         "threshold": 0.9,
         "pre_wait_freezes": 300,
+        "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 300,
+        "post_delay": 0,
+        "timeout": 10000,
         "next": [
-            "confirm_club_first_award"
+            "confirm_club_first_award",
+            "naruto_club_in_loop_wheel"
         ],
-        "focus": "[color:DeepSkyBlue]第二次领取第一个奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">第二次领取第一个奖励</font>"
+        }
     },
     "confirm_club_first_award": {
         "recognition": "OCR",
@@ -1037,17 +1303,18 @@
         "expected": [
             "确定"
         ],
+        "pre_delay": 0,
         "action": "Click",
-        "post_wait_freezes": 300,
-        "post_delay": 5000,
+        "post_delay": 300,
         "timeout": 10000,
         "next": [
-            "roger_club_first_award"
-        ],
-        "on_error": [
+            "[JumpBack]roger_club_first_award",
+            "club_first_award_done",
             "naruto_club_in_loop_wheel"
         ],
-        "focus": "[color:DeepSkyBlue]确认领取第一个奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认领取第一个奖励</font>"
+        }
     },
     "roger_club_first_award": {
         "recognition": "OCR",
@@ -1060,8 +1327,10 @@
         "expected": [
             "我知道了"
         ],
+        "pre_delay": 0,
         "action": "Click",
-        "post_wait_freezes": 300
+        "post_wait_freezes": 300,
+        "post_delay": 0
     },
     "naruto_club_in_loop_wheel": {
         "recognition": "TemplateMatch",
@@ -1072,29 +1341,38 @@
             370
         ],
         "template": "Naruto_club/loop_wheel.png",
-        "next": [
-            "naruto_club_back_post"
-        ],
-        "focus": "[color:DarkGoldenRod]意志坚定[/color]"
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "naruto_club_skip_loop",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DarkGoldenRod\">意志坚定</font>"
+        }
     },
     "club_second_award": {
+        "max_hit": 3,
         "recognition": "TemplateMatch",
         "roi": [
-            426,
-            385,
-            75,
-            75
+            400,
+            192,
+            113,
+            527
         ],
         "template": "Naruto_club/second_award.png",
+        "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 300,
+        "post_delay": 0,
         "timeout": 15000,
         "next": [
+            "second_award_lock",
             "confirm_club_second_award",
-            "club_second_award"
+            "club_second_award",
+            "club_second_award_done"
         ],
         "on_error": "award_kale",
-        "focus": "[color:DeepSkyBlue]领取第二个奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取第二个奖励</font>"
+        }
     },
     "confirm_club_second_award": {
         "recognition": "OCR",
@@ -1107,15 +1385,24 @@
         "expected": [
             "我知道了"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 300,
+        "post_delay": 0,
         "timeout": 2000,
         "next": [
-            "roger_club_second_award",
+            "[JumpBack]roger_club_second_award",
             "confirm_club_second_award",
             "club_second_award_done"
         ],
-        "focus": "[color:DeepSkyBlue]确认领取第二个奖励[/color]"
+        "on_error": [
+            "club_first_award",
+            "club_first_award_done",
+            "[JumpBack]club_first_award_on_error"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认领取第二个奖励</font>"
+        }
     },
     "roger_club_second_award": {
         "recognition": "OCR",
@@ -1128,57 +1415,116 @@
         "expected": [
             "我知道了"
         ],
+        "pre_delay": 0,
         "action": "Click",
-        "post_wait_freezes": 300
+        "post_wait_freezes": 300,
+        "post_delay": 0
     },
     "club_second_award_done": {
         "recognition": "TemplateMatch",
         "roi": [
-            429,
-            399,
-            69,
-            48
+            400,
+            192,
+            113,
+            527
         ],
         "template": "Naruto_club/club_second_award_done.png",
-        "threshold": 0.9,
+        "threshold": 0.8,
+        "pre_delay": 0,
         "post_wait_freezes": 300,
+        "post_delay": 0,
         "timeout": 2000,
         "next": [
-            "club_third_award_done",
-            "[JumpBack]club_third_award"
+            "club_first_award",
+            "club_first_award_done",
+            "[JumpBack]club_first_award_on_error"
         ],
-        "on_error": [
-            "no_third_award"
-        ],
-        "focus": "[color:DeepSkyBlue]第二个奖励已领取[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">第二个奖励已领取</font>"
+        }
     },
     "no_third_award": {
-        "recognition": "DirectHit",
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
-            "close_naruto_club"
+            "club_second_award_done",
+            "club_second_award"
         ],
-        "focus": "[color:red]无法领取第三奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"red\">无法领取第三奖励</font>"
+        }
     },
     "club_third_award": {
         "max_hit": 3,
         "recognition": "TemplateMatch",
         "roi": [
-            556,
-            386,
-            75,
-            75
+            551,
+            207,
+            90,
+            512
         ],
         "template": "Naruto_club/third_award.png",
-        "threshold": 0.85,
+        "threshold": 0.75,
+        "pre_delay": 0,
         "action": "Click",
-        "post_wait_freezes": 800,
-        "timeout": 3000,
+        "post_wait_freezes": 300,
+        "post_delay": 0,
+        "timeout": 5000,
         "next": [
+            "third_award_lock",
             "confirm_club_third_award",
-            "[JumpBack]club_third_award",
+            "club_third_award",
             "club_third_award_done"
         ],
-        "focus": "[color:DeepSkyBlue]领取第三个奖励[/color]"
+        "on_error": ["no_third_award"],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取第三个奖励</font>"
+        }
+    },
+    "third_award_lock": {
+        "recognition": "OCR",
+        "roi": [
+            562,
+            342,
+            155,
+            37
+        ],
+        "expected": "100即可领取",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "club_second_award_done",
+            "club_second_award"
+        ]
+    },
+    "second_award_lock": {
+        "recognition": "OCR",
+        "roi": [
+            562,
+            342,
+            155,
+            37
+        ],
+        "expected": "60即可领取",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "club_first_award",
+            "club_first_award_done"
+        ]
+    },
+    "first_award_lock": {
+        "recognition": "OCR",
+        "roi": [
+            562,
+            342,
+            155,
+            37
+        ],
+        "expected": "40即可领取",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "close_naruto_club"
     },
     "confirm_club_third_award": {
         "recognition": "OCR",
@@ -1191,14 +1537,18 @@
         "expected": [
             "确定"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 300,
+        "post_delay": 0,
         "next": [
-            "roger_club_third_award",
+            "[JumpBack]roger_club_third_award",
             "confirm_club_third_award",
             "club_third_award_done"
         ],
-        "focus": "[color:DeepSkyBlue]确认领取第三个奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认领取第三个奖励</font>"
+        }
     },
     "roger_club_third_award": {
         "recognition": "OCR",
@@ -1211,8 +1561,10 @@
         "expected": [
             "我知道了"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 300,
+        "post_delay": 0,
         "next": [
             "club_third_award_done",
             "roger_club_third_award"
@@ -1221,18 +1573,40 @@
     "club_third_award_done": {
         "recognition": "TemplateMatch",
         "roi": [
-            556,
-            396,
-            78,
-            53
+            551,
+            207,
+            90,
+            512
         ],
         "template": "Naruto_club/club_third_award_done.png",
-        "threshold": 0.9,
+        "threshold": 0.8,
+        "pre_delay": 0,
         "post_wait_freezes": 300,
+        "post_delay": 0,
         "next": [
-            "close_naruto_club"
+            "club_second_award_done",
+            "club_second_award"
         ],
-        "focus": "[color:DeepSkyBlue]第三个奖励已领取[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">第三个奖励已领取</font>"
+        }
+    },
+    "naruto_club_skip_loop": {
+        "max_hit": 1,
+        "recognition": "TemplateMatch",
+        "roi": [
+            464,
+            190,
+            387,
+            370
+        ],
+        "template": "Naruto_club/loop_wheel.png",
+        "pre_delay": 0,
+        "action": "ClickKey",
+        "key": 4,
+        "post_wait_freezes": 300,
+        "post_delay": 0,
+        "next": "close_naruto_club"
     },
     "close_naruto_club": {
         "recognition": "TemplateMatch",
@@ -1243,11 +1617,16 @@
             58
         ],
         "template": "Naruto_club/close_club_button.png",
+        "pre_delay": 0,
         "action": "Click",
+        "post_delay": 300,
         "next": [
+            "close_naruto_club",
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]关闭情报社[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">关闭情报社</font>"
+        }
     },
     "shut_qq": {
         "pre_delay": 0,
@@ -1268,14 +1647,19 @@
         "$doc": "关闭qq和微信,加个命中次数限制,防止死循环"
     },
     "award_kale": {
+        "pre_delay": 0,
         "action": "StopTask",
-        "focus": "[color:DarkGoldenRod]当前操作超时，疑似遇到真投入[/color]"
+        "post_delay": 0,
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DarkGoldenRod\">当前操作超时,疑似遇到真投入</font>"
+        }
     },
     "try_esc": {
         "max_hit": 1,
+        "pre_delay": 0,
         "action": "ClickKey",
         "key": 4,
-        "post_wait_freezes": 500,
+        "post_delay": 500,
         "next": [
             "award_kale"
         ]

@@ -3,14 +3,19 @@
         "max_hit": 1,
         "pre_delay": 0,
         "post_delay": 0,
-        "next": "back_main_screen"
+        "next": [
+            "back_main_screen",
+            "check_main_screen"
+        ]
     },
     "back_and_stop_after_task_done": {
         "max_hit": 1,
         "pre_delay": 0,
         "post_delay": 0,
         "next": "back_main_screen_and_stop",
-        "focus": "任务已完成"
+        "focus": {
+            "Node.Action.Starting": "任务已完成"
+        }
     },
     "back_main_screen_and_stop": {
         "pre_delay": 0,
@@ -30,7 +35,6 @@
         "threshold": 0.9,
         "inverse": true,
         "pre_delay": 0,
-        "action": "DoNothing",
         "post_delay": 0,
         "timeout": 5000,
         "next": [
@@ -48,13 +52,15 @@
             "[JumpBack]im_come_back",
             "[JumpBack]im_come_back_award",
             "[JumpBack]christmas_stocking",
-            "[JumpBack]level_up",
-            "[JumpBack]shut_social_media"
+            "[JumpBack]level_up"
         ],
         "on_error": [
+            "[JumpBack]shut_social_media",
             "retry_failed"
         ],
-        "focus": "[color:darkgray]尝试返回主页面[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"darkgray\">尝试返回主界面</font>"
+        }
     },
     "group_notice": {
         "recognition": "Or",
@@ -96,23 +102,39 @@
             "离开队伍"
         ],
         "pre_delay": 0,
-        "action": "Click",
-        "post_wait_freezes": 500,
         "post_delay": 0,
-        "next": "confirm_tip",
-        "focus": "[color:darkgray]离开当前队伍[/color]"
+        "next": [
+            "confirm_tip",
+            "team_dash_without_confirm_tip"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"darkgray\">离开当前队伍</font>"
+        }
     },
-    "confirm_tip": {
+    "team_dash_without_confirm_tip": {
         "recognition": "OCR",
         "roi": [
-            303,
-            263,
-            696,
-            456
+            535,
+            418,
+            205,
+            74
         ],
         "expected": [
             "确定"
         ],
+        "inverse": true,
+        "pre_delay": 0,
+        "post_delay": 0
+    },
+    "confirm_tip": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            483,
+            367,
+            308,
+            153
+        ],
+        "template": "SharedNode/confirm.png",
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 500,
@@ -208,7 +230,9 @@
         ],
         "template": "Startup/friend_rank.png",
         "action": "Click",
-        "focus": "[color:DeepSkyBlue]关闭好友排名[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">关闭好友排名</font>"
+        }
     },
     "close_chat": {
         "recognition": "TemplateMatch",
@@ -232,7 +256,8 @@
         "expected": [
             "资源",
             "加载中"
-        ]
+        ],
+        "$doc": "不要增加识别百分号%,因为有卡死在0%的情况,此时报错"
     },
     "award_center_enter": {
         "recognition": "TemplateMatch",
@@ -253,6 +278,7 @@
             "[JumpBack]goto_daily_award",
             "already_in_daily_award",
             "[JumpBack]close_chat",
+            "[JumpBack]check_has_x",
             "award_center_enter"
         ]
     },
@@ -313,7 +339,9 @@
         ],
         "template": "SharedNode/center_entry_end.png",
         "next": "back_main_screen_and_stop",
-        "focus": "[color:DeepSkyBlue]当前任务已完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">当前任务已完成</font>"
+        }
     },
     "weekly_sign": {
         "recognition": "TemplateMatch",
@@ -326,7 +354,9 @@
         "template": "SharedNode/weekly_sign.png",
         "action": "Click",
         "post_wait_freezes": 100,
-        "focus": "[color:DeepSkyBlue]进行周度签到[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进行周度签到</font>"
+        }
     },
     "im_come_back": {
         "recognition": "OCR",
@@ -342,7 +372,9 @@
         "next": [
             "im_come_back_award"
         ],
-        "focus": "[color:DeepSkyBlue]点击我回来了[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击我回来了</font>"
+        }
     },
     "im_come_back_award": {
         "recognition": "OCR",
@@ -354,7 +386,9 @@
         ],
         "expected": "领取礼物",
         "action": "Click",
-        "focus": "[color:DeepSkyBlue]点击领取礼物[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击领取礼物</font>"
+        }
     },
     "text_notice": {
         "recognition": "Or",
@@ -424,7 +458,6 @@
         "method": 10001,
         "threshold": 0.9,
         "pre_delay": 0,
-        "action": "DoNothing",
         "post_delay": 0
     },
     "main_screen_swipe_to_right": {
@@ -484,7 +517,9 @@
         "template": "Naruto_club/close_club_button.png",
         "action": "Click",
         "post_delay": 1000,
-        "focus": "[color:DeepSkyBlue]关闭情报社[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">关闭情报社</font>"
+        }
     },
     "debug_stop": {
         "action": "StopTask"
@@ -507,7 +542,9 @@
             "[JumpBack]this_week_nintou_title",
             "[JumpBack]this_week_fighting_title"
         ],
-        "focus": "获得称号"
+        "focus": {
+            "Node.Action.Starting": "获得称号"
+        }
     },
     "this_week_nintou_title": {
         "recognition": "OCR",
@@ -522,7 +559,9 @@
         "action": "Click",
         "post_wait_freezes": 200,
         "post_delay": 0,
-        "focus": "获得忍道称号"
+        "focus": {
+            "Node.Action.Starting": "获得忍道称号"
+        }
     },
     "this_week_fighting_title": {
         "recognition": "OCR",
@@ -537,7 +576,9 @@
         "action": "Click",
         "post_wait_freezes": 200,
         "post_delay": 0,
-        "focus": "获得格斗称号"
+        "focus": {
+            "Node.Action.Starting": "获得格斗称号"
+        }
     },
     "close_notice": {
         "recognition": {
@@ -562,7 +603,10 @@
             "close_notice",
             "back_main_screen"
         ],
-        "focus": "关闭气泡弹窗"
+        "on_error": "check_main_screen",
+        "focus": {
+            "Node.Action.Starting": "关闭气泡弹窗"
+        }
     },
     "ensure_to_close": {
         "recognition": {
@@ -625,7 +669,8 @@
                     "SharedNode/ninja_tools.png",
                     "SharedNode/rich_room_ninja_guide.png"
                 ],
-                "threshold": 0.8
+                "method": 10001,
+                "threshold": 0.9
             },
             {
                 "sub_name": "文字",
@@ -669,7 +714,9 @@
         "action": "Click",
         "post_wait_freezes": 200,
         "post_delay": 0,
-        "focus": "[color:darkgray]游戏等级提升[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"darkgray\">游戏等级提升</font>"
+        }
     },
     "ninja_guide_to_funtion_retry": {
         "recognition": "OCR",
@@ -687,7 +734,9 @@
     },
     "unknow_error": {
         "action": "StopTask",
-        "focus": "[color:tomato]未知原因导致卡死。[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"tomato\">未知原因导致卡死</font>"
+        }
     },
     "retry_failed": {
         "pre_delay": 0,
@@ -696,7 +745,9 @@
             "try_back_main_screen",
             "back_main_screen_failed"
         ],
-        "focus": "[color:tomato]超过重试次数!返回主页并结束任务。[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"tomato\">超过重试次数!返回主页并结束任务</font>"
+        }
     },
     "try_back_main_screen": {
         "max_hit": 1,
@@ -709,18 +760,24 @@
         "action": "Custom",
         "custom_action": "StopTaskList",
         "post_delay": 0,
-        "focus": "[color:tomato]尝试返回主界面失败!任务中断![/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"tomato\">尝试返回主界面失败!任务中断!</font>"
+        }
     },
     "exit_naruto": {
         "action": "StopApp",
         "package": "com.tencent.KiHan",
-        "focus": "[color:DeepSkyBlue]关闭火影忍者手游APP[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">关闭火影忍者手游APP</font>"
+        }
     },
     "battle_failed": {
         "pre_delay": 0,
         "post_delay": 0,
         "next": "back_main_screen_and_stop",
-        "focus": "[color:tomato]战斗失败！[/color]",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"tomato\">战斗失败！</font>"
+        },
         "$doc": "如果不是要结束任务不要往这里走"
     },
     "ac_entry_mission_done": {
@@ -733,7 +790,9 @@
         ],
         "template": "SharedNode/center_entry_end.png",
         "next": "back_main_screen_and_stop",
-        "focus": "[color:DeepSkyBlue]任务已完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">任务已完成</font>"
+        }
     },
     "ninja_guide_in_ninja_guide": {
         "recognition": "TemplateMatch",
@@ -752,7 +811,9 @@
             "up_swipe_for_ninja_guide_find_funtion_entry_end",
             "[JumpBack]up_swipe_for_ninja_guide_find_funtion_entry"
         ],
-        "focus": "[color:DeepSkyBlue]进入忍界指引[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入忍界指引</font>"
+        }
     },
     "up_swipe_for_ninja_guide_find_funtion_entry_end": {
         "recognition": "OCR",
@@ -868,7 +929,9 @@
             "ninja_guide_in_funtion_entry",
             "ninja_guide_find_funtion_entry"
         ],
-        "focus": "[color:DeepSkyBlue]找到功能入口[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">找到功能入口</font>"
+        }
     },
     "ninja_guide_in_funtion_entry": {
         "recognition": "OCR",
@@ -887,7 +950,9 @@
             "ninja_guide_to_funtion_entry",
             "ninja_guide_to_funtion_entry_not_open"
         ],
-        "focus": "[color:DeepSkyBlue]选中功能入口[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">选中功能入口</font>"
+        }
     },
     "ninja_guide_to_funtion_entry": {
         "recognition": "OCR",
@@ -902,7 +967,7 @@
         ],
         "pre_delay": 0,
         "action": "Click",
-        "post_delay": 300
+        "post_delay": 500
     },
     "ninja_guide_to_funtion_entry_not_open": {
         "recognition": "OCR",
@@ -920,7 +985,9 @@
         "next": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]功能还没解锁[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">功能还没解锁</font>"
+        }
     },
     "ninja_guide_returning_player": {
         "recognition": "OCR",
@@ -939,7 +1006,9 @@
             "ninja_guide_returning_player_to_ninja_guide",
             "ninja_guide_returning_player_in_ninja_guide"
         ],
-        "focus": "[color:DeepSkyBlue]进入回归版忍界指引[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入回归版忍界指引</font>"
+        }
     },
     "ninja_guide_returning_player_to_ninja_guide": {
         "recognition": "TemplateMatch",
@@ -1090,7 +1159,9 @@
             "ninja_guide_returning_player_in_funtion_entry",
             "ninja_guide_returning_player_find_funtion_entry"
         ],
-        "focus": "[color:DeepSkyBlue]找到功能入口[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">找到功能入口</font>"
+        }
     },
     "ninja_guide_returning_player_in_funtion_entry": {
         "recognition": "OCR",
@@ -1109,7 +1180,9 @@
             "ninja_guide_returning_player_to_funtion_entry",
             "ninja_guide_returning_player_to_funtion_entry_not_open"
         ],
-        "focus": "[color:DeepSkyBlue]选中功能入口[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">选中功能入口</font>"
+        }
     },
     "ninja_guide_returning_player_to_funtion_entry": {
         "recognition": "OCR",
@@ -1142,7 +1215,9 @@
         "next": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]功能还没解锁[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">功能还没解锁</font>"
+        }
     },
     "game_resource_loading": {
         "recognition": "OCR",
@@ -1207,7 +1282,9 @@
             "incorrect_secondary_password",
             "secondary_password"
         ],
-        "focus": "[color:pink]开始输入二级密码[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"pink\">开始输入二级密码</font>"
+        }
     },
     "input_secondary_password": {
         "recognition": "OCR",
@@ -1218,7 +1295,9 @@
             59
         ],
         "expected": [
-            "确定"
+            "确定",
+            "OK",
+            "ok"
         ],
         "pre_delay": 0,
         "action": "InputText",
@@ -1259,9 +1338,11 @@
             "错误"
         ],
         "pre_delay": 0,
-        "action": "StopTask",
         "post_delay": 0,
-        "focus": "[color:tomato]密码有误[/color]"
+        "next": "secondary_password_clear",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"tomato\">密码有误</font>"
+        }
     },
     "confirm_secondary_password": {
         "max_hit": 5,
@@ -1297,7 +1378,7 @@
         "inverse": true,
         "pre_delay": 0,
         "post_delay": 0,
-        "next": "back_main_screen_and_stop"
+        "next": "secondary_password_clear"
     },
     "pay_to_stronger_tip": {
         "recognition": "TemplateMatch",
@@ -1321,7 +1402,9 @@
             "without_pay_to_stronger_tip",
             "pay_to_stronger_tip"
         ],
-        "focus": "[color:pink]提升V等级提示[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"pink\">提升V等级提示</font>"
+        }
     },
     "without_pay_to_stronger_tip": {
         "recognition": "TemplateMatch",
@@ -1335,6 +1418,16 @@
         "inverse": true,
         "pre_delay": 0,
         "post_delay": 0,
-        "focus": "[color:pink]提升V等级提示[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"pink\">提升V等级提示</font>"
+        }
+    },
+    "secondary_password_clear": {
+        "pre_delay": 0,
+        "action": "Custom",
+        "custom_action": "SecondaryPasswordClear",
+        "custom_action_param": {"psd": "0"},
+        "post_delay": 0,
+        "next": "back_main_screen_and_stop"
     }
 }

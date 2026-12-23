@@ -16,8 +16,13 @@
                 "MissionOfficeStrategy",
                 "CheckGetCopperRoll",
                 "CheckGetCopperCount",
+                "InitBuyEnergyCount",
                 "CheckBuyEnergyCount",
-                "Shopping"
+                "Shopping",
+                "SwitchAccountFindTargetArea",
+                "CheckIsAndroid",
+                "NodeRecognitionResultRegister",
+                "UseEnergyCheckGear"
             ]
         },
         "custom_recognition_param": {
@@ -59,7 +64,25 @@
                     "$ref": "#/$defs/CheckGetCopperCountParam"
                 },
                 {
+                    "$ref": "#/$defs/InitBuyEnergyCountParam"
+                },
+                {
                     "$ref": "#/$defs/CheckBuyEnergyCountParam"
+                },
+                {
+                    "$ref": "#/$defs/ShoppingParam"
+                },
+                {
+                    "$ref": "#/$defs/SwitchAccountFindTargetAreaParam"
+                },
+                {
+                    "$ref": "#/$defs/CheckIsAndroidParam"
+                },
+                {
+                    "$ref": "#/$defs/NodeRecognitionResultRegisterParam"
+                },
+                {
+                    "$ref": "#/$defs/UseEnergyCheckGear"
                 }
             ]
         }
@@ -140,7 +163,7 @@
         "MissionOfficeStrategyParam": {
             "type": "object",
             "description": "识别当前资源,选择任务集会所策略",
-            "markdownDescription": "识别任务集会所刷新上限与可接取任务数，执行策略判断\n\n**功能说明：**\n- 读取两个固定ROI区域的数字:刷新上限、可接取任务数\n- 执行核心公式判断策略是否生效\n- 条件成立:返回识别通过(非空box)\n- 条件不成立 或 数字识别失败:返回识别未通过(空box)\n- 策略期望:一次刷新能刷出1.5个神秘箱子任务\n\n**ROI配置:**\n- 刷新上限区域：[1004, 614, 27, 27]\n- 可接取任务区域：[1004, 651, 19, 24]\n\n**判断公式：**\n`(刷新上限 - 9) * 1.5 >= 可接取任务数`\n\n**返回值：**\n- `box`: 条件成立时返回 (0,0,1,1)，否则返回 None\n- `detail.max_resource`: 识别到的刷新上限数值\n- `detail.current_resource`: 识别到的可接取任务数值\n- `detail.passed`: 是否通过策略检查\n- `detail.type`: 策略类型(贪心和保守)",
+            "markdownDescription": "识别任务集会所刷新上限与可接取任务数，执行策略判断\n\n**功能说明：**\n- 读取两个固定ROI区域的数字:刷新上限、可接取任务数\n- 执行核心公式判断策略是否生效\n- 条件成立:返回识别通过(非空box)\n- 条件不成立 或 数字识别失败:返回识别未通过(空box)\n- 策略期望:一次刷新能刷出3个神秘箱子任务\n\n**ROI配置:**\n- 刷新上限区域：[1004, 614, 27, 27]\n- 可接取任务区域：[1004, 651, 19, 24]\n\n**判断公式：**\n`(刷新上限 - 9) * 3 >= 可接取任务数`\n\n**返回值：**\n- `box`: 条件成立时返回 (0,0,1,1)，否则返回 None\n- `detail.max_resource`: 识别到的刷新上限数值\n- `detail.current_resource`: 识别到的可接取任务数值\n- `detail.passed`: 是否通过策略检查\n- `detail.type`: 策略类型(贪心和保守)",
             "properties": {}
         },
         "CheckGetCopperRollParam": {
@@ -155,10 +178,46 @@
             "markdownDescription": "检测招财次数:读取固定ROI招财次数,识别失败视为66;当前轮次 > count 时通过,否则失败.",
             "properties": {}
         },
+        "InitBuyEnergyCountParam": {
+            "type": "object",
+            "description": "检测购买体力初始次数",
+            "markdownDescription": "检测购买体力初始次数,识别到返回通过",
+            "properties": {}
+        },
         "CheckBuyEnergyCountParam": {
             "type": "object",
             "description": "检测购买体力次数",
             "markdownDescription": "检测购买体力次数,读取固定ROI招财次数,识别失败视为66;第一次识别次数-目前识别次数>=传入次数时通过,否则失败.",
+            "properties": {}
+        },
+        "ShoppingParam": {
+            "type": "object",
+            "description": "商店兑换",
+            "markdownDescription": "兑换币>=商品价格*商品数量通过,否则失败.",
+            "properties": {}
+        },
+        "SwitchAccountFindTargetAreaParam": {
+            "type": "object",
+            "description": "切换账号找目标区",
+            "markdownDescription": "当前界面有目标区通过,否则失败.",
+            "properties": {}
+        },
+        "CheckIsAndroidParam": {
+            "type": "object",
+            "description": "检查是否是安卓设备,区分真机和模拟器",
+            "markdownDescription": "如果当前是安卓机,返回通过",
+            "properties": {}
+        },
+        "NodeRecognitionResultRegisterParam": {
+            "type": "object",
+            "description": "节点识别结果寄存器",
+            "markdownDescription": "如果识别结果非None,返回通过",
+            "properties": {}
+        },
+        "UseEnergyCheckGear": {
+            "type": "object",
+            "description": "刷体力(做装备)检查是否进入对应装备的制作界面",
+            "markdownDescription": "如果当前识别和寄存器的结果有双向字串返回通过",
             "properties": {}
         }
     }

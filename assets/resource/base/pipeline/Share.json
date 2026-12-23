@@ -7,7 +7,17 @@
             "share_ac_entry",
             "[JumpBack]back_main_screen_before_task"
         ],
-        "focus": "[color:DeepSkyBlue]进入分享任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入分享任务</font>"
+        }
+    },
+    "is_android_then_no_share": {
+        "recognition": "Custom",
+        "custom_recognition": "CheckIsAndroid",
+        "next": "back_main_screen_and_stop",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"darkorange\">安卓端man-MaaFwApp目前不尝试唤起qq</font>"
+        }
     },
     "share_in_center_enter": {
         "recognition": "TemplateMatch",
@@ -26,7 +36,9 @@
             "share_ac_done",
             "[JumpBack]swipe_for_award_center_find"
         ],
-        "focus": "[color:DeepSkyBlue]检测是否已在奖励中心[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">检测是否已在奖励中心</font>"
+        }
     },
     "share_not_in_center_enter": {
         "recognition": "TemplateMatch",
@@ -44,7 +56,9 @@
             "share_in_center_enter",
             "share_not_in_center_enter"
         ],
-        "focus": "[color:DeepSkyBlue]奖励中心有奖励没领取[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">奖励中心有奖励没领取</font>"
+        }
     },
     "share_ac_entry": {
         "recognition": "TemplateMatch",
@@ -67,7 +81,9 @@
             "share_not_in_center_enter",
             "share_ac_entry"
         ],
-        "focus": "[color:DeepSkyBlue]进入奖励中心[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入奖励中心</font>"
+        }
     },
     "share_ac_entry_undone": {
         "recognition": "TemplateMatch",
@@ -97,7 +113,9 @@
             "share_ac_entry_undone",
             "[JumpBack]share_entry"
         ],
-        "focus": "[color:DeepSkyBlue]分享未完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">分享未完成</font>"
+        }
     },
     "share_ac_done": {
         "recognition": "TemplateMatch",
@@ -113,7 +131,9 @@
         "next": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]分享已完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">分享已完成</font>"
+        }
     },
     "share_entry": {
         "recognition": "TemplateMatch",
@@ -137,7 +157,9 @@
         ],
         "post_wait_freezes": 200,
         "post_delay": 0,
-        "focus": "[color:darkgray]尝试进入用户主页[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"darkgray\">尝试进入用户主页</font>"
+        }
     },
     "try_share": {
         "recognition": "TemplateMatch",
@@ -158,7 +180,9 @@
             "[JumpBack]share_close_weekly_ninja_title",
             "try_share"
         ],
-        "focus": "[color:DeepSkyBlue]点击分享按钮[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击分享按钮</font>"
+        }
     },
     "try_share_to_wechat": {
         "recognition": "TemplateMatch",
@@ -172,13 +196,17 @@
         "threshold": 0.9,
         "pre_delay": 0,
         "action": "Click",
+        "repeat": 2,
+        "repeat_delay": 100,
         "post_delay": 700,
         "next": [
             "try_share_to_wechat",
             "share_back_to_natuto",
             "close_wechat_app"
         ],
-        "focus": "[color:DeepSkyBlue]微信分享[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">微信分享</font>"
+        }
     },
     "try_share_to_qq": {
         "recognition": "TemplateMatch",
@@ -193,13 +221,17 @@
         "order_by": "Score",
         "pre_delay": 0,
         "action": "Click",
+        "repeat": 2,
+        "repeat_delay": 100,
         "post_delay": 700,
         "next": [
             "try_share_to_qq",
             "share_back_to_natuto",
             "close_qq_app"
         ],
-        "focus": "[color:DeepSkyBlue]qq分享[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">qq分享</font>"
+        }
     },
     "share_back_to_natuto": {
         "enabled": false,
@@ -207,19 +239,6 @@
         "package": "com.tencent.KiHan",
         "next": [
             "back_main_screen_and_stop"
-        ]
-    },
-    "ninja_book_share_back_to_natuto": {
-        "enabled": false,
-        "action": "StartApp",
-        "package": "com.tencent.KiHan",
-        "next": [
-            "close_ninja_book_leaderboard",
-            "[JumpBack]ninja_book_mission_undone",
-            "[JumpBack]ninja_book_mission_done",
-            "ninja_book_close_share",
-            "[JumpBack]ninja_book_close_share_top_bar",
-            "ninja_book_share_without_x"
         ]
     },
     "close_wechat_app": {
@@ -230,9 +249,12 @@
         "next": [
             "share_quit_x",
             "share_in_main_screen",
-            "close_share_top_bar"
+            "close_share_top_bar",
+            "share_without_x"
         ],
-        "focus": "[color:DeepSkyBlue]关闭微信[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">关闭微信</font>"
+        }
     },
     "close_qq_app": {
         "pre_delay": 1000,
@@ -242,19 +264,84 @@
         "next": [
             "share_quit_x",
             "share_in_main_screen",
-            "close_share_top_bar"
+            "close_share_top_bar",
+            "share_without_x"
         ],
-        "focus": "[color:DeepSkyBlue]关闭qq[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">关闭qq</font>"
+        }
+    },
+    "share_without_x": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            0,
+            0,
+            254,
+            154
+        ],
+        "template": "Ninja_book/share_logo.png",
+        "green_mask": true,
+        "pre_delay": 0,
+        "action": "ClickKey",
+        "key": 4,
+        "post_delay": 0,
+        "timeout": 5000,
+        "next": [
+            "share_cancel_quit"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DarkGoldenRod\">没有退出的地方</font>"
+        }
+    },
+    "share_cancel_quit": {
+        "max_hit": 3,
+        "recognition": "OCR",
+        "roi": [
+            730,
+            362,
+            296,
+            158
+        ],
+        "expected": "取消",
+        "pre_delay": 0,
+        "action": "Click",
+        "next": [
+            "share_without_cancel_quit",
+            "share_cancel_quit"
+        ]
+    },
+    "share_without_cancel_quit": {
+        "recognition": "OCR",
+        "roi": [
+            730,
+            362,
+            296,
+            158
+        ],
+        "expected": "取消",
+        "inverse": true,
+        "pre_delay": 0,
+        "post_delay": 300,
+        "next": [
+            "share_quit_x",
+            "share_in_main_screen",
+            "close_share_top_bar"
+        ]
     },
     "close_share_top_bar": {
         "recognition": "TemplateMatch",
         "roi": [
-            1165,
+            1133,
             0,
-            114,
-            78
+            146,
+            41
         ],
-        "template": "SharedNode/top_bar.png",
+        "template": [
+            "SharedNode/top_bar.png",
+            "SharedNode/top_bar_1.png",
+            "SharedNode/top_bar_masked.png"
+        ],
+        "green_mask": true,
         "threshold": 0.9,
         "pre_delay": 0,
         "action": "Click",
@@ -270,7 +357,9 @@
             "share_in_main_screen",
             "close_share_top_bar"
         ],
-        "focus": "[color:DeepSkyBlue]关闭顶部栏[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">关闭顶部栏</font>"
+        }
     },
     "share_in_main_screen": {
         "recognition": "TemplateMatch",
@@ -314,7 +403,9 @@
         "action": "Click",
         "post_wait_freezes": 200,
         "post_delay": 0,
-        "focus": "[color:darkgray]关闭周榜更新下一步提示[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"darkgray\">关闭周榜更新下一步提示</font>"
+        }
     },
     "share_close_weekly_ninja_title": {
         "recognition": "TemplateMatch",
@@ -329,7 +420,9 @@
         "action": "Click",
         "post_wait_freezes": 200,
         "post_delay": 0,
-        "focus": "[color:darkgray]关闭周榜更新提示[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"darkgray\">关闭周榜更新提示</font>"
+        }
     },
     "share_start_in_main_screen": {
         "recognition": "TemplateMatch",

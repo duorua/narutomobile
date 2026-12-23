@@ -10,7 +10,9 @@
             "[JumpBack]weekly_win_match_fighting",
             "[JumpBack]back_main_screen_before_task"
         ],
-        "focus": "[color:DeepSkyBlue]开始周胜任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">开始周胜任务</font>"
+        }
     },
     "goto_duel_field_by_guide": {
         "recognition": "Custom",
@@ -27,10 +29,12 @@
             "[JumpBack]weekly_win_mouthly_reset_award",
             "[JumpBack]weekly_win_weekly_award",
             "[JumpBack]weekly_win_confirm_weekly_award",
-            "[JumpBack]go_to_war",
+            "go_to_war",
             "goto_duel_field_by_guide"
         ],
-        "focus": "[color:DeepSkyBlue]进入决斗场[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入决斗场</font>"
+        }
     },
     "weekly_win_weekly_award": {
         "recognition": "OCR",
@@ -66,7 +70,9 @@
         "action": "Click",
         "post_wait_freezes": 200,
         "post_delay": 0,
-        "focus": "[color:darkgray]关闭周榜更新提示[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"darkgray\">关闭周榜更新提示</font>"
+        }
     },
     "weekly_win_mouthly_award": {
         "recognition": "OCR",
@@ -82,7 +88,9 @@
         ],
         "action": "Click",
         "post_delay": 700,
-        "focus": "[color:DeepSkyBlue]月度段位结算奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">月度段位结算奖励</font>"
+        }
     },
     "weekly_win_mouthly_reset_award": {
         "recognition": "TemplateMatch",
@@ -96,7 +104,9 @@
         "pre_delay": 0,
         "action": "Click",
         "post_delay": 700,
-        "focus": "[color:DeepSkyBlue]月度段位重置奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">月度段位重置奖励</font>"
+        }
     },
     "weekly_win_in_duel_field": {
         "recognition": "OCR",
@@ -119,7 +129,9 @@
             "[JumpBack]weekly_win_mouthly_reset_award",
             "[JumpBack]weekly_win"
         ],
-        "focus": "[color:DeepSkyBlue]已在决斗场界面[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">已在决斗场界面</font>"
+        }
     },
     "weekly_win_match_fighting": {
         "recognition": "TemplateMatch",
@@ -140,9 +152,11 @@
             "battle_tips",
             "[JumpBack]go_to_war",
             "battle_end",
-            "[JumpBack]weekly_win_match_fighting"
+            "weekly_win_match_fighting"
         ],
-        "focus": "[color:DeepSkyBlue]开始战斗[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">开始战斗</font>"
+        }
     },
     "winner_decided": {
         "recognition": "TemplateMatch",
@@ -172,7 +186,7 @@
             "ninja_guide_returning_player",
             "ninja_guide_in_ninja_guide",
             "[JumpBack]open_ninja_guide",
-            "[JumpBack]go_to_war",
+            "go_to_war",
             "[JumpBack]check_has_x"
         ],
         "$doc": "有一部分忍者会复活,这时候可能会直接进战斗,所以提前JumpBack;容易卡时间卡bug的忍者太多加一个on_error"
@@ -186,7 +200,8 @@
             98
         ],
         "expected": [
-            "战斗详情"
+            "战斗详情",
+            "本局举报"
         ],
         "pre_delay": 0,
         "post_wait_freezes": 300,
@@ -200,7 +215,9 @@
             "[JumpBack]game_resource_loading",
             "weekly_win"
         ],
-        "focus": "[color:DeepSkyBlue]对局结束[/color]",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">对局结束</font>"
+        },
         "$doc": "容易卡时间卡bug的忍者太多增加超时时间"
     },
     "weekly_win_success": {
@@ -229,7 +246,9 @@
             "[JumpBack]loading_page",
             "win_counter"
         ],
-        "focus": "[color:DeepSkyBlue]战斗胜利[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">战斗胜利</font>"
+        }
     },
     "win_counter": {
         "recognition": "TemplateMatch",
@@ -275,14 +294,198 @@
         },
         "pre_delay": 0,
         "post_delay": 0,
-        "focus": "再来一把！",
+        "next": [
+            "go_to_war"
+        ],
+        "focus": {
+            "Node.Action.Starting": "再来一把！"
+        },
         "$doc": "JumpBack to 'go_to_war'"
     },
     "weekly_win_stop": {
         "pre_delay": 0,
         "post_delay": 0,
         "next": "back_main_screen_and_stop",
-        "focus": "[color:DeepSkyBlue]周胜任务结束[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">决斗场任务结束</font>"
+        }
+    },
+    "weekly_win_preset_prewar": {
+        "recognition": "OCR",
+        "roi": [
+            994,
+            665,
+            106,
+            41
+        ],
+        "expected": [
+            "调整",
+            "阵容"
+        ],
+        "pre_delay": 0,
+        "action": "Click",
+        "target": [
+            1024,
+            673,
+            47,
+            25
+        ],
+        "post_delay": 800,
+        "timeout": 10000,
+        "next": [
+            "weekly_win_preset_open",
+            "weekly_win_preset_prewar"
+        ],
+        "on_error": [
+            "go_to_war"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">切换预设:点击调整阵容</font>"
+        }
+    },
+    "weekly_win_preset_entry": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            788,
+            520,
+            492,
+            200
+        ],
+        "template": "Weekly_win/lock.png",
+        "threshold": 0.8,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "weekly_win_preset_open"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">切换预设:识别到锁定界面,点锁定阵容前切预设</font>"
+        }
+    },
+    "weekly_win_preset_open": {
+        "recognition": "OCR",
+        "roi": [
+            738,
+            424,
+            40,
+            55
+        ],
+        "expected": [
+            "预设"
+        ],
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 1500,
+        "next": [
+            "weekly_win_check_preset_open",
+            "weekly_win_preset_open"
+        ],
+        "on_error": [
+            "[JumpBack]weekly_win_rank_confirm_ninja"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">切换预设:打开预设面板</font>"
+        }
+    },
+    "weekly_win_check_preset_open": {
+        "recognition": "OCR",
+        "roi": [
+            802,
+            172,
+            56,
+            323
+        ],
+        "expected": [
+            "忍者",
+            "通灵兽",
+            "秘卷"
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "weekly_win_switch_preset"
+        ]
+    },
+    "weekly_win_switch_preset": {
+        "recognition": "OCR",
+        "roi": [
+            802,
+            92,
+            462,
+            60
+        ],
+        "expected": [
+            "1"
+        ],
+        "index": 0,
+        "pre_delay": 0,
+        "action": "Click",
+        "repeat": 2,
+        "post_delay": 500,
+        "next": [
+            "weekly_win_preset_confirm",
+            "weekly_win_switch_preset"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">切换预设:选择预设页签</font>"
+        }
+    },
+    "weekly_win_preset_confirm": {
+        "recognition": "OCR",
+        "roi": [
+            940,
+            568,
+            147,
+            48
+        ],
+        "expected": [
+            "选择预设"
+        ],
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 1000,
+        "next": [
+            "weekly_win_preset_save",
+            "weekly_win_preset_confirm"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">切换预设:确认选择预设</font>"
+        }
+    },
+    "weekly_win_preset_save": {
+        "recognition": "OCR",
+        "roi": [
+            921,
+            557,
+            197,
+            76
+        ],
+        "expected": [
+            "确",
+            "锁",
+            "定"
+        ],
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 1200,
+        "next": [
+            "cannot_go_to_war",
+            "[JumpBack]weekly_win_match_fighting",
+            "[JumpBack]weekly_win_not_selected_ninja",
+            "[JumpBack]weekly_win_matching",
+            "[JumpBack]weekly_win_rank_confirm_ninja",
+            "[JumpBack]weekly_win_rank_ban",
+            "[JumpBack]battle_tips",
+            "[JumpBack]weekly_win_locked",
+            "weekly_win_preset_save",
+            "[JumpBack]weekly_win_rank_up",
+            "[JumpBack]battle_again",
+            "[JumpBack]weekly_win_substitution",
+            "go_to_war"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">切换预设:保存阵容</font>"
+        }
     },
     "weekly_win_rank_up": {
         "recognition": "OCR",
@@ -339,7 +542,9 @@
             "weekly_win_without_fail",
             "weekly_win_fail"
         ],
-        "focus": "[color:DeepSkyBlue]战斗失败[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">战斗失败</font>"
+        }
     },
     "weekly_win_without_fail": {
         "recognition": "TemplateMatch",
@@ -371,14 +576,12 @@
             "Weekly_win/substitution.png",
             "Weekly_win/substitution_10th.png"
         ],
-        "threshold": 0.9,
-        "pre_delay": 0,
-        "post_delay": 0,
-        "rate_limit": 2000,
+        "green_mask": true,
+        "threshold": 0.8,
         "next": [
+            "[JumpBack]battle_tips",
             "weekly_win_substitution",
             "weekly_win_match_fighting",
-            "[JumpBack]battle_tips",
             "battle_end"
         ]
     },
@@ -411,7 +614,9 @@
         "next": [
             "cannot_go_to_war",
             "[JumpBack]weekly_win_match_fighting",
-            "[JumpBack]weekly_win_rank_matching",
+            "[JumpBack]weekly_win_not_selected_ninja",
+            "[JumpBack]weekly_win_matching",
+            "[JumpBack]weekly_win_preset_entry",
             "[JumpBack]weekly_win_rank_confirm_ninja",
             "[JumpBack]weekly_win_rank_ban",
             "[JumpBack]battle_tips",
@@ -419,9 +624,62 @@
             "[JumpBack]weekly_win_rank_up",
             "[JumpBack]battle_again",
             "[JumpBack]weekly_win_substitution",
-            "[JumpBack]go_to_war"
+            "go_to_war"
         ],
-        "focus": "[color:DeepSkyBlue]点击开战[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击开战</font>"
+        }
+    },
+    "weekly_win_not_selected_ninja": {
+        "enabled": false,
+        "recognition": "TemplateMatch",
+        "roi": [
+            0,
+            120,
+            567,
+            303
+        ],
+        "template": "Weekly_win/no_ninja.png",
+        "post_delay": 400,
+        "next": [
+            "weekly_win_selected_ninja",
+            "weekly_win_select_ninja"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">忍者出现空缺</font>"
+        }
+    },
+    "weekly_win_select_ninja": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            795,
+            132,
+            434,
+            390
+        ],
+        "template": "Weekly_win/star.png",
+        "order_by": "Random",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": 400,
+        "post_delay": 0,
+        "next": [
+            "weekly_win_selected_ninja",
+            "weekly_win_select_ninja"
+        ]
+    },
+    "weekly_win_selected_ninja": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            0,
+            120,
+            567,
+            303
+        ],
+        "template": "Weekly_win/no_ninja.png",
+        "inverse": true,
+        "pre_delay": 0,
+        "post_delay": 0
     },
     "weekly_win_locked": {
         "recognition": "TemplateMatch",
@@ -452,7 +710,9 @@
         "next": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:tomato]无法进入战斗提示[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"tomato\">无法进入战斗提示</font>"
+        }
     },
     "battle_again": {
         "recognition": "TemplateMatch",
@@ -468,7 +728,9 @@
         "next": [
             "refuse_battle_again"
         ],
-        "focus": "[color:DeepSkyBlue]收到再战邀请[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">收到再战邀请</font>"
+        }
     },
     "refuse_battle_again": {
         "recognition": "OCR",
@@ -501,7 +763,9 @@
         "on_error": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]战斗异常提示[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">战斗异常提示</font>"
+        }
     },
     "tips_confirm": {
         "recognition": "OCR",
@@ -516,7 +780,7 @@
         "action": "Click",
         "post_delay": 200
     },
-    "weekly_win_rank_matching": {
+    "weekly_win_matching": {
         "recognition": "OCR",
         "roi": [
             519,
@@ -538,14 +802,14 @@
             725,
             87
         ],
-        "template": [
-            "Weekly_win/ban.png"
-        ],
+        "template": "Weekly_win/ban.png",
         "threshold": 0.8,
         "pre_delay": 0,
         "action": "Click",
-        "post_delay": 0,
-        "focus": "[color:DeepSkyBlue]ban忍者[/color]"
+        "post_delay": 300,
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">ban忍者</font>"
+        }
     },
     "weekly_win_rank_confirm_ninja": {
         "recognition": "TemplateMatch",
@@ -555,14 +819,14 @@
             492,
             200
         ],
-        "template": [
-            "Weekly_win/lock.png"
-        ],
+        "template": "Weekly_win/lock.png",
         "threshold": 0.8,
         "pre_delay": 0,
         "action": "Click",
         "post_delay": 5000,
-        "focus": "[color:DeepSkyBlue]锁定阵容[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">锁定阵容</font>"
+        }
     },
     "weekly_win_in_seasonal_awards": {
         "recognition": "OCR",
@@ -608,7 +872,9 @@
             "weekly_win_in_duel_mission",
             "weekly_win_duel_mission"
         ],
-        "focus": "[color:DeepSkyBlue]进入决斗任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入决斗任务</font>"
+        }
     },
     "weekly_win_in_duel_mission": {
         "recognition": "OCR",
@@ -628,7 +894,9 @@
             "weekly_win_get_weekly_duel_mission_award_1",
             "weekly_win_get_weekly_duel_mission_award_1_done"
         ],
-        "focus": "[color:DeepSkyBlue]在决斗任务中[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">在决斗任务中</font>"
+        }
     },
     "weekly_win_get_weekly_duel_mission_award_1": {
         "max_hit": 5,
@@ -673,8 +941,7 @@
             76,
             69
         ],
-        "post_wait_freezes": 200,
-        "post_delay": 0,
+        "post_delay": 300,
         "next": [
             "weekly_win_without_weekly_duel_mission_award_2",
             "weekly_win_get_weekly_duel_mission_award_2_end",
@@ -694,8 +961,7 @@
         "order_by": "Horizontal",
         "inverse": true,
         "pre_delay": 0,
-        "post_wait_freezes": 200,
-        "post_delay": 0,
+        "post_delay": 200,
         "next": [
             "weekly_win_check_no_daily_duel_mission_award",
             "[JumpBack]weekly_win_get_duel_mission_award"
@@ -753,12 +1019,13 @@
         ],
         "inverse": true,
         "pre_delay": 0,
-        "post_wait_freezes": 400,
-        "post_delay": 0,
+        "post_delay": 400,
         "next": [
             "close_mission_and_back_main_screen"
         ],
-        "focus": "[color:DeepSkyBlue]确认无奖励可领取[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认无奖励可领取</font>"
+        }
     },
     "close_mission_and_back_main_screen": {
         "recognition": "OCR",
@@ -793,7 +1060,9 @@
         "pre_delay": 0,
         "action": "Click",
         "post_delay": 200,
-        "focus": "[color:DeepSkyBlue]领取决斗任务奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取决斗任务奖励</font>"
+        }
     },
     "weekly_win_check_daily_duel_mission_recover_award": {
         "recognition": "TemplateMatch",
@@ -811,9 +1080,28 @@
         "next": [
             "weekly_win_check_daily_duel_mission_free_recover_award",
             "[JumpBack]weekly_win_check_daily_duel_mission_recover_award",
+            "weekly_win_check_daily_duel_mission_award_lock",
             "weekly_win_check_daily_duel_mission_without_recover_award"
         ],
-        "focus": "[color:DeepSkyBlue]追回过期决斗任务奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">追回过期决斗任务奖励</font>"
+        }
+    },
+    "weekly_win_check_daily_duel_mission_award_lock": {
+        "recognition": "OCR",
+        "roi": [
+            1002,
+            122,
+            239,
+            417
+        ],
+        "expected": "未达成",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 0,
+        "next": [
+            "weekly_win_check_daily_duel_mission_back_fight"
+        ]
     },
     "weekly_win_check_daily_duel_mission_without_recover_award": {
         "recognition": "TemplateMatch",
@@ -826,12 +1114,13 @@
         "template": "Weekly_win/duel_mission_award_waiting.png",
         "inverse": true,
         "pre_delay": 0,
-        "post_wait_freezes": 400,
-        "post_delay": 0,
+        "post_delay": 400,
         "next": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]没有可追回过期决斗任务奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">没有可追回过期决斗任务奖励</font>"
+        }
     },
     "weekly_win_check_daily_duel_mission_free_recover_award": {
         "recognition": "OCR",
@@ -846,14 +1135,22 @@
         ],
         "pre_delay": 0,
         "action": "Click",
+        "target": [
+            659,
+            465,
+            31,
+            20
+        ],
         "post_wait_freezes": 400,
         "post_delay": 0,
         "next": [
             "weekly_win_check_no_daily_duel_mission_recover_award",
             "weekly_win_check_daily_duel_mission_without_time_card",
-            "[JumpBack]weekly_win_check_daily_duel_mission_free_recover_award"
+            "weekly_win_check_daily_duel_mission_free_recover_award"
         ],
-        "focus": "[color:DeepSkyBlue]有时间卡[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">有时间卡</font>"
+        }
     },
     "weekly_win_check_daily_duel_mission_without_time_card": {
         "recognition": "OCR",
@@ -883,31 +1180,52 @@
         "template": "Weekly_win/duel_mission_award_waiting.png",
         "inverse": true,
         "pre_delay": 0,
-        "post_wait_freezes": 400,
-        "post_delay": 0,
+        "post_delay": 400,
         "next": [
             "weekly_win_check_daily_duel_mission_back_fight",
             "[JumpBack]weekly_win_check_no_daily_duel_mission_recover_award"
         ],
-        "focus": "[color:DeepSkyBlue]确认没有可追回过期决斗宝箱[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认没有可追回过期决斗宝箱</font>"
+        }
     },
     "weekly_win_check_daily_duel_mission_back_fight": {
-        "recognition": "TemplateMatch",
-        "roi": [
-            1079,
-            0,
-            200,
-            115
+        "recognition": "And",
+        "all_of": [
+            {
+                "recognition": "TemplateMatch",
+                "roi": [
+                    1079,
+                    0,
+                    200,
+                    115
+                ],
+                "template": "Weekly_win/x.png"
+            },
+            {
+                "recognition": "OCR",
+                "roi": [
+                    30,
+                    466,
+                    407,
+                    202
+                ],
+                "expected": [
+                    "每周"
+                ]
+            }
         ],
-        "template": "Weekly_win/x.png",
         "pre_delay": 0,
         "action": "Click",
         "post_delay": 500,
         "next": [
-            "go_to_war",
-            "[JumpBack]weekly_win_check_daily_duel_mission_back_fight"
+            "weekly_win_check_daily_duel_mission_back_fight",
+            "go_to_war_again",
+            "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]回到战斗[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">回到战斗</font>"
+        }
     },
     "weekly_win_in_center_enter": {
         "recognition": "TemplateMatch",
@@ -926,7 +1244,9 @@
             "ac_entry_mission_done",
             "[JumpBack]swipe_for_award_center_find"
         ],
-        "focus": "[color:DeepSkyBlue]检测是否已在奖励中心[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">检测是否已在奖励中心</font>"
+        }
     },
     "weekly_win_ac_entry_undone": {
         "recognition": "TemplateMatch",
@@ -956,129 +1276,8 @@
             "[JumpBack]go_to_war",
             "weekly_win_ac_entry_undone"
         ],
-        "focus": "[color:DeepSkyBlue]匹配首胜任务未完成[/color]"
-    },
-    "weekly_win_combo_attack": {
-        "pre_delay": 0,
-        "action": "Click",
-        "target": [
-            1099,
-            548,
-            92,
-            92
-        ],
-        "post_delay": 0
-    },
-    "weekly_win_combo_attack_1": {
-        "pre_delay": 0,
-        "action": "Click",
-        "target": [
-            1099,
-            548,
-            92,
-            92
-        ],
-        "post_delay": 0,
-        "next": [
-            "weekly_win_combo_skill_1"
-        ]
-    },
-    "weekly_win_combo_skill_1": {
-        "pre_delay": 0,
-        "action": "Click",
-        "target": [
-            970,
-            613,
-            62,
-            54
-        ],
-        "post_delay": 0,
-        "next": [
-            "weekly_win_combo_skill_2"
-        ]
-    },
-    "weekly_win_combo_attack_2": {
-        "pre_delay": 0,
-        "action": "Click",
-        "target": [
-            1099,
-            548,
-            92,
-            92
-        ],
-        "post_delay": 0,
-        "next": [
-            "weekly_win_combo_ultimate"
-        ]
-    },
-    "weekly_win_combo_replace": {
-        "pre_delay": 0,
-        "action": "Click",
-        "target": [
-            793,
-            564,
-            142,
-            154
-        ],
-        "post_delay": 0,
-        "next": [
-            "weekly_win_combo_attack"
-        ]
-    },
-    "weekly_win_combo_roll": {
-        "pre_delay": 0,
-        "action": "Click",
-        "target": [
-            1127,
-            268,
-            56,
-            55
-        ],
-        "post_delay": 0,
-        "next": [
-            "weekly_win_combo_replace"
-        ]
-    },
-    "weekly_win_combo_skill_2": {
-        "pre_delay": 0,
-        "action": "Click",
-        "target": [
-            985,
-            471,
-            65,
-            59
-        ],
-        "post_delay": 0,
-        "next": [
-            "weekly_win_combo_attack_2"
-        ]
-    },
-    "weekly_win_combo_summon": {
-        "pre_delay": 0,
-        "action": "Click",
-        "target": [
-            1128,
-            153,
-            54,
-            51
-        ],
-        "post_delay": 0,
-        "next": [
-            "weekly_win_combo_roll"
-        ]
-    },
-    "weekly_win_combo_ultimate": {
-        "pre_delay": 0,
-        "action": "Click",
-        "target": [
-            1120,
-            400,
-            71,
-            65
-        ],
-        "post_delay": 0,
-        "next": [
-            "weekly_win_combo_summon"
-        ]
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">匹配首胜任务未完成</font>"
+        }
     }
 }

@@ -7,7 +7,9 @@
             "craft_gift_entry",
             "[JumpBack]back_main_screen"
         ],
-        "focus": "[color:DeepSkyBlue]进入合成赠礼任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入合成赠礼/美味蛋糕任务</font>"
+        }
     },
     "craft_gift_entry": {
         "recognition": "TemplateMatch",
@@ -35,7 +37,9 @@
             "[JumpBack]swipes_for_craft_gift",
             "[JumpBack]back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]进入合成赠礼活动[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入合成赠礼活动</font>"
+        }
     },
     "swipes_for_craft_gift": {
         "max_hit": 5,
@@ -63,7 +67,9 @@
         ],
         "duration": 200,
         "post_delay": 700,
-        "focus": "[color:DeepSkyBlue]前往合成赠礼[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">前往合成赠礼</font>"
+        }
     },
     "find_craft_gift": {
         "recognition": "OCR",
@@ -74,7 +80,8 @@
             605
         ],
         "expected": [
-            "合成赠礼"
+            "合成赠礼",
+            "美味蛋糕"
         ],
         "pre_delay": 0,
         "action": "Click",
@@ -84,7 +91,9 @@
             "craft_gift_start",
             "[JumpBack]find_craft_gift"
         ],
-        "focus": "[color:DeepSkyBlue]找到合成赠礼[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">找到合成赠礼</font>"
+        }
     },
     "craft_gift_start": {
         "recognition": "TemplateMatch",
@@ -100,7 +109,9 @@
         "next": [
             "craft_gift_exchange"
         ],
-        "focus": "[color:DeepSkyBlue]进入合成赠礼游戏[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入合成赠礼游戏</font>"
+        }
     },
     "craft_gift_exchange": {
         "recognition": "OCR",
@@ -110,9 +121,7 @@
             187,
             88
         ],
-        "expected": [
-            "兑换"
-        ],
+        "expected": "兑换",
         "pre_delay": 0,
         "action": "Click",
         "post_delay": 0,
@@ -215,7 +224,8 @@
             469
         ],
         "template": [
-            "Craft_gift/special_potion.png"
+            "Craft_gift/special_potion.png",
+            "Craft_gift/massive_cake.png"
         ],
         "threshold": 0.9,
         "pre_wait_freezes": 200,
@@ -240,7 +250,8 @@
             469
         ],
         "template": [
-            "Craft_gift/special_potion.png"
+            "Craft_gift/special_potion.png",
+            "Craft_gift/massive_cake.png"
         ],
         "inverse": true,
         "pre_delay": 0,
@@ -291,7 +302,8 @@
             469
         ],
         "template": [
-            "Craft_gift/special_potion.png"
+            "Craft_gift/special_potion.png",
+            "Craft_gift/massive_cake.png"
         ],
         "threshold": 0.9,
         "pre_wait_freezes": 200,
@@ -316,14 +328,16 @@
             469
         ],
         "template": [
-            "Craft_gift/special_potion.png"
+            "Craft_gift/special_potion.png",
+            "Craft_gift/massive_cake.png"
         ],
         "inverse": true,
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
             "craft_gift_award",
-            "craft_gift_award_done"
+            "craft_gift_award_done",
+            "craft_gift_done"
         ]
     },
     "craft_gift_full": {
@@ -352,7 +366,10 @@
             120,
             85
         ],
-        "template": "Craft_gift/award.png",
+        "template": [
+            "Craft_gift/award.png",
+            "Craft_gift/award_1.png"
+        ],
         "method": 10001,
         "threshold": 0.95,
         "pre_delay": 0,
@@ -441,14 +458,12 @@
     "craft_gift_award_done": {
         "recognition": "TemplateMatch",
         "roi": [
-            1145,
-            643,
-            93,
-            61
+            1180,
+            641,
+            99,
+            78
         ],
-        "template": [
-            "Craft_gift/award_done.png"
-        ],
+        "template": "Craft_gift/award_done.png",
         "threshold": 0.9,
         "pre_delay": 0,
         "post_delay": 0,
@@ -459,17 +474,13 @@
     "craft_gift_done": {
         "recognition": "TemplateMatch",
         "roi": [
-            738,
-            69,
-            541,
-            511
+            1172,
+            651,
+            107,
+            68
         ],
-        "template": [
-            "Treasure_gathering_trial_award/red_point.png"
-        ],
-        "threshold": [
-            0.8
-        ],
+        "template": "Treasure_gathering_trial_award/red_point.png",
+        "threshold": 0.8,
         "inverse": true,
         "pre_delay": 0,
         "post_delay": 0,

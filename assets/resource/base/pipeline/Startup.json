@@ -5,20 +5,33 @@
         "action": "StartApp",
         "package": "com.tencent.KiHan",
         "post_delay": 0,
-        "next": [
-            "start_naruto"
-        ],
-        "focus": "[color:DeepSkyBlue]火影忍者，启动！[/color]"
+        "next": "start_naruto",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">火影忍者，启动！</font>"
+        }
+    },
+    "start_up_check_is_android": {
+        "recognition": "Custom",
+        "custom_recognition": "CheckIsAndroid",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "start_naruto"
     },
     "start_naruto": {
         "timeout": 30000,
         "next": [
-            "check_main_screen_and_stop",
             "before_game",
+            "[JumpBack]start_up_check_has_x",
+            "[JumpBack]close_friend_rank",
             "[JumpBack]splash_screen",
             "[JumpBack]start_up_loading",
             "[JumpBack]close_before_game_notice",
-            "[JumpBack]close_teenager_page"
+            "[JumpBack]close_teenager_page",
+            "[JumpBack]im_come_back",
+            "[JumpBack]im_come_back_award",
+            "[JumpBack]weekly_sign",
+            "[JumpBack]close_chat",
+            "check_main_screen_and_stop"
         ]
     },
     "restart_naruto": {
@@ -27,7 +40,9 @@
         "next": [
             "start_up"
         ],
-        "focus": "[color:tomato]重启火影[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"tomato\">重启火影</font>"
+        }
     },
     "splash_screen": {
         "recognition": "OCR",
@@ -64,15 +79,37 @@
             "click_start_game",
             "[JumpBack]start_up_loading",
             "[JumpBack]close_teenager_page",
-            "[JumpBack]agree_log_in",
-            "[JumpBack]agree_info",
             "check_agreement",
             "agree_agreement",
-            "[JumpBack]agreement_not_agree"
+            "[JumpBack]in_agreement",
+            "[JumpBack]agree_log_in",
+            "[JumpBack]agree_info",
+            "before_game",
+            "[JumpBack]start_up_check_has_x",
+            "[JumpBack]close_friend_rank",
+            "[JumpBack]splash_screen",
+            "[JumpBack]close_before_game_notice",
+            "[JumpBack]im_come_back",
+            "[JumpBack]im_come_back_award",
+            "[JumpBack]weekly_sign",
+            "[JumpBack]close_chat",
+            "check_main_screen_and_stop"
         ],
         "on_error": [
             "start_up"
         ]
+    },
+    "in_agreement": {
+        "recognition": "OCR",
+        "roi": [
+            0,
+            584,
+            513,
+            135
+        ],
+        "expected": "详细阅读",
+        "pre_delay": 0,
+        "post_delay": 0
     },
     "close_teenager_page": {
         "recognition": "TemplateMatch",
@@ -86,10 +123,12 @@
             "Startup/teenager_page.png",
             "Startup/teenager_page_1.png"
         ],
-        "pre_wait_freezes": 500,
         "pre_delay": 0,
         "action": "Click",
-        "focus": "[color:DeepSkyBlue]尝试关闭青少年界面[/color]"
+        "post_delay": 300,
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">尝试关闭青少年界面</font>"
+        }
     },
     "close_before_game_notice": {
         "recognition": "TemplateMatch",
@@ -102,7 +141,9 @@
         "template": "Startup/x.png",
         "action": "Click",
         "post_delay": 500,
-        "focus": "[color:DeepSkyBlue]关闭游戏前公告[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">关闭游戏前公告</font>"
+        }
     },
     "agree_log_in": {
         "recognition": "OCR",
@@ -115,14 +156,15 @@
         "expected": "同意",
         "pre_delay": 0,
         "action": "Click",
-        "post_wait_freezes": 300,
-        "post_delay": 0,
+        "post_delay": 700,
         "next": [
             "without_agree_log_in",
             "empty_number",
             "agree_log_in"
         ],
-        "focus": "[color:DeepSkyBlue]确认登录[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认登录</font>"
+        }
     },
     "without_agree_log_in": {
         "recognition": "OCR",
@@ -142,7 +184,9 @@
         "expected": "位数不足",
         "action": "Custom",
         "custom_action": "StopTaskList",
-        "focus": "[color:tomato]当前没有可登录的账号[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"tomato\">当前没有可登录的账号</font>"
+        }
     },
     "agree_info": {
         "recognition": "OCR",
@@ -156,7 +200,9 @@
         "pre_delay": 0,
         "action": "Click",
         "post_delay": 1500,
-        "focus": "[color:DeepSkyBlue]确认同意信息[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认同意信息</font>"
+        }
     },
     "refuse_info": {
         "recognition": "OCR",
@@ -167,16 +213,17 @@
             69
         ],
         "expected": "拒绝",
-        "pre_wait_freezes": 200,
         "pre_delay": 0,
         "action": "Click",
-        "post_delay": 200,
+        "post_delay": 700,
         "next": [
             "confirm_refuse_info",
             "refuse_info",
-            "click_start_game"
+            "switch_account_in_start_game"
         ],
-        "focus": "[color:DeepSkyBlue]确认同意信息[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认同意信息</font>"
+        }
     },
     "confirm_refuse_info": {
         "recognition": "OCR",
@@ -189,7 +236,9 @@
         "expected": "确定",
         "action": "Click",
         "post_delay": 1000,
-        "focus": "[color:DeepSkyBlue]确认同意信息[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认同意信息</font>"
+        }
     },
     "click_start_game": {
         "recognition": "TemplateMatch",
@@ -200,16 +249,19 @@
             278
         ],
         "template": "Startup/start_game.png",
+        "pre_delay": 0,
         "action": "Click",
-        "post_delay": 3000,
+        "post_delay": 1000,
         "timeout": 1000,
         "next": [
+            "click_start_game",
             "before_game_loading",
             "[JumpBack]before_game_loading_1",
-            "click_start_game",
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]点击开始游戏[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击开始游戏</font>"
+        }
     },
     "before_game_loading_1": {
         "recognition": "TemplateMatch",
@@ -257,7 +309,9 @@
             "[JumpBack]without_before_game_black_screen",
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]加载结束[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">加载结束</font>"
+        }
     },
     "without_before_game_black_screen": {
         "max_hit": 10,
@@ -343,13 +397,14 @@
         "template": "SharedNode/android_qq_login.png",
         "pre_delay": 0,
         "action": "Click",
-        "post_delay": 300,
+        "post_delay": 400,
         "next": [
             "click_start_game",
             "[JumpBack]start_up_loading",
             "[JumpBack]close_teenager_page",
             "[JumpBack]agree_log_in",
-            "[JumpBack]agree_info"
+            "[JumpBack]agree_info",
+            "start_up_switch_social_media_account"
         ]
     },
     "agree_agreement": {
@@ -391,6 +446,81 @@
         "template": "SharedNode/android_qq_login.png",
         "pre_delay": 0,
         "post_delay": 300,
-        "focus": "[color:tomato]由于最终用户协议(EULA),你必须手动同意协议[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"tomato\">由于最终用户协议(EULA),你必须手动同意协议</font>"
+        }
+    },
+    "start_up_check_has_x": {
+        "recognition": "Or",
+        "any_of": [
+            {
+                "sub_name": "big_x",
+                "recognition": "TemplateMatch",
+                "roi": [
+                    610,
+                    0,
+                    670,
+                    229
+                ],
+                "template": "SharedNode/big_x.png",
+                "green_mask": true,
+                "threshold": 0.6
+            },
+            {
+                "sub_name": "announcement_x",
+                "recognition": "TemplateMatch",
+                "roi": [
+                    610,
+                    0,
+                    670,
+                    229
+                ],
+                "template": "SharedNode/green_masked_x.png",
+                "green_mask": true,
+                "threshold": 0.6
+            },
+            {
+                "sub_name": "right_top_x",
+                "recognition": "TemplateMatch",
+                "roi": [
+                    610,
+                    0,
+                    670,
+                    229
+                ],
+                "template": "SharedNode/x_right_top.png",
+                "green_mask": true,
+                "threshold": 0.6
+            },
+            {
+                "sub_name": "masked_x",
+                "recognition": "TemplateMatch",
+                "roi": [
+                    610,
+                    0,
+                    670,
+                    229
+                ],
+                "template": "SharedNode/mask_x.png",
+                "green_mask": true,
+                "threshold": 0.68
+            },
+            {
+                "sub_name": "advanture_x",
+                "recognition": "TemplateMatch",
+                "roi": [
+                    610,
+                    0,
+                    670,
+                    229
+                ],
+                "template": "SharedNode/advanture_x.png",
+                "green_mask": true,
+                "threshold": 0.68
+            }
+        ],
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 500
     }
 }

@@ -1,15 +1,19 @@
 {
     "stronghold": {
+        "pre_delay": 0,
+        "post_delay": 0,
         "timeout": 1500,
         "next": [
+            "stronghold_in_stronghold",
+            "stronghold_in_map",
             "ninja_guide_returning_player",
             "ninja_guide_in_ninja_guide",
             "[JumpBack]open_ninja_guide",
-            "stronghold_in_stronghold",
-            "stronghold_in_map",
             "[JumpBack]back_main_screen_before_task"
         ],
-        "focus": "[color:DeepSkyBlue]进入要塞任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入要塞任务</font>"
+        }
     },
     "stronghold_entry": {
         "recognition": "Or",
@@ -41,6 +45,7 @@
                 ]
             }
         ],
+        "pre_delay": 0,
         "action": "Custom",
         "custom_action": "GoIntoEntryByGuide",
         "custom_action_param": {
@@ -53,11 +58,14 @@
             "no_group",
             "stronghold_entry"
         ],
-        "focus": "[color:DeepSkyBlue]组织主界面入口[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">组织主界面入口</font>"
+        }
     },
     "stronghold_gameplay": {
         "recognition": "TemplateMatch",
         "template": "Sky_ground/gameplay.png",
+        "pre_delay": 0,
         "action": "Click",
         "post_delay": 500,
         "next": [
@@ -74,13 +82,16 @@
             118
         ],
         "template": "Group/selected_group_gameplay.png",
-        "action": "DoNothing",
+        "pre_delay": 0,
         "post_wait_freezes": 300,
+        "post_delay": 0,
         "next": [
             "stronghold_mode",
             "[JumpBack]swipe_for_stronghold_mode"
         ],
-        "focus": "[color:DeepSkyBlue]确认选中组织玩法按钮[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认选中组织玩法按钮</font>"
+        }
     },
     "stronghold_mode": {
         "recognition": "TemplateMatch",
@@ -91,6 +102,7 @@
             224
         ],
         "template": "Stronghold/stronghold_icon.png",
+        "pre_delay": 0,
         "action": "Click",
         "target_offset": [
             -10,
@@ -99,12 +111,15 @@
             -5
         ],
         "post_wait_freezes": 400,
+        "post_delay": 0,
         "next": [
             "stronghold_in_map",
             "[JumpBack]stronghold_mode",
             "group_mode_not_open"
         ],
-        "focus": "[color:DeepSkyBlue]进入要塞[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入要塞</font>"
+        }
     },
     "stronghold_in_map": {
         "recognition": "TemplateMatch",
@@ -114,14 +129,121 @@
             419,
             123
         ],
-        "template": [
-            "Stronghold/map.png"
-        ],
+        "template": "Stronghold/map.png",
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "stronghold_end",
-            "stronghold_to_fire_stronghold"
+            "stronghold_to_stronghold",
+            "[JumpBack]stronghold_find_stronghold"
         ],
-        "focus": "[color:DeepSkyBlue]在要塞地图[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">在要塞地图</font>"
+        }
+    },
+    "stronghold_find_stronghold": {
+        "max_hit": 5,
+        "recognition": "TemplateMatch",
+        "roi": [
+            427,
+            0,
+            419,
+            123
+        ],
+        "template": "Stronghold/map.png",
+        "pre_delay": 0,
+        "action": "Swipe",
+        "begin": [
+            970,
+            192,
+            1,
+            1
+        ],
+        "end": [
+            481,
+            607,
+            1,
+            1
+        ],
+        "post_delay": 0
+    },
+    "stronghold_check_stronghold_right_up": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            1007,
+            120,
+            44,
+            44
+        ],
+        "template": "Stronghold/right_up_check.png",
+        "pre_delay": 0,
+        "post_delay": 0
+    },
+    "stronghold_check_stronghold_right_down": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            824,
+            459,
+            86,
+            71
+        ],
+        "template": "Stronghold/right_down_check.png",
+        "pre_delay": 0,
+        "post_delay": 0
+    },
+    "stronghold_check_stronghold_left_up": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            158,
+            152,
+            51,
+            56
+        ],
+        "template": "Stronghold/left_up_check.png",
+        "pre_delay": 0,
+        "post_delay": 0
+    },
+    "stronghold_check_stronghold_left_down": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            402,
+            364,
+            81,
+            83
+        ],
+        "template": "Stronghold/left_down_check.png",
+        "pre_delay": 0,
+        "post_delay": 0
+    },
+    "stronghold_check_stronghold": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            0,
+            369,
+            456,
+            350
+        ],
+        "template": "Stronghold/small_stronghold.png",
+        "pre_delay": 0,
+        "post_delay": 0
+    },
+    "stronghold_to_stronghold": {
+        "recognition": "And",
+        "all_of": [
+            "stronghold_check_stronghold",
+            "stronghold_check_stronghold_right_up"
+        ],
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": 600,
+        "post_delay": 0,
+        "next": [
+            "stronghold_to_fight",
+            "[JumpBack]stronghold_to_stronghold"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击要塞</font>"
+        }
     },
     "swipe_for_stronghold_mode": {
         "recognition": "TemplateMatch",
@@ -132,6 +254,7 @@
             118
         ],
         "template": "Group/selected_group_gameplay.png",
+        "pre_delay": 0,
         "action": "Swipe",
         "begin": [
             479,
@@ -147,26 +270,9 @@
         ],
         "duration": 300,
         "post_delay": 800,
-        "focus": "[color:DeepSkyBlue]寻找要塞[/color]"
-    },
-    "stronghold_to_fire_stronghold": {
-        "recognition": "TemplateMatch",
-        "roi": [
-            432,
-            108,
-            560,
-            424
-        ],
-        "template": [
-            "Stronghold/fire_stronghold.png"
-        ],
-        "action": "Click",
-        "post_delay": 700,
-        "next": [
-            "stronghold_to_fight",
-            "[JumpBack]stronghold_to_fire_stronghold"
-        ],
-        "focus": "[color:DeepSkyBlue]点击火要塞[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">寻找要塞</font>"
+        }
     },
     "stronghold_to_fight": {
         "recognition": "OCR",
@@ -180,12 +286,55 @@
             "攻",
             "击"
         ],
+        "pre_delay": 0,
         "action": "Click",
+        "post_delay": 300,
         "next": [
+            "stronghold_expired",
             "stronghold_in_stronghold",
             "[JumpBack]stronghold_to_fight"
         ],
-        "focus": "[color:DeepSkyBlue]进入火要塞[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入要塞</font>"
+        }
+    },
+    "stronghold_expired": {
+        "recognition": "OCR",
+        "roi": [
+            469,
+            320,
+            320,
+            91
+        ],
+        "expected": [
+            "不在活动",
+            "时间内"
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "back_main_screen_and_stop",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">不在要塞时间</font>"
+        }
+    },
+    "stronghold_personal_point_award": {
+        "recognition": "OCR",
+        "roi": [
+            494,
+            85,
+            288,
+            86
+        ],
+        "expected": "个人积分",
+        "pre_delay": 0,
+        "action": "Click",
+        "target": [
+            74,
+            643,
+            61,
+            39
+        ],
+        "post_delay": 300
     },
     "stronghold_in_stronghold": {
         "recognition": "OCR",
@@ -201,7 +350,7 @@
             "战力",
             "名称"
         ],
-        "pre_delay": 0,
+        "pre_delay": 100,
         "action": "Swipe",
         "begin": [
             283,
@@ -220,13 +369,14 @@
         "timeout": 30000,
         "next": [
             "stronghold_in_match",
-            "[JumpBack]stronghold_in_stronghold",
+            "[JumpBack]stronghold_personal_point_award",
+            "stronghold_in_stronghold",
             "[JumpBack]stronghold_fighting",
             "[JumpBack]stronghold_match_win",
             "stronghold_finished",
             "[JumpBack]stronghold_substitution"
         ],
-        "focus": "[color:darkgray]在要塞中，向右走[/color]"
+        "on_error": "stronghold"
     },
     "stronghold_in_match": {
         "recognition": "OCR",
@@ -240,8 +390,11 @@
             "旗鼓",
             "相当"
         ],
+        "pre_delay": 0,
+        "post_delay": 0,
         "timeout": 30000,
         "next": [
+            "[JumpBack]battle_tips",
             "[JumpBack]stronghold_fighting",
             "stronghold_end",
             "[JumpBack]stronghold_in_stronghold",
@@ -254,67 +407,71 @@
     "stronghold_match_win": {
         "recognition": "OCR",
         "roi": [
-            472,
-            342,
-            325,
-            209
+            513,
+            389,
+            246,
+            120
         ],
         "expected": [
-            "确",
-            "定"
+            "确定"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "post_delay": 500,
         "next": [
-            "stronghold_without_match_win",
-            "[JumpBack]stronghold_match_win",
-            "stronghold_finished"
+            "stronghold_match_win",
+            "stronghold_finished",
+            "stronghold_without_match_win"
         ],
-        "focus": "[color:DeepSkyBlue]敌人退出了,你获胜[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">敌人退出了,你获胜</font>"
+        }
     },
     "stronghold_without_match_win": {
         "recognition": "OCR",
         "roi": [
-            472,
-            342,
-            325,
-            209
+            513,
+            389,
+            246,
+            120
         ],
         "expected": [
-            "确",
-            "定"
+            "确定"
         ],
         "inverse": true,
+        "pre_delay": 0,
         "post_delay": 500,
         "next": [
             "stronghold_in_stronghold",
             "stronghold_finished"
         ],
-        "focus": "[color:DeepSkyBlue]回到战斗[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">回到战斗</font>"
+        }
     },
     "stronghold_fighting": {
-        "recognition": "OCR",
+        "recognition": "TemplateMatch",
         "roi": [
-            496,
-            0,
-            229,
-            108
+            580,
+            4,
+            118,
+            59
         ],
-        "expected": [
-            "第",
-            "回"
-        ],
+        "template": "Stronghold/fight.png",
+        "green_mask": true,
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
-            "stronghold_winner_decided",
-            "[JumpBack]stronghold_click_All_skill",
             "[JumpBack]battle_tips",
+            "stronghold_click_All_skill",
+            "stronghold_winner_decided",
             "stronghold_in_stronghold",
             "[JumpBack]stronghold_match_win",
             "stronghold_finished"
         ],
-        "focus": "[color:DeepSkyBlue]开始战斗[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">开始战斗</font>"
+        }
     },
     "stronghold_winner_decided": {
         "recognition": "TemplateMatch",
@@ -331,13 +488,13 @@
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
+            "[JumpBack]battle_tips",
             "stronghold_winner_decided",
             "stronghold_battle_end",
-            "[JumpBack]battle_tips",
             "stronghold_in_stronghold",
             "[JumpBack]stronghold_match_win",
             "stronghold_finished",
-            "[JumpBack]stronghold_click_All_skill"
+            "stronghold_fighting"
         ],
         "$doc": "有一部分忍者会复活,这时候可能会直接进战斗"
     },
@@ -353,10 +510,14 @@
             "祈愿",
             "考核"
         ],
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]要塞到时间了[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">要塞到时间了</font>"
+        }
     },
     "stronghold_battle_end": {
         "recognition": "OCR",
@@ -369,6 +530,7 @@
         "expected": [
             "举报"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "target": [
             590,
@@ -376,12 +538,15 @@
             106,
             93
         ],
+        "post_delay": 200,
         "next": [
             "stronghold_in_stronghold",
             "stronghold_end",
             "[JumpBack]stronghold_battle_end"
         ],
-        "focus": "[color:DeepSkyBlue]战斗结束[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">战斗结束</font>"
+        }
     },
     "stronghold_substitution": {
         "recognition": "TemplateMatch",
@@ -393,6 +558,7 @@
         ],
         "template": "Weekly_win/substitution.png",
         "threshold": 0.9,
+        "pre_delay": 0,
         "post_delay": 3000
     },
     "stronghold_end": {
@@ -406,23 +572,25 @@
         "expected": [
             "结算"
         ],
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]进入要塞结算[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入要塞结算</font>"
+        }
     },
     "stronghold_click_All_skill": {
-        "recognition": "OCR",
+        "recognition": "TemplateMatch",
         "roi": [
-            496,
-            0,
-            229,
-            108
+            580,
+            4,
+            118,
+            59
         ],
-        "expected": [
-            "第",
-            "回"
-        ],
+        "template": "Stronghold/fight.png",
+        "green_mask": true,
         "pre_delay": 0,
         "action": "MultiSwipe",
         "swipes": [
@@ -556,6 +724,14 @@
             }
         ],
         "post_delay": 0,
-        "focus": "[color:DeepSkyBlue]连点器战斗[/color]"
+        "next": [
+            "[JumpBack]battle_tips",
+            "stronghold_click_All_skill",
+            "stronghold_winner_decided",
+            "stronghold_in_stronghold",
+            "[JumpBack]stronghold_match_win",
+            "stronghold_finished",
+            "stronghold_end"
+        ]
     }
 }

@@ -16,7 +16,7 @@ body = """
 {% macro print_commit(commit) -%}
     - {% if commit.scope %}*({{ commit.scope }})* {% endif %}\
         {% if commit.breaking %}[**breaking**] {% endif %}\
-        {{ commit.message | split(pat="\n") | first | upper_first }} \
+        {{ commit.message | split(pat="\n") | first | upper_first }} [{{ commit.id | truncate(length=7, end="") }}]({{ self::remote_url() }}/commit/{{ commit.id }}) \
         @{{ commit.author.name }}
         {%- if commit.footers -%}
             {%- for footer in commit.footers -%}
@@ -32,6 +32,14 @@ body = """
 {% else %}\
     ## 未发布
 {% endif %}\
+
+{% if version and version is containing("-ci") %}
+**⚠️ 欢迎使用内部测试版本，包含最不稳定但是最新的功能**
+
+{% elif version and version is matching(".*(rc|alpha|beta).*") %}
+**⚠️ 你正在使用的是公测版，这不是一个稳定版本！**
+
+{% endif %}
 
 {% for group, commits in commits | group_by(attribute="group") %}
     ### {{ group | striptags | trim | upper_first }}
@@ -70,30 +78,35 @@ footer = """
   {%- if release.version and latest_version == "" -%}
     {%- set_global latest_version = release.version -%}
   {%- endif -%}
-{%- endfor -%}
+{%- endfor %}
 
-{% if latest_version is matching(".*(rc|alpha|beta).*") -%}
-
-**⚠️ 此版本为内部测试版本，非测试参与人员请勿下载！**
-{%- else -%}
-    {% if latest_version -%}
-    **绝大部分用户请下载 [MaaAutoNaruto-win-x86_64-{{ latest_version }}.zip]({{ self::remote_url() }}/releases/download/{{ latest_version }}/MaaAutoNaruto-win-x86_64-{{ latest_version }}.zip)**
-    {%- else -%}
-    **绝大部分用户请下载 MaaAutoNaruto-win-x86_64
-    {%- endif %}
-    [已有 Mirror酱 CDK？点击前往高速下载](https://mirrorchyan.com/zh/projects?rid=MaaAutoNaruto&source=MaaAutoNarutogh-release)
-{%- endif %}
-
-> 本项目GitHub链接：[duorua/narutomobile](https://github.com/duorua/narutomobile)  
+> 本项目GitHub链接: [duorua/narutomobile](https://github.com/duorua/narutomobile)  
 > 最新稳定版下载地址: [release](https://github.com/duorua/narutomobile/releases/latest)  
-> 用户QQ群：[724500650](https://qm.qq.com/q/ekVOQE2bao)  
+> 用户QQ群: [1047724031](https://qm.qq.com/q/owetU4d3Yk)
 > 软件本体完全免费，若您有付费购买请立即退款并举报！  
 
+### 下载 {{ latest_version }}
+
+- 手机版：**[Android ARM64 {{ latest_version }} (.apk)]({{ self::remote_url() }}/releases/download/{{ latest_version }}/MaaAutoNaruto-android-public-release-arm64-{{ latest_version }}.apk)**：手机、平板及 ARM 模拟器
+- PC 版（模拟器）：**[Windows AMD64 {{ latest_version }} (.zip)]({{ self::remote_url() }}/releases/download/{{ latest_version }}/MaaAutoNaruto-win-x86_64-{{ latest_version }}.zip)**：Intel / AMD 64 位电脑
+- macOS 版（模拟器）：**macOS {{ latest_version }}**：[Apple Silicon (.tar.gz)]({{ self::remote_url() }}/releases/download/{{ latest_version }}/MaaAutoNaruto-macos-aarch64-{{ latest_version }}.tar.gz) / [Intel (.tar.gz)]({{ self::remote_url() }}/releases/download/{{ latest_version }}/MaaAutoNaruto-macos-x86_64-{{ latest_version }}.tar.gz)
+
+<details>
+<summary>其他安装包（一般不需要）：Windows ARM64 · Linux</summary>
+
+| 安装包 | 适用设备 |
+| --- | --- |
+| [Windows ARM64 (.zip)]({{ self::remote_url() }}/releases/download/{{ latest_version }}/MaaAutoNaruto-win-aarch64-{{ latest_version }}.zip) | Windows ARM 电脑 |
+| [Linux x86_64 (.tar.gz)]({{ self::remote_url() }}/releases/download/{{ latest_version }}/MaaAutoNaruto-linux-x86_64-{{ latest_version }}.tar.gz) | Intel / AMD 64 位 Linux 电脑 |
+| [Linux ARM64 (.tar.gz)]({{ self::remote_url() }}/releases/download/{{ latest_version }}/MaaAutoNaruto-linux-aarch64-{{ latest_version }}.tar.gz) | ARM64 Linux 设备 |
+
+</details>
 """
+
 
 [git]
 # 过滤提交
-conventional_commits = true # 使用约定式提交格式
+conventional_commits = true   # 使用约定式提交格式
 filter_unconventional = false # 不过滤非约定式提交
 # 启用完整的 commit 信息
 split_commits = false

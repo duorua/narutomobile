@@ -5,9 +5,12 @@
         "next": [
             "select_fine_gift_bell",
             "fine_gift_bell_entry",
+            "fine_gift_bell_all",
             "[JumpBack]back_main_screen"
         ],
-        "focus": "[color:DeepSkyBlue]进入送好礼摇铃任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入送好礼摇铃任务</font>"
+        }
     },
     "fine_gift_bell_entry": {
         "recognition": "TemplateMatch",
@@ -35,7 +38,9 @@
             "[JumpBack]swipes_for_fine_gift_bell",
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]进入活动[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入活动</font>"
+        }
     },
     "find_fine_gift_bell": {
         "recognition": "OCR",
@@ -52,9 +57,12 @@
         "post_delay": 0,
         "next": [
             "select_fine_gift_bell",
+            "fine_gift_bell_all",
             "find_fine_gift_bell"
         ],
-        "focus": "[color:DeepSkyBlue]找到送好礼摇铃[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">找到送好礼摇铃</font>"
+        }
     },
     "select_fine_gift_bell": {
         "recognition": "TemplateMatch",
@@ -69,9 +77,12 @@
         "post_delay": 0,
         "next": [
             "fine_gift_get_voucher",
-            "fine_gift_get_voucher_done"
+            "fine_gift_get_voucher_done",
+            "fine_gift_bell_all"
         ],
-        "focus": "[color:DeepSkyBlue]选中送好礼摇铃[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">选中送好礼摇铃</font>"
+        }
     },
     "swipes_for_fine_gift_bell": {
         "max_hit": 5,
@@ -91,7 +102,9 @@
         ],
         "duration": 200,
         "post_delay": 700,
-        "focus": "[color:DeepSkyBlue]前往送好礼摇铃[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">前往送好礼摇铃</font>"
+        }
     },
     "fine_gift_get_voucher": {
         "recognition": "OCR",
@@ -137,11 +150,15 @@
             69,
             41
         ],
-        "template": "Fine_gift_bell/voucher_done.png",
+        "template": [
+            "Fine_gift_bell/voucher_done.png",
+            "Fine_gift_bell/voucher_done_1.png"
+        ],
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
-            "fine_gift_ring_bell"
+            "fine_gift_ring_bell",
+            "fine_gift_bell_all"
         ]
     },
     "fine_gift_ring_bell": {
@@ -158,7 +175,8 @@
         "post_delay": 200,
         "next": [
             "fine_gift_bell_done",
-            "fine_gift_check_ring_bell"
+            "fine_gift_check_ring_bell",
+            "fine_gift_bell_all"
         ]
     },
     "fine_gift_check_ring_bell": {
@@ -172,10 +190,15 @@
         "template": "Fine_gift_bell/ring_bell.png",
         "method": 10001,
         "threshold": 0.95,
+        "inverse": true,
         "pre_delay": 0,
-        "action": "Click",
         "post_delay": 200,
-        "next": "fine_gift_bell_confirm"
+        "next": [
+            "fine_gift_bell_confirm",
+            "fine_gift_check_ring_bell",
+            "fine_gift_bell_done",
+            "fine_gift_bell_all"
+        ]
     },
     "fine_gift_bell_confirm": {
         "recognition": "TemplateMatch",
@@ -191,6 +214,8 @@
         "post_delay": 200,
         "next": [
             "fine_gift_bell_confirm",
+            "fine_gift_bell_done",
+            "fine_gift_bell_all",
             "back_main_screen_and_stop"
         ]
     },
@@ -209,6 +234,24 @@
         "pre_delay": 0,
         "post_delay": 0,
         "next": "back_main_screen_and_stop",
-        "focus": "[color:DeepSkyBlue]礼卷不足[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">礼卷不足</font>"
+        }
+    },
+    "fine_gift_bell_all": {
+        "recognition": "OCR",
+        "roi": [
+            1086,
+            564,
+            135,
+            56
+        ],
+        "expected": "领完",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "back_main_screen_and_stop",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">礼卷不足</font>"
+        }
     }
 }

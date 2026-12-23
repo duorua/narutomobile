@@ -1,0 +1,132 @@
+{
+    "task": [
+        {
+            "name": "火影情报社(beta)",
+            "entry": "naruto_club",
+            "default_check": true,
+            "description": "该任务并不稳定,如遇卡顿可能需要人工接管;确认MFA不会在金币助手,喂豚豚闪退或截图失败卡死才开对应选项",
+            "group": [
+                "daily"
+            ],
+            "option": [
+                "情报社点赞",
+                "喂豚豚",
+                "金币助手",
+                "情报社卡顿模式",
+                "情报社出错跳过"
+            ]
+        }
+    ],
+    "option": {
+        "情报社点赞": {
+            "type": "switch",
+            "description": "关闭后跳过情报社点赞;打满包括周胜的日常任务后活跃度正好够100,可以关闭这个选项节省时间",
+            "cases": [
+                {
+                    "name": "No",
+                    "pipeline_override": {
+                        "club_like_mission": {
+                            "next": [
+                                "close_surf_post",
+                                "scroll",
+                                "club_like_mission"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Yes"
+                }
+            ],
+            "default_case": "Yes"
+        },
+        "喂豚豚": {
+            "type": "switch",
+            "description": "确认MFA不会在喂豚豚闪退或截图失败卡死后开启",
+            "cases": [
+                {
+                    "name": "No",
+                    "pipeline_override": {
+                        "feed_pig": {
+                            "enabled": false
+                        },
+                        "without_feed_pig": {
+                            "enabled": false
+                        }
+                    }
+                },
+                {
+                    "name": "Yes"
+                }
+            ],
+            "default_case": "No"
+        },
+        "金币助手": {
+            "type": "switch",
+            "description": "确认MFA不会在金币助手或截图失败卡死后开启",
+            "cases": [
+                {
+                    "name": "No",
+                    "pipeline_override": {
+                        "check_club_mission_done": {
+                            "next": [
+                                "club_third_award_done",
+                                "benefit_station",
+                                "swipe_for_club_submit"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Yes"
+                }
+            ],
+            "default_case": "No"
+        },
+        "情报社卡顿模式": {
+            "type": "switch",
+            "description": "如果情报社非常容易卡,那么请开启这个选项;处理能力有限,如果特别卡可能还是会出问题",
+            "cases": [
+                {
+                    "name": "No"
+                },
+                {
+                    "name": "Yes",
+                    "pipeline_override": {
+                        "club_submit": {
+                            "post_wait_freezes": 1000
+                        }
+                    }
+                }
+            ],
+            "default_case": "No"
+        },
+        "情报社出错跳过": {
+            "type": "switch",
+            "description": "会尽力保证跳出卡死界面,跳过之后将不会报错",
+            "cases": [
+                {
+                    "name": "No"
+                },
+                {
+                    "name": "Yes",
+                    "pipeline_override": {
+                        "click_club_icon": {
+                            "next": [
+                                "check_surf_post",
+                                "[JumpBack]surf_post",
+                                "click_club_icon",
+                                "naruto_club_too_many_people",
+                                "[JumpBack]swipe_for_comments",
+                                "[JumpBack]surf_post_try_reflash",
+                                "[JumpBack]without_naruto_club",
+                                "try_esc"
+                            ]
+                        }
+                    }
+                }
+            ],
+            "default_case": "No"
+        }
+    }
+}

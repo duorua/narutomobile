@@ -8,7 +8,9 @@
             "give_energy_done",
             "[JumpBack]back_main_screen"
         ],
-        "focus": "[color:DeepSkyBlue]进入送体力任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入送体力任务</font>"
+        }
     },
     "energy_entry": {
         "recognition": "TemplateMatch",
@@ -31,15 +33,17 @@
             "sent_energy",
             "energy_entry"
         ],
-        "focus": "[color:DeepSkyBlue]进入送体力界面[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入送体力界面</font>"
+        }
     },
     "give_energy_account_friend": {
         "recognition": "OCR",
         "roi": [
-            143,
-            169,
-            197,
-            143
+            76,
+            160,
+            182,
+            126
         ],
         "expected": [
             "游戏好友"
@@ -52,12 +56,15 @@
             0,
             0
         ],
-        "post_delay": 0,
+        "post_delay": 300,
         "next": [
             "give_energy_in_account_friend",
+            "[JumpBack]give_energe_confirm_get_energy",
             "give_energy_account_friend"
         ],
-        "focus": "[color:DeepSkyBlue]选择账号好友[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">选择账号好友</font>"
+        }
     },
     "give_energy_in_account_friend": {
         "recognition": "TemplateMatch",
@@ -73,10 +80,12 @@
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
-            "sent_energy",
+            "give_energe_account_friend_sent_energy",
             "energy_entry"
         ],
-        "focus": "[color:DeepSkyBlue]选择账号好友[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">选择账号好友</font>"
+        }
     },
     "give_energy_done": {
         "recognition": "TemplateMatch",
@@ -92,7 +101,9 @@
         "pre_delay": 0,
         "action": "StopTask",
         "post_delay": 0,
-        "focus": "[color:DeepSkyBlue]送体力已完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">送体力已完成</font>"
+        }
     },
     "sent_energy": {
         "recognition": "OCR",
@@ -109,7 +120,9 @@
         "action": "Click",
         "post_wait_freezes": 200,
         "next": "get_energy",
-        "focus": "[color:DeepSkyBlue]送体力[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">送体力</font>"
+        }
     },
     "get_energy": {
         "recognition": "OCR",
@@ -129,7 +142,65 @@
         "next": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]领取好友送的体力[/color]",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取好友送的体力</font>"
+        },
         "$doc": "一键领取体力后不需要点确定"
+    },
+    "give_energe_account_friend_sent_energy": {
+        "recognition": "OCR",
+        "roi": [
+            239,
+            557,
+            175,
+            74
+        ],
+        "expected": [
+            "一键"
+        ],
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": 200,
+        "next": "give_energe_account_friend_get_energy",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">送体力</font>"
+        }
+    },
+    "give_energe_account_friend_get_energy": {
+        "recognition": "OCR",
+        "roi": [
+            412,
+            560,
+            182,
+            74
+        ],
+        "expected": [
+            "领取"
+        ],
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": 500,
+        "post_delay": 0,
+        "next": [
+            "back_main_screen_and_stop"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取好友送的体力</font>"
+        },
+        "$doc": "一键领取体力后不需要点确定"
+    },
+    "give_energe_confirm_get_energy": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            501,
+            377,
+            271,
+            132
+        ],
+        "template": "SharedNode/confirm.png",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": 300,
+        "post_delay": 0
     }
 }

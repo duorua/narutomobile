@@ -7,7 +7,9 @@
             "[JumpBack]more_gameplay_entry",
             "[JumpBack]back_main_screen"
         ],
-        "focus": "[color:DeepSkyBlue]开始更多玩法任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">开始更多玩法任务</font>"
+        }
     },
     "more_gameplay_in_duel_field": {
         "recognition": "OCR",
@@ -29,7 +31,9 @@
             "[JumpBack]weekly_win_mouthly_award",
             "more_gameplay_to_select_gameplay"
         ],
-        "focus": "[color:DeepSkyBlue]已在决斗场界面[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">已在决斗场界面</font>"
+        }
     },
     "more_gameplay_entry": {
         "recognition": "TemplateMatch",
@@ -46,7 +50,9 @@
             "more_gameplay_in_duel_field",
             "more_gameplay_entry"
         ],
-        "focus": "[color:DeepSkyBlue]进入决斗场[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入决斗场</font>"
+        }
     },
     "more_gameplay_to_select_gameplay": {
         "recognition": "OCR",
@@ -167,7 +173,9 @@
             "[JumpBack]swipe_for_select_more_gameplay",
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:darkorange]百忍还没开,尝试玩别的[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"darkorange\">百忍还没开,尝试玩别的</font>"
+        }
     },
     "more_gameplay_trace_vanish": {
         "enabled": true,
@@ -413,8 +421,8 @@
         ],
         "replace": [
             [
-                "匹",
-                "正"
+                "正",
+                "匹"
             ]
         ],
         "pre_delay": 0,
@@ -487,7 +495,9 @@
             "more_gameplay_without_match_win",
             "[JumpBack]more_gameplay_match_win"
         ],
-        "focus": "[color:DeepSkyBlue]敌人退出了,你获胜[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">敌人退出了,你获胜</font>"
+        }
     },
     "more_gameplay_without_match_win": {
         "recognition": "TemplateMatch",
@@ -507,7 +517,9 @@
             "more_gameplay_trace_vanish_choose_ninja",
             "more_gameplay_trace_vanish_confirm_fight"
         ],
-        "focus": "[color:DeepSkyBlue]回到战斗[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">回到战斗</font>"
+        }
     },
     "more_gameplay_trace_vanish_confirm_selcet_ninja": {
         "recognition": "TemplateMatch",
@@ -527,7 +539,9 @@
             "[JumpBack]more_gameplay_trace_vanish_confirm_selcet_ninja",
             "more_gameplay_in_trace_vanish"
         ],
-        "focus": "[color:DeepSkyBlue]绝迹战场确定选忍者[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">绝迹战场确定选忍者</font>"
+        }
     },
     "more_gameplay_trace_vanish_without_confirm_selcet_ninja": {
         "recognition": "TemplateMatch",
@@ -546,9 +560,25 @@
             "[JumpBack]more_gameplay_trace_vanish_waiting_fight",
             "[JumpBack]more_gameplay_trace_vanish_choose_ninja",
             "[JumpBack]more_gameplay_go_fight",
+            "[JumpBack]more_gameplay_trace_vanish_loading",
             "more_gameplay_trace_vanish_confirm_fight",
             "more_gameplay_match_win"
         ]
+    },
+    "more_gameplay_trace_vanish_loading": {
+        "recognition": "OCR",
+        "roi": [
+            1005,
+            239,
+            125,
+            44
+        ],
+        "expected": [
+            "融合",
+            "白绝"
+        ],
+        "pre_delay": 0,
+        "post_delay": 300
     },
     "more_gameplay_trace_vanish_waiting_fight": {
         "recognition": "TemplateMatch",
@@ -574,14 +604,15 @@
             "More_gameplay/attack.png"
         ],
         "pre_delay": 0,
-        "action": "DoNothing",
         "post_delay": 0,
         "next": [
             "more_gameplay_trace_vanish_check_no_fight",
-            "[JumpBack]more_gameplay_All_skill",
+            "more_gameplay_click_All_skill",
             "more_gameplay_go_fight"
         ],
-        "focus": "[color:DeepSkyBlue]绝迹战场战斗[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">绝迹战场战斗</font>"
+        }
     },
     "more_gameplay_trace_vanish_check_no_fight": {
         "recognition": "TemplateMatch",
@@ -601,9 +632,11 @@
             "[JumpBack]more_gameplay_trace_vanish_check_no_fight",
             "more_gameplay_go_fight"
         ],
-        "focus": "[color:DeepSkyBlue]绝迹战场战斗结束[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">绝迹战场战斗结束</font>"
+        }
     },
-    "more_gameplay_All_skill": {
+    "more_gameplay_click_All_skill": {
         "recognition": "TemplateMatch",
         "roi": [
             963,
@@ -611,9 +644,7 @@
             316,
             345
         ],
-        "template": [
-            "More_gameplay/attack.png"
-        ],
+        "template": "More_gameplay/attack.png",
         "pre_delay": 0,
         "action": "MultiSwipe",
         "swipes": [
@@ -714,7 +745,12 @@
                 "duration": 50
             }
         ],
-        "post_delay": 0
+        "post_delay": 0,
+        "next": [
+            "more_gameplay_trace_vanish_check_no_fight",
+            "more_gameplay_click_All_skill",
+            "more_gameplay_go_fight"
+        ]
     },
     "more_gameplay_in_center_enter": {
         "recognition": "TemplateMatch",
@@ -733,7 +769,9 @@
             "ac_entry_mission_done",
             "[JumpBack]swipe_for_award_center_find"
         ],
-        "focus": "[color:DeepSkyBlue]检测是否已在奖励中心[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">检测是否已在奖励中心</font>"
+        }
     },
     "more_gameplay_ac_entry_undone": {
         "recognition": "TemplateMatch",
@@ -759,6 +797,8 @@
             "more_gameplay_in_select_gameplay",
             "more_gameplay_ac_entry_undone"
         ],
-        "focus": "[color:DeepSkyBlue]可以进入更多玩法[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">可以进入更多玩法</font>"
+        }
     }
 }

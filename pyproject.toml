@@ -2,11 +2,11 @@
 name = "maaautonaruto"
 version = "1.1.13"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 dependencies = [
     "json-with-comments>=1.2.10",
     "loguru>=0.7.3",
-    "maafw>=5.12.1",
+    "maafw==5.15.0",
     "notify-py>=0.3.2",
     "opencv-python-headless>=5.0.0.93",
     "pillow>=12.0.0",
@@ -25,8 +25,9 @@ dev = [
 index-url = "https://mirrors.cloud.tencent.com/pypi/simple"
 
 [tool.ruff]
-target-version = "py312"
+target-version = "py313"
 line-length = 120
+extend-exclude = [".agents"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
@@ -42,7 +43,7 @@ indent-style = "space"
 [tool.pyright]
 include = ["agent", "tools"]
 extraPaths = ["agent"]
-pythonVersion = "3.12"
+pythonVersion = "3.13"
 typeCheckingMode = "basic"
 reportMissingTypeStubs = "none"
 reportAttributeAccessIssue = "none"

@@ -4,10 +4,13 @@
         "post_delay": 0,
         "next": [
             "select_flower_shop",
+            "select_flower_shop_v_2",
             "flower_shop_entry",
             "[JumpBack]back_main_screen"
         ],
-        "focus": "[color:DeepSkyBlue]进入花店任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入花店任务</font>"
+        }
     },
     "flower_shop_entry": {
         "recognition": "TemplateMatch",
@@ -35,7 +38,9 @@
             "[JumpBack]swipes_for_flower_shop",
             "[JumpBack]back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]进入活动[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入活动</font>"
+        }
     },
     "find_flower_shop": {
         "recognition": "OCR",
@@ -51,10 +56,13 @@
         "post_wait_freezes": 300,
         "post_delay": 0,
         "next": [
+            "select_flower_shop_v_2",
             "select_flower_shop",
             "find_flower_shop"
         ],
-        "focus": "[color:DeepSkyBlue]找到花店[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">找到花店</font>"
+        }
     },
     "select_flower_shop": {
         "recognition": "TemplateMatch",
@@ -71,7 +79,57 @@
             "flower_shop_undone",
             "flower_shop_done"
         ],
-        "focus": "[color:DeepSkyBlue]选中花店[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">选中花店</font>"
+        }
+    },
+    "select_flower_shop_v_2": {
+        "recognition": "OCR",
+        "roi": [
+            953,
+            525,
+            219,
+            108
+        ],
+        "expected": "一键种植",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "flower_shop_plant_v_2"
+    },
+    "flower_shop_plant_v_2": {
+        "recognition": "OCR",
+        "roi": [
+            953,
+            525,
+            219,
+            108
+        ],
+        "expected": "一键种植",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": 200,
+        "post_delay": 0,
+        "next": [
+            "flower_shop_shortage",
+            "flower_shop_plant_v_2"
+        ]
+    },
+    "flower_shop_shortage": {
+        "recognition": "OCR",
+        "roi": [
+            444,
+            276,
+            390,
+            155
+        ],
+        "expected": [
+            "道具不足"
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "back_main_screen_and_stop"
+        ]
     },
     "swipes_for_flower_shop": {
         "max_hit": 5,
@@ -91,7 +149,9 @@
         ],
         "duration": 200,
         "post_delay": 700,
-        "focus": "[color:DeepSkyBlue]前往花店[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">前往花店</font>"
+        }
     },
     "flower_shop_undone": {
         "recognition": "TemplateMatch",
@@ -110,7 +170,9 @@
             "flower_shop_in_select_flower",
             "flower_shop_to_select_flower"
         ],
-        "focus": "[color:DeepSkyBlue]可以种花[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">可以种花</font>"
+        }
     },
     "flower_shop_in_select_flower": {
         "recognition": "TemplateMatch",
@@ -126,7 +188,9 @@
         "next": [
             "flower_shop_in_choose_flower"
         ],
-        "focus": "[color:DeepSkyBlue]在选花界面[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">在选花界面</font>"
+        }
     },
     "flower_shop_to_select_flower": {
         "recognition": "TemplateMatch",
@@ -145,7 +209,9 @@
             "flower_shop_in_select_flower",
             "[JumpBack]flower_shop_to_select_flower"
         ],
-        "focus": "[color:DeepSkyBlue]去选花[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">去选花</font>"
+        }
     },
     "flower_shop_in_choose_flower": {
         "recognition": {
@@ -164,7 +230,9 @@
             "flower_shop_check_select_flower",
             "[JumpBack]flower_shop_in_choose_flower"
         ],
-        "focus": "[color:DeepSkyBlue]寻找可以种的花[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">寻找可以种的花</font>"
+        }
     },
     "flower_shop_check_select_flower": {
         "recognition": "TemplateMatch",
@@ -200,7 +268,9 @@
             "flower_shop_done",
             "[JumpBack]flower_shop_confirm_choose_flower"
         ],
-        "focus": "[color:DeepSkyBlue]确定种花[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确定种花</font>"
+        }
     },
     "flower_shop_not_select_flower": {
         "recognition": "OCR",

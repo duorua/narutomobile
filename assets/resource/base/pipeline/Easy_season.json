@@ -7,7 +7,9 @@
             "easy_season_may_be_in_more",
             "[JumpBack]back_main_screen"
         ],
-        "focus": "[color:DeepSkyBlue]进入轻松季任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入轻松季任务</font>"
+        }
     },
     "easy_season_done": {
         "recognition": "TemplateMatch",
@@ -22,7 +24,9 @@
         "method": 10001,
         "threshold": 0.95,
         "action": "StopTask",
-        "focus": "[color:DeepSkyBlue]轻松季已完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">轻松季已完成</font>"
+        }
     },
     "easy_season_enter": {
         "recognition": "TemplateMatch",
@@ -43,7 +47,9 @@
             "easy_season_in_easy_season",
             "easy_season_to_easy_helper"
         ],
-        "focus": "[color:DeepSkyBlue]进入轻松季[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入轻松季</font>"
+        }
     },
     "easy_season_in_easy_season": {
         "recognition": "TemplateMatch",
@@ -95,7 +101,9 @@
             "easy_season_in_easy_helper",
             "easy_season_to_easy_helper"
         ],
-        "focus": "[color:DeepSkyBlue]点击轻松季[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击轻松季</font>"
+        }
     },
     "easy_season_easy_helper_not_open": {
         "recognition": "TemplateMatch",
@@ -120,10 +128,10 @@
     "easy_season_one_key": {
         "recognition": "TemplateMatch",
         "roi": [
-            1091,
-            538,
-            188,
-            181
+            155,
+            501,
+            162,
+            153
         ],
         "template": "Easy_season/one_key.png",
         "pre_delay": 0,
@@ -132,9 +140,12 @@
         "next": [
             "easy_season_one_key_done",
             "easy_season_no_gold_sweep",
+            "confirm_easy_season_one_key",
             "[JumpBack]easy_season_one_key"
         ],
-        "focus": "[color:DeepSkyBlue]打开轻松季[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">打开轻松季</font>"
+        }
     },
     "easy_season_one_key_done": {
         "recognition": "OCR",
@@ -171,7 +182,9 @@
             "easy_season_one_key_done",
             "confirm_easy_season_one_key"
         ],
-        "focus": "[color:DeepSkyBlue]不进行金币扫荡[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">不进行金币扫荡</font>"
+        }
     },
     "confirm_easy_season_one_key": {
         "recognition": "TemplateMatch",
@@ -230,7 +243,9 @@
             "easy_season_in_more",
             "easy_season_may_be_in_more"
         ],
-        "focus": "[color:DeepSkyBlue]进入轻松季[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入轻松季</font>"
+        }
     },
     "easy_season_plus_to_easy_season": {
         "recognition": "TemplateMatch",
@@ -267,7 +282,9 @@
         "post_wait_freezes": 200,
         "next": [
             "easy_season_plus_in_easy_season",
-            "easy_season_plus_back_easy_season"
+            "easy_season_plus_back_easy_season",
+            "easy_season_enter",
+            "easy_season_done"
         ]
     },
     "easy_season_plus_in_easy_season": {
@@ -302,7 +319,7 @@
         "action": "Click",
         "post_delay": 200,
         "next": [
-            "easy_season_plus_select",
+            "easy_season_plus_in_season_plus",
             "easy_season_plus"
         ]
     },
@@ -318,8 +335,24 @@
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
+            "easy_season_plus_in_season_plus"
+        ]
+    },
+    "easy_season_plus_in_season_plus": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            170,
+            316,
+            106,
+            108
+        ],
+        "template": "Easy_season/in_plus.png",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
             "easy_season_plus_find_energy",
             "easy_season_plus_energy_done",
+            "easy_season_plus_end_to_sweep",
             "easy_season_plus_end",
             "[JumpBack]swipe_for_easy_season_plus_find_energy"
         ]
@@ -342,6 +375,7 @@
         "next": "back_main_screen_and_stop"
     },
     "easy_season_plus_end": {
+        "max_hit": 3,
         "recognition": "OCR",
         "roi": [
             167,
@@ -356,6 +390,46 @@
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
+            "easy_season_plus_end_to_sweep",
+            "back_main_screen_and_stop"
+        ]
+    },
+    "easy_season_plus_end_to_sweep": {
+        "enabled": false,
+        "recognition": "And",
+        "all_of": [
+            {
+                "recognition": "OCR",
+                "roi": [
+                    167,
+                    476,
+                    1112,
+                    120
+                ],
+                "expected": [
+                    "未开启",
+                    "已结束"
+                ]
+            },
+            {
+                "recognition": "TemplateMatch",
+                "roi": [
+                    891,
+                    629,
+                    268,
+                    90
+                ],
+                "template": "Easy_season/sweep_card_enter.png",
+                "method": 10001,
+                "threshold": 0.7,
+                "pre_delay": 0
+            }
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "easy_season_plus_end_to_easy_helper",
+            "easy_season_plus_end_to_easy_share",
             "back_main_screen_and_stop"
         ]
     },
@@ -442,25 +516,24 @@
         "action": "Click",
         "post_delay": 200,
         "next": [
-            "easy_season_plus_end_to_easy_season_select",
+            "easy_season_plus_back_to_easy_season_plus",
             "easy_season_plus_end_to_easy_season"
         ]
     },
     "easy_season_plus_end_to_easy_season_select": {
         "recognition": "TemplateMatch",
         "roi": [
-            0,
-            140,
-            202,
-            321
+            170,
+            316,
+            106,
+            108
         ],
-        "template": "Easy_season/plus_select.png",
+        "template": "Easy_season/in_plus.png",
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
             "easy_season_plus_sweep_card",
             "easy_season_plus_find_team_sweep_card_event",
-            "easy_season_plus_back_to_easy_season_plus",
             "back_main_screen_and_stop"
         ]
     },
@@ -468,12 +541,12 @@
         "max_hit": 6,
         "recognition": "TemplateMatch",
         "roi": [
-            0,
-            140,
-            202,
-            321
+            170,
+            316,
+            106,
+            108
         ],
-        "template": "Easy_season/plus_select.png",
+        "template": "Easy_season/in_plus.png",
         "pre_delay": 0,
         "action": "Swipe",
         "begin": [
@@ -539,7 +612,10 @@
             1114,
             140
         ],
-        "template": "Easy_season/ramen_done.png",
+        "template": [
+            "Easy_season/ramen_have_done.png",
+            "Easy_season/ramen_done.png"
+        ],
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
@@ -655,7 +731,8 @@
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
-            "back_main_screen_and_stop"
+            "easy_season_plus_to_team_sweep_card",
+            "easy_season_plus_close_claim_interface"
         ]
     },
     "easy_season_plus_close_claim_interface": {
@@ -680,19 +757,26 @@
     "easy_season_plus_back_to_easy_season_plus": {
         "recognition": "TemplateMatch",
         "roi": [
-            12,
-            137,
-            192,
-            318
+            170,
+            316,
+            106,
+            108
         ],
-        "template": "Easy_season/plus_select.png",
+        "template": "Easy_season/in_plus.png",
         "method": 10001,
         "threshold": 0.95,
         "next": [
+            "easy_season_plus_sweep_card",
             "easy_season_plus_sweep_card_event_done",
             "easy_season_plus_find_sweep_card_event",
+            "easy_season_plus_team_sweep_card_event_done",
+            "easy_season_plus_find_team_sweep_card_event",
             "easy_season_plus_end",
-            "[JumpBack]swipe_for_easy_season_plus_find_sweep_card_event"
+            "easy_season_plus_complete",
+            "[JumpBack]swipe_for_easy_season_plus_find_sweep_card_event",
+            "easy_season_plus_back_to_easy_season_plus",
+            "easy_season_plus_end_to_easy_season",
+            "back_main_screen_and_stop"
         ]
     },
     "easy_season_plus_find_sweep_card_event": {
@@ -731,7 +815,8 @@
             51
         ],
         "expected": [
-            "不足"
+            "不足",
+            "通关"
         ],
         "pre_delay": 0,
         "post_delay": 0,
@@ -747,12 +832,12 @@
         "max_hit": 6,
         "recognition": "TemplateMatch",
         "roi": [
-            0,
-            140,
-            202,
-            321
+            170,
+            316,
+            106,
+            108
         ],
-        "template": "Easy_season/plus_select.png",
+        "template": "Easy_season/in_plus.png",
         "pre_delay": 0,
         "action": "Swipe",
         "begin": [
@@ -774,12 +859,12 @@
     "easy_season_plus_back_plus_select_from_secret_realm_celebreate": {
         "recognition": "TemplateMatch",
         "roi": [
-            0,
-            140,
-            202,
-            321
+            170,
+            316,
+            106,
+            108
         ],
-        "template": "Easy_season/plus_select.png",
+        "template": "Easy_season/in_plus.png",
         "method": 10001,
         "threshold": 0.95,
         "pre_delay": 0,
@@ -850,7 +935,8 @@
         "next": [
             "easy_season_plus_find_team_dash_can_not_sweep",
             "easy_season_plus_find_team_dash_cancel_gold",
-            "easy_season_plus_find_team_sweep_card_event"
+            "easy_season_plus_find_team_sweep_card_event",
+            "easy_season_plus_find_team_dash_back"
         ]
     },
     "easy_season_plus_find_team_dash_cancel_gold": {
@@ -896,12 +982,12 @@
     "easy_season_plus_find_team_dash_back_to_main": {
         "recognition": "TemplateMatch",
         "roi": [
-            0,
-            140,
-            202,
-            321
+            170,
+            316,
+            106,
+            108
         ],
-        "template": "Easy_season/plus_select.png",
+        "template": "Easy_season/in_plus.png",
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
@@ -921,7 +1007,8 @@
             51
         ],
         "expected": [
-            "上限"
+            "上限",
+            "通关"
         ],
         "pre_delay": 0,
         "post_delay": 0,
@@ -951,12 +1038,12 @@
         "max_hit": 6,
         "recognition": "TemplateMatch",
         "roi": [
-            0,
-            140,
-            202,
-            321
+            170,
+            316,
+            106,
+            108
         ],
-        "template": "Easy_season/plus_select.png",
+        "template": "Easy_season/in_plus.png",
         "pre_delay": 0,
         "action": "Swipe",
         "begin": [

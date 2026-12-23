@@ -10,19 +10,19 @@ on:
     types: [released]
 
 jobs:
-  mirrorchyan:
-    runs-on: macos-latest
+  mirrorchyan_mfa:
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        os: [win, linux]
-        arch: [x86_64]
+        os: [win, macos, linux]
+        arch: [x86_64, aarch64]
     steps:
       - id: uploading
         uses: MirrorChyan/uploading-action@v1
         with:
           filetype: latest-release
-          filename: "MaaAutoNaruto-${{ matrix.os }}-${{ matrix.arch }}-*.zip"
+          filename: "MaaAutoNaruto-${{ matrix.os }}-${{ matrix.arch }}-*.${{ (matrix.os == 'macos' || matrix.os == 'linux') && 'tar.gz' || 'zip' }}"
           mirrorchyan_rid: MaaAutoNaruto
           tag: ${{ inputs.tag }}
 
@@ -33,8 +33,32 @@ jobs:
           os: ${{ matrix.os }}
           arch: ${{ matrix.arch }}
 
+  mirrorchyan_MaaFwApp:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: android
+            arch: arm64
+    steps:
+      - id: uploading
+        uses: MirrorChyan/uploading-action@v1
+        with:
+          filetype: latest-release
+          filename: "MaaAutoNaruto-${{ matrix.os }}-*-${{ matrix.arch }}-*.apk"
+          mirrorchyan_rid: MaaAutoNaruto-MaaFwApp
+          tag: ${{ inputs.tag }}
+
+          owner: duorua
+          repo: narutomobile
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          upload_token: ${{ secrets.MirrorChyanUploadToken }}
+          os: ${{ matrix.os }}
+          arch: ${{ matrix.arch }}
+
   mirrorchyan_res:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - id: uploading
         uses: MirrorChyan/uploading-action@v1

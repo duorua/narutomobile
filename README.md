@@ -5,13 +5,17 @@
 
 <p align="center">
   <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white">
-  <img alt="platform" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-blueviolet">
+  <img alt="platform" src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS%20%7C%20Android-blueviolet">
   <img alt="license" src="https://img.shields.io/github/license/duorua/narutomobile">
   <br>
   <img alt="commit" src="https://img.shields.io/github/commit-activity/w/duorua/narutomobile">
   <img alt="stars" src="https://img.shields.io/github/stars/duorua/narutomobile?style=social">
   <img alt="downloads" src="https://img.shields.io/github/downloads/duorua/narutomobile/total?style=social">
   <a href="https://mirrorchyan.com/zh/projects?rid=MaaAutoNaruto&source=MaaAutoNarutogh-badge" target="_blank"><img alt="mirrorc" src="https://img.shields.io/badge/Mirror%E9%85%B1-%239af3f6?logo=countingworkspro&logoColor=4f46e5"></a>
+</p>
+
+<p align="center">
+  <a href="README.md">简体中文</a> | <a href="README_EN.md">English</a>
 </p>
 
 <div align="center">
@@ -24,15 +28,19 @@
 
 ## 快速开始
 
-1. 在[release页面](https://github.com/duorua/narutomobile/releases/latest)下载最新版本。
+1. 在[release页面](https://github.com/duorua/narutomobile/releases/latest)下载最新版本
 
-2. 在模拟器设置里将调整为平板**1920×1080**并**锁定屏幕旋转**为横屏以达到最佳运行效果。
+2. 在模拟器设置里将调整为**平板16:9分辨率**并**锁定屏幕旋转**为横屏以达到最佳运行效果
 
-3. 调整软件配置，然后启动。
+3. 检查模拟器桥接,后台保活选项关闭,调整软件配置,然后启动
 
 ## 常见问题
 
 请见 [FAQ文档](docs/guide/faq.md)
+
+## 使用说明
+
+请见 [使用说明文档](docs/guide/manual.md)
 
 ## 主要功能
 
@@ -54,8 +62,10 @@
 - [x] 小队突袭
 - [x] 免费招募
 - [x] 月签到和拉面
-- [x] 任务集会所(重构测试中)
+- [x] 任务集会所
 - [x] 刷体力(精英副本)
+- [x] 刷体力(做装备beta)
+- [x] 刷体力(修罗副本)
 - [x] 丰饶之间
 - [x] 活跃宝箱领奖
 - [x] 邮箱领奖
@@ -89,16 +99,24 @@
 - [x] 日志清理
 - [x] 关闭火影
 - [x] 显示触摸(debug)
-- [x] 完成标记(配合auto-mas项目)
+- ~~[x] 完成标记(配合auto-mas项目)~~ AUTO-MAS 现已支持 MFW 专项
 
 ### 活动类
 
 - [x] 轻松助手
 - [x] 轻松季
+- [x] 秘境周度宝箱
 
 #### (下面的在小游戏任务中)
 
+- [x] 全服ban选决斗场
+- [x] 幻之试炼刷祝福(beta)
+- [x] 火热手感
+- [x] 速战速决
+- [x] 夏日回馈
+- [x] 送好礼摇铃
 - [x] 奥义图大富翁
+- [x] 冠军送礼
 - [x] 山中花店
 - [x] 抢红包
 - [x] 忍道交锋
@@ -106,7 +124,7 @@
 - [x] 木叶小吃店
 - [x] 新春邮局
 - [x] 问答游戏
-- [x] 合成赠礼
+- [x] 合成赠礼/美味蛋糕
 - [x] 聚宝试炼(还只有奖励领取)
 
 ### 超影适配
@@ -133,9 +151,11 @@
 
 本项目由 **[MaaFramework](https://github.com/MaaXYZ/MaaFramework)** 强力驱动！
 
-本项目的前端使用了 **[MFAAvalonia](https://github.com/SweetSmellFox/MFAAvalonia)** 。
+本项目的前端使用了 **[MFAAvalonia](https://github.com/MaaXYZ/MFAAvalonia)**,**[MaaFwApp](https://github.com/Aliothmoon/MaaFwApp)** 。
 
 本项目在开发过程中，修改并借鉴了来自 **[M9A](https://github.com/MAA1999/M9A)** 的代码以及文档。
+
+合作接入 **[mirror酱](https://mirrorchyan.com/zh/projects?rid=MaaAutoNaruto)** 提供更新下载的cdn加速服务
 
 感谢以下开发者对本项目作出的贡献:
 

@@ -6,7 +6,9 @@
             "headhunt_entry",
             "[JumpBack]back_main_screen"
         ],
-        "focus": "[color:DeepSkyBlue]进入招募任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入招募任务</font>"
+        }
     },
     "headhunt_entry": {
         "recognition": "TemplateMatch",
@@ -28,10 +30,10 @@
     "headhunt_to_advanced_recruit": {
         "recognition": "TemplateMatch",
         "roi": [
-            4,
-            108,
-            210,
-            456
+            0,
+            110,
+            175,
+            609
         ],
         "template": [
             "Headhunt/headhunt.png",
@@ -63,7 +65,9 @@
             "headhunt_recruit_enter",
             "[JumpBack]swipe_for_headhunt_recruit_enter"
         ],
-        "focus": "[color:DeepSkyBlue]没有免费高级招募[/color]",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">没有免费高级招募</font>"
+        },
         "$doc": "因为高招有动画,所以这里不设post_wait_freezes"
     },
     "free_headhunt_waiting": {
@@ -74,8 +78,11 @@
             382,
             221
         ],
-        "template": "Headhunt/free_headhunt.png",
-        "threshold": 0.97,
+        "template": [
+            "Headhunt/free_headhunt.png",
+            "Headhunt/free_headhunt_1.png"
+        ],
+        "threshold": 0.9,
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 500,
@@ -83,9 +90,29 @@
         "next": [
             "confirm_free_headhunt",
             "free_headhunt_fake",
-            "free_headhunt_waiting"
+            "free_headhunt_waiting",
+            "[JumpBack]headhunt_whole_ninja"
         ],
-        "focus": "[color:DeepSkyBlue]有免费高级招募[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">有免费高级招募</font>"
+        }
+    },
+    "headhunt_whole_ninja": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            400,
+            458,
+            614,
+            261
+        ],
+        "template": "SharedNode/confirm.png",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": 500,
+        "post_delay": 0,
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">整卡!</font>"
+        }
     },
     "free_headhunt_fake": {
         "recognition": "OCR",
@@ -102,7 +129,9 @@
         "action": "Click",
         "post_wait_freezes": 500,
         "post_delay": 0,
-        "focus": "[color:DarkGoldenRod]什么,情报是假的[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DarkGoldenRod\">什么,情报是假的</font>"
+        }
     },
     "confirm_free_headhunt": {
         "max_hit": 5,
@@ -116,13 +145,14 @@
         "template": "Headhunt/confirm_free_headhunt.png",
         "pre_delay": 0,
         "action": "Click",
-        "post_wait_freezes": 500,
-        "post_delay": 0,
+        "post_delay": 400,
         "next": [
             "without_confirm_free_headhunt",
             "confirm_free_headhunt"
         ],
-        "focus": "[color:DeepSkyBlue]确认免费高级招募[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认免费高级招募</font>"
+        }
     },
     "without_confirm_free_headhunt": {
         "recognition": "TemplateMatch",
@@ -136,21 +166,25 @@
         "inverse": true,
         "pre_delay": 0,
         "post_delay": 0,
-        "focus": "[color:DeepSkyBlue]完成免费高级招募[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">完成免费高级招募</font>"
+        }
     },
     "swipe_for_headhunt_recruit_enter": {
         "max_hit": 3,
         "recognition": "TemplateMatch",
         "roi": [
-            4,
-            108,
-            210,
-            456
+            0,
+            110,
+            175,
+            609
         ],
         "template": [
             "Headhunt/headhunt.png",
-            "Headhunt/headhunt_selected.png"
+            "Headhunt/headhunt_selected.png",
+            "Headhunt/wish_gacha.png"
         ],
+        "green_mask": true,
         "threshold": 0.8,
         "pre_delay": 0,
         "action": "Swipe",
@@ -184,12 +218,23 @@
         "action": "Click",
         "post_wait_freezes": 500,
         "post_delay": 0,
-        "timeout": 2000,
+        "timeout": 5000,
         "next": [
             "headhunt_recruit_no_free",
-            "[JumpBack]headhunt_recruit"
+            "[JumpBack]headhunt_recruit",
+            "headhunt_recruit_enter"
         ],
-        "focus": "[color:DeepSkyBlue]进入普通招募[/color]"
+        "on_error": "headhunt_recruit_enter_retry",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入普通招募</font>"
+        }
+    },
+    "headhunt_recruit_enter_retry": {
+        "max_hit": 3,
+        "next": [
+            "headhunt_recruit_enter"
+        ],
+        "on_error": "back_main_screen_and_stop"
     },
     "headhunt_recruit_no_free": {
         "recognition": "TemplateMatch",
@@ -203,14 +248,16 @@
             "Headhunt/no_free_headhunt_2.png",
             "Headhunt/no_free_headhunt_2_1.png"
         ],
-        "threshold": 0.5,
+        "threshold": 0.9,
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
             "top_secret_treasure_box_undone",
             "top_secret_treasure_box_done"
         ],
-        "focus": "[color:DeepSkyBlue]免费普通招募已使用[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">免费普通招募已使用</font>"
+        }
     },
     "headhunt_recruit": {
         "recognition": "TemplateMatch",
@@ -221,19 +268,22 @@
             143
         ],
         "template": [
-            "Headhunt/recruit_done_2.png",
+            "Headhunt/free_recruit.png",
             "Headhunt/free_headhunt_1.png"
         ],
-        "threshold": 0.6,
+        "threshold": 0.9,
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 500,
         "post_delay": 0,
         "next": [
             "confirm_headhunt_recruit",
-            "headhunt_recruit"
+            "headhunt_recruit",
+            "[JumpBack]headhunt_whole_ninja"
         ],
-        "focus": "[color:DeepSkyBlue]进行免费普通招募[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进行免费普通招募</font>"
+        }
     },
     "confirm_headhunt_recruit": {
         "recognition": "OCR",
@@ -260,7 +310,10 @@
             174,
             523
         ],
-        "template": "Headhunt/top_secret_treasure_box_undone.png",
+        "template": [
+            "Headhunt/top_secret_treasure_box_undone.png",
+            "Headhunt/top_secret_treasure_solo_box_undone.png"
+        ],
         "threshold": 0.85,
         "pre_delay": 0,
         "action": "Click",
@@ -271,7 +324,9 @@
             "top_secret_treasure_box_log",
             "top_secret_treasure_box_undone"
         ],
-        "focus": "[color:DeepSkyBlue]绝密宝匣未完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">绝密宝匣未完成</font>"
+        }
     },
     "top_secret_treasure_box_done": {
         "recognition": "TemplateMatch",
@@ -289,9 +344,12 @@
         "next": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]绝密宝匣已完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">绝密宝匣已完成</font>"
+        }
     },
     "top_secret_treasure_box_log": {
+        "max_hit": 20,
         "recognition": "TemplateMatch",
         "roi": [
             1210,
@@ -309,9 +367,13 @@
             "top_secret_treasure_box_copper",
             "top_secret_treasure_box_log"
         ],
-        "focus": "[color:DeepSkyBlue]进入绝密宝匣奖励记录[/color]"
+        "on_error": "back_main_screen_and_stop",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入绝密宝匣奖励记录</font>"
+        }
     },
     "top_secret_treasure_box_copper": {
+        "max_hit": 5,
         "recognition": "OCR",
         "roi": [
             553,
@@ -325,20 +387,23 @@
             "领",
             "取"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "post_delay": 0,
+        "timeout": 5000,
         "next": [
             "top_secret_treasure_box_without_copper",
             "top_secret_treasure_box_copper"
-        ]
+        ],
+        "on_error": "back_main_screen_and_stop"
     },
     "top_secret_treasure_box_without_copper": {
         "recognition": "OCR",
         "roi": [
-            484,
-            316,
-            299,
-            80
+            423,
+            337,
+            440,
+            43
         ],
         "expected": "没有可领取",
         "pre_delay": 0,

@@ -1,5 +1,7 @@
 {
     "elite_instance": {
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "elite_instance_entry",
             "elite_instance_in_level_roll",
@@ -7,7 +9,9 @@
             "[JumpBack]elite_instance_to_level_roll",
             "[JumpBack]back_main_screen"
         ],
-        "focus": "[color:DeepSkyBlue]进入精英副本任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入精英副本任务</font>"
+        }
     },
     "elite_instance_entry": {
         "recognition": "TemplateMatch",
@@ -18,6 +22,9 @@
             177
         ],
         "template": "Advanture/advanture_entry.png",
+        "method": 10001,
+        "threshold": 0.9,
+        "pre_delay": 0,
         "action": "Click",
         "post_delay": 400,
         "next": [
@@ -25,7 +32,9 @@
             "[JumpBack]elite_instance_to_level_roll",
             "[JumpBack]elite_instance_entry"
         ],
-        "focus": "[color:DeepSkyBlue]进入冒险副本入口[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入冒险副本入口</font>"
+        }
     },
     "elite_instance_in_level_roll": {
         "recognition": "TemplateMatch",
@@ -36,11 +45,14 @@
             258
         ],
         "template": "Advanture/level_roll.png",
+        "pre_delay": 0,
         "post_delay": 400,
         "next": [
             "elite_instance_to_elite_instance"
         ],
-        "focus": "[color:DeepSkyBlue]已经在冒险副本[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">已经在冒险副本</font>"
+        }
     },
     "elite_instance_to_elite_instance": {
         "recognition": "TemplateMatch",
@@ -52,8 +64,9 @@
         ],
         "template": "Elite_instance/entry.png",
         "threshold": 0.85,
+        "pre_delay": 0,
         "action": "Click",
-        "post_delay": 900,
+        "post_delay": 400,
         "next": [
             "elite_instance_in_elite_instance",
             "[JumpBack]elite_instance_to_elite_instance"
@@ -69,6 +82,9 @@
         ],
         "template": "Elite_instance/in_elite_instance.png",
         "threshold": 0.85,
+        "pre_delay": 0,
+        "post_wait_freezes": 300,
+        "post_delay": 0,
         "next": [
             "elite_instance_new_level_undone",
             "elite_instance_level_done"
@@ -83,11 +99,14 @@
             47
         ],
         "template": "Elite_instance/level_done.png",
-        "post_delay": 900,
+        "pre_delay": 0,
+        "post_delay": 400,
         "next": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]全部关卡已经完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">全部关卡已经完成</font>"
+        }
     },
     "elite_instance_new_level_undone": {
         "recognition": "TemplateMatch",
@@ -98,11 +117,15 @@
             96
         ],
         "template": "Elite_instance/new_level.png",
-        "post_delay": 900,
+        "pre_delay": 0,
+        "post_wait_freezes": 300,
+        "post_delay": 0,
         "next": [
             "elite_instance_go_fight"
         ],
-        "focus": "[color:DeepSkyBlue]进入精英副本新关卡[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入精英副本新关卡</font>"
+        }
     },
     "elite_instance_go_fight": {
         "recognition": "TemplateMatch",
@@ -113,15 +136,18 @@
             232
         ],
         "template": "Advanture/go_fight.png",
+        "pre_delay": 0,
         "action": "Click",
-        "post_delay": 500,
+        "post_delay": 400,
         "next": [
             "elite_instance_in_fight",
             "[JumpBack]loading_page",
             "use_energy_not_enough_sign",
             "elite_instance_go_fight"
         ],
-        "focus": "[color:DeepSkyBlue]开始战斗[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">开始战斗</font>"
+        }
     },
     "elite_instance_in_fight": {
         "recognition": "TemplateMatch",
@@ -141,7 +167,9 @@
             "elite_instance_not_in_fight",
             "[JumpBack]elite_instance_check_not_in_auto_fight"
         ],
-        "focus": "[color:DeepSkyBlue]战斗中[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">战斗中</font>"
+        }
     },
     "elite_instance_has_stop_button": {
         "recognition": "TemplateMatch",
@@ -200,14 +228,17 @@
             "自",
             "动"
         ],
+        "pre_delay": 0,
         "action": "Click",
-        "post_delay": 500,
+        "post_delay": 400,
         "next": [
             "[JumpBack]check_in_auto_fight",
             "elite_instance_not_in_fight",
             "[JumpBack]elite_instance_not_in_auto_fight"
         ],
-        "focus": "[color:DeepSkyBlue]打开自动战斗[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">打开自动战斗</font>"
+        }
     },
     "elite_instance_not_in_fight": {
         "recognition": "TemplateMatch",
@@ -220,7 +251,8 @@
         "template": "auto_battle/challenge.png",
         "green_mask": true,
         "inverse": true,
-        "post_delay": 900,
+        "pre_delay": 0,
+        "post_delay": 400,
         "next": [
             "elite_instance_win",
             "advanture_lost",
@@ -228,7 +260,9 @@
             "elite_instance_lock",
             "elite_instance_in_fight"
         ],
-        "focus": "[color:DeepSkyBlue]不在战斗[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">不在战斗</font>"
+        }
     },
     "elite_instance_not_in_auto_fight": {
         "recognition": "TemplateMatch",
@@ -239,10 +273,14 @@
             282
         ],
         "template": "Advanture/normal_attack.png",
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "elite_instance_auto_fight"
         ],
-        "focus": "[color:DeepSkyBlue]不在自动战斗[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">不在自动战斗</font>"
+        }
     },
     "elite_instance_win": {
         "recognition": "TemplateMatch",
@@ -253,15 +291,18 @@
             577
         ],
         "template": "Advanture/win.png",
+        "pre_delay": 0,
         "action": "Click",
-        "post_delay": 900,
+        "post_delay": 500,
         "next": [
             "elite_instance_new_level_undone",
             "elite_instance_lock",
             "[JumpBack]elite_instance_win",
             "elite_instance_rank_up"
         ],
-        "focus": "[color:DeepSkyBlue]胜利啦[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">胜利啦</font>"
+        }
     },
     "elite_instance_lost": {
         "recognition": "OCR",
@@ -274,12 +315,16 @@
         "expected": [
             "点击"
         ],
+        "pre_delay": 0,
         "action": "Click",
-        "post_wait_freezes": 500,
+        "post_wait_freezes": 300,
+        "post_delay": 0,
         "next": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:tomato]胜败乃兵家常事[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"tomato\">胜败乃兵家常事</font>"
+        }
     },
     "elite_instance_lock": {
         "recognition": "OCR",
@@ -290,15 +335,17 @@
             61
         ],
         "expected": [
-            "通",
-            "关",
-            "解",
-            "锁"
+            "通过",
+            "开启"
         ],
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:tomato]下一关未解锁[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"tomato\">下一关未解锁</font>"
+        }
     },
     "elite_instance_rank_up": {
         "recognition": "OCR",
@@ -311,8 +358,9 @@
         "expected": [
             "等级达到"
         ],
+        "pre_delay": 0,
         "action": "Click",
-        "post_delay": 500,
+        "post_delay": 400,
         "next": [
             "elite_instance_entry",
             "elite_instance_in_level_roll",
@@ -320,7 +368,9 @@
             "elite_instance_to_elite_instance",
             "[JumpBack]back_main_screen"
         ],
-        "focus": "[color:tomato]升级了[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"tomato\">升级了</font>"
+        }
     },
     "elite_instance_to_level_roll": {
         "recognition": "OCR",
@@ -333,11 +383,8 @@
         "expected": [
             "返回"
         ],
+        "pre_delay": 0,
         "action": "Click",
-        "post_delay": 500,
-        "next": [
-            "elite_instance_in_level_roll",
-            "elite_instance_to_level_roll"
-        ]
+        "post_delay": 400
     }
 }

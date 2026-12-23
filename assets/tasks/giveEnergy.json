@@ -1,0 +1,48 @@
+{
+    "task": [
+        {
+            "name": "送体力",
+            "entry": "give_energy",
+            "default_check": true,
+            "group": [
+                "daily"
+            ],
+            "option": [
+                "送体力策略"
+            ]
+        }
+    ],
+    "option": {
+        "送体力策略": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "游戏好友"
+                },
+                {
+                    "name": "社交媒体好友",
+                    "pipeline_override": {
+                        "energy_entry": {
+                            "next": [
+                                "give_energy_account_friend",
+                                "energy_entry"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "游戏好友和社交媒体好友",
+                    "pipeline_override": {
+                        "get_energy": {
+                            "next": [
+                                "give_energy_account_friend",
+                                "back_main_screen_and_stop"
+                            ]
+                        }
+                    }
+                }
+            ],
+            "default_case": "游戏好友"
+        }
+    }
+}

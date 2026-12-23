@@ -7,7 +7,9 @@
             "shop_in_root_shop",
             "[JumpBack]back_main_screen"
         ],
-        "focus": "[color:DeepSkyBlue]进入商店任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入商店任务</font>"
+        }
     },
     "shop_entry": {
         "recognition": "TemplateMatch",
@@ -58,6 +60,7 @@
         ]
     },
     "swipe_for_find_shop": {
+        "max_hit": 20,
         "recognition": "TemplateMatch",
         "roi": [
             96,
@@ -197,21 +200,23 @@
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": {
-            "threshold": 0.8,
             "time": 300,
             "target": [
                 520,
                 285,
                 261,
                 150
-            ]
+            ],
+            "threshold": 0.8
         },
         "next": [
             "shop_without_exchange_jade",
             "shop_in_exchange_jade",
             "shop_exchange_jade"
         ],
-        "focus": "[color:pink]进入玉石兑换[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"pink\">进入玉石兑换</font>"
+        }
     },
     "shop_without_exchange_jade": {
         "recognition": "OCR",
@@ -305,7 +310,9 @@
             "shop_jade_child_shop_slot_2",
             "shop_jade_shop_done"
         ],
-        "focus": "[color:pink]玉石兑换完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"pink\">玉石兑换完成</font>"
+        }
     },
     "shop_exchange_jade_not_check_S": {
         "enabled": false,
@@ -728,14 +735,14 @@
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": {
-            "threshold": 0.8,
             "time": 300,
             "target": [
                 520,
                 285,
                 261,
                 150
-            ]
+            ],
+            "threshold": 0.8
         },
         "post_delay": 0,
         "next": [
@@ -847,14 +854,14 @@
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": {
-            "threshold": 0.8,
             "time": 300,
             "target": [
                 520,
                 285,
                 261,
                 150
-            ]
+            ],
+            "threshold": 0.8
         },
         "post_delay": 0,
         "next": [
@@ -898,7 +905,9 @@
             "shop_to_play_methon_parent_shop",
             "shop_done"
         ],
-        "focus": "[color:DeepSkyBlue]玉石商店任务完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">玉石商店任务完成</font>"
+        }
     },
     "shop_to_play_methon_parent_shop": {
         "enabled": false,
@@ -1077,7 +1086,7 @@
         ],
         "template": "Shop/ino_Shippuden.png",
         "green_mask": true,
-        "threshold": 0.9,
+        "threshold": 0.75,
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
@@ -1238,14 +1247,14 @@
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": {
-            "threshold": 0.8,
             "time": 400,
             "target": [
                 520,
                 285,
                 261,
                 150
-            ]
+            ],
+            "threshold": 0.8
         },
         "post_delay": 100,
         "next": [
@@ -1327,14 +1336,14 @@
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": {
-            "threshold": 0.8,
             "time": 400,
             "target": [
                 520,
                 285,
                 261,
                 150
-            ]
+            ],
+            "threshold": 0.8
         },
         "post_delay": 0,
         "next": [
@@ -1379,7 +1388,9 @@
             "shop_to_group_child_shop",
             "shop_done"
         ],
-        "focus": "[color:DeepSkyBlue]生存商店任务完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">生存商店任务完成</font>"
+        }
     },
     "shop_to_point_race_child_shop": {
         "enabled": false,
@@ -1659,14 +1670,14 @@
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": {
-            "threshold": 0.8,
             "time": 300,
             "target": [
                 520,
                 285,
                 261,
                 150
-            ]
+            ],
+            "threshold": 0.8
         },
         "post_delay": 0,
         "next": [
@@ -1748,14 +1759,14 @@
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": {
-            "threshold": 0.8,
             "time": 300,
             "target": [
                 520,
                 285,
                 261,
                 150
-            ]
+            ],
+            "threshold": 0.8
         },
         "post_delay": 0,
         "next": [
@@ -1799,7 +1810,9 @@
             "shop_to_group_child_shop",
             "shop_done"
         ],
-        "focus": "[color:DeepSkyBlue]积分赛商店任务完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">积分赛商店任务完成</font>"
+        }
     },
     "shop_to_group_child_shop": {
         "enabled": false,
@@ -2155,14 +2168,14 @@
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": {
-            "threshold": 0.8,
             "time": 300,
             "target": [
                 520,
                 285,
                 261,
                 150
-            ]
+            ],
+            "threshold": 0.8
         },
         "post_delay": 0,
         "next": [
@@ -2244,14 +2257,14 @@
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": {
-            "threshold": 0.8,
             "time": 300,
             "target": [
                 520,
                 285,
                 261,
                 150
-            ]
+            ],
+            "threshold": 0.8
         },
         "post_delay": 0,
         "next": [
@@ -2293,7 +2306,9 @@
         "next": [
             "shop_done"
         ],
-        "focus": "[color:DeepSkyBlue]组织商店任务完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">组织商店任务完成</font>"
+        }
     },
     "shop_done": {
         "recognition": "TemplateMatch",
@@ -2309,6 +2324,8 @@
         "next": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]商店任务完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">商店任务完成</font>"
+        }
     }
 }

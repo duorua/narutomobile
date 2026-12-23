@@ -7,12 +7,16 @@
             "get_aoyi_picture_activity",
             "absence_get_aoyi_picture_interface"
         ],
-        "focus": "[color:DeepSkyBlue]获取奥义图[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">获取奥义图</font>"
+        }
     },
     "absence_get_aoyi_picture_interface": {
         "pre_delay": 0,
         "post_delay": 0,
-        "focus": "[color:DeepSkyBlue]请在活动界面开启！[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">请在活动界面开启！</font>"
+        }
     },
     "get_aoyi_picture_activity": {
         "recognition": "OCR",
@@ -141,7 +145,9 @@
             "get_aoyi_picture_ok",
             "get_aoyi_picture_challenge_dice_quit"
         ],
-        "focus": "[color:DeepSkyBlue]奥义图领取成功！[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">奥义图领取成功！</font>"
+        }
     },
     "get_aoyi_picture_ok": {
         "recognition": "OCR",
@@ -163,7 +169,9 @@
             "get_aoyi_picture_challenge_dice_done",
             "get_aoyi_picture_ok"
         ],
-        "focus": "[color:DeepSkyBlue]你已经领取过这个奥义图了[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">你已经领取过这个奥义图了</font>"
+        }
     },
     "3get_aoyi_picture_challenge": {
         "recognition": "OCR",
@@ -463,10 +471,10 @@
     "get_aoyi_picture_challenge_dice_quit_confirm": {
         "recognition": "TemplateMatch",
         "roi": [
-            634,
-            511,
-            281,
-            125
+            422,
+            455,
+            508,
+            264
         ],
         "template": [
             "SharedNode/confirm.png"
@@ -542,10 +550,10 @@
     "get_aoyi_picture_challenge_option": {
         "recognition": "TemplateMatch",
         "roi": [
-            535,
-            358,
-            59,
-            116
+            530,
+            353,
+            93,
+            125
         ],
         "template": [
             "aoyi_picture/option.png"

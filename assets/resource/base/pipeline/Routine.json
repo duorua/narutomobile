@@ -2,63 +2,24 @@
     "complete": {
         "pre_delay": 0,
         "post_delay": 0,
-        "focus": "OK",
+        "focus": {
+            "Node.Action.Starting": "OK"
+        },
         "$doc": "用来标记全部任务已经完成,和auto_mas配合"
     },
     "cleanup_maafw_bak_logs": {
         "pre_delay": 0,
         "action": "Custom",
-        "custom_action": "CleanupMaafwBakLogs",
+        "custom_action": "CleanupAgentDebug",
         "custom_action_param": {
             "save_log_count": "3"
         },
         "post_delay": 0,
-        "next": [
-            "cleanup_custom_img",
-            "cleanup_custom_log",
-            "cleanup_on_error_img",
-            "cleanup_vision_img"
-        ],
-        "$doc": "清理多余的maafw_bak日志,节省空间"
+        "$doc": "清理maafw备份日志,以及debug/custom、on_error、vision下的图像和日志"
     },
-    "cleanup_custom_img": {
+    "tip": {
         "pre_delay": 0,
-        "action": "Custom",
-        "custom_action": "CleanupCustomImg",
         "post_delay": 0,
-        "next": [
-            "cleanup_custom_log",
-            "cleanup_on_error_img",
-            "cleanup_vision_img"
-        ],
-        "$doc": "清理多余的custom图像和日志,节省空间"
-    },
-    "cleanup_custom_log": {
-        "pre_delay": 0,
-        "action": "Custom",
-        "custom_action": "CleanupCustomLog",
-        "post_delay": 0,
-        "next": [
-            "cleanup_on_error_img",
-            "cleanup_vision_img"
-        ],
-        "$doc": "清理多余的custom图像和日志,节省空间"
-    },
-    "cleanup_on_error_img": {
-        "pre_delay": 0,
-        "action": "Custom",
-        "custom_action": "CleanupOnErrorImg",
-        "post_delay": 0,
-        "next": [
-            "cleanup_vision_img"
-        ],
-        "$doc": "清理多余的on_error图像,节省空间"
-    },
-    "cleanup_vision_img": {
-        "pre_delay": 0,
-        "action": "Custom",
-        "custom_action": "CleanupVisionImg",
-        "post_delay": 0,
-        "$doc": "清理多余的vision图像,节省空间"
+        "$doc": "教学任务"
     }
 }

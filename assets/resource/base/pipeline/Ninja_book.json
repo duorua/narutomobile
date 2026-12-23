@@ -5,7 +5,9 @@
         "next": [
             "ninja_book_entry"
         ],
-        "focus": "[color:DeepSkyBlue]进入忍法帖任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入忍法帖任务</font>"
+        }
     },
     "ninja_book_entry": {
         "pre_delay": 0,
@@ -31,18 +33,41 @@
         "next": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]忍法帖已完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">忍法帖已完成</font>"
+        }
     },
     "ninja_book_undone": {
-        "recognition": "TemplateMatch",
-        "roi": [
-            1205,
-            412,
-            63,
-            39
+        "recognition": "Or",
+        "any_of": [
+            {
+                "recognition": "TemplateMatch",
+                "roi": [
+                    1205,
+                    412,
+                    63,
+                    39
+                ],
+                "template": "Ninja_book/ninja_book_undone_masked.png",
+                "green_mask": true
+            },
+            {
+                "recognition": "OCR",
+                "roi": [
+                    1175,
+                    456,
+                    96,
+                    44
+                ],
+                "expected": "忍法帖",
+                "replace": [
+                    [
+                        "涩",
+                        "忍"
+                    ]
+                ]
+            }
         ],
-        "template": "Ninja_book/ninja_book_undone_masked.png",
-        "green_mask": true,
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 300,
@@ -54,7 +79,9 @@
             "[JumpBack]hit_to_enter_ninja_book_x",
             "[JumpBack]ninja_book_skip"
         ],
-        "focus": "[color:DeepSkyBlue]忍法帖未完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">忍法帖未完成</font>"
+        }
     },
     "ninja_book_skip": {
         "recognition": "OCR",
@@ -85,7 +112,9 @@
             "位置"
         ],
         "action": "Click",
-        "focus": "[color:DeepSkyBlue]忍法帖忍者展示[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">忍法帖忍者展示</font>"
+        }
     },
     "hit_to_enter_ninja_book_x": {
         "recognition": "TemplateMatch",
@@ -99,7 +128,9 @@
         "green_mask": true,
         "threshold": 0.68,
         "action": "Click",
-        "focus": "[color:DeepSkyBlue]忍法帖忍者展示[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">忍法帖忍者展示</font>"
+        }
     },
     "ninja_book_share_to_qq": {
         "recognition": "TemplateMatch",
@@ -111,16 +142,19 @@
         ],
         "template": "Ninja_book/qq_share_icon.png",
         "threshold": 0.8,
-        "pre_wait_freezes": 200,
-        "pre_delay": 0,
+        "pre_delay": 220,
         "action": "Click",
+        "repeat": 2,
+        "repeat_delay": 100,
         "post_delay": 2000,
         "next": [
             "ninja_book_share_to_qq",
             "ninja_book_share_back_to_natuto",
             "close_ninja_book_qq_share"
         ],
-        "focus": "[color:DeepSkyBlue]qq分享[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">qq分享</font>"
+        }
     },
     "close_ninja_book_qq_share": {
         "pre_delay": 1000,
@@ -131,7 +165,9 @@
             "ninja_book_quit_x",
             "ninja_book_close_share_top_bar"
         ],
-        "focus": "[color:DeepSkyBlue]关闭qq分享[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">关闭qq分享</font>"
+        }
     },
     "ninja_book_share_to_wechat": {
         "recognition": "TemplateMatch",
@@ -143,16 +179,19 @@
         ],
         "template": "Ninja_book/wechat_share_icon.png",
         "threshold": 0.8,
-        "pre_wait_freezes": 200,
-        "pre_delay": 0,
+        "pre_delay": 220,
         "action": "Click",
+        "repeat": 2,
+        "repeat_delay": 100,
         "post_delay": 3000,
         "next": [
             "ninja_book_share_to_wechat",
             "ninja_book_share_back_to_natuto",
             "close_ninja_book_wechat_share"
         ],
-        "focus": "[color:DeepSkyBlue]微信分享[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">微信分享</font>"
+        }
     },
     "close_ninja_book_wechat_share": {
         "pre_delay": 1000,
@@ -168,7 +207,9 @@
             "ninja_book_close_share_top_bar",
             "ninja_book_share_without_x"
         ],
-        "focus": "[color:DeepSkyBlue]关闭分享[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">关闭分享</font>"
+        }
     },
     "ninja_book_close_share_top_bar": {
         "max_hit": 5,
@@ -181,7 +222,7 @@
         ],
         "template": "Ninja_book/top_bar.png",
         "green_mask": true,
-        "threshold": 0.9,
+        "threshold": 0.85,
         "action": "Click",
         "target": [
             1074,
@@ -198,7 +239,9 @@
             "ninja_book_close_share_top_bar",
             "ninja_book_share_without_x"
         ],
-        "focus": "[color:DeepSkyBlue]关闭顶部栏[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">关闭顶部栏</font>"
+        }
     },
     "ninja_book_quit_x": {
         "recognition": "TemplateMatch",
@@ -218,8 +261,7 @@
             "[JumpBack]ninja_book_mission_undone",
             "[JumpBack]ninja_book_mission_done",
             "ninja_book_close_share",
-            "[JumpBack]ninja_book_close_share_top_bar",
-            "ninja_book_share_without_x"
+            "[JumpBack]ninja_book_close_share_top_bar"
         ]
     },
     "ninja_book_share_without_x": {
@@ -240,35 +282,52 @@
         "next": [
             "ninja_book_cancel_quit"
         ],
-        "focus": "[color:DarkGoldenRod]没有退出的地方[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DarkGoldenRod\">没有退出的地方</font>"
+        }
+    },
+    "ninja_book_share_back_to_natuto": {
+        "enabled": false,
+        "action": "StartApp",
+        "package": "com.tencent.KiHan",
+        "next": [
+            "close_ninja_book_leaderboard",
+            "[JumpBack]ninja_book_mission_undone",
+            "[JumpBack]ninja_book_mission_done",
+            "ninja_book_close_share",
+            "[JumpBack]ninja_book_close_share_top_bar",
+            "ninja_book_share_without_x"
+        ]
     },
     "ninja_book_cancel_quit": {
-        "recognition": "TemplateMatch",
+        "max_hit": 3,
+        "recognition": "OCR",
         "roi": [
             730,
             362,
             296,
             158
         ],
-        "template": "Ninja_book/cancel.png",
+        "expected": "取消",
+        "pre_delay": 0,
         "action": "Click",
         "next": [
-            "ninja_book_without_cancel_quit"
+            "ninja_book_without_cancel_quit",
+            "ninja_book_cancel_quit"
         ]
     },
     "ninja_book_without_cancel_quit": {
-        "recognition": "TemplateMatch",
+        "recognition": "OCR",
         "roi": [
             730,
             362,
             296,
             158
         ],
-        "template": "Ninja_book/cancel.png",
+        "expected": "取消",
         "inverse": true,
         "pre_delay": 0,
-        "post_wait_freezes": 300,
-        "post_delay": 0,
+        "post_delay": 300,
         "next": [
             "ninja_book_close_share",
             "close_ninja_book_leaderboard",
@@ -304,7 +363,7 @@
             29
         ],
         "template": "Ninja_book/mission_done_v2.png",
-        "threshold": 0.94,
+        "threshold": 0.9,
         "pre_delay": 0,
         "post_wait_freezes": 500,
         "post_delay": 0,
@@ -330,7 +389,9 @@
         "next": [
             "ninja_book_mission_award"
         ],
-        "focus": "[color:DeepSkyBlue]忍法帖任务未完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">忍法帖任务未完成</font>"
+        }
     },
     "ninja_book_mission_award": {
         "pre_delay": 0,
@@ -370,7 +431,9 @@
             "ninja_book_without_level_up_page",
             "close_ninja_book_level_up_page"
         ],
-        "focus": "[color:DeepSkyBlue]关闭升级界面[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">关闭升级界面</font>"
+        }
     },
     "ninja_book_without_level_up_page": {
         "recognition": "OCR",
@@ -409,7 +472,9 @@
             "ninja_book_liveness_done",
             "[JumpBack]close_ninja_book_liveness_detail"
         ],
-        "focus": "[color:DeepSkyBlue]检查有没有任务奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">检查有没有任务奖励</font>"
+        }
     },
     "get_ninja_book_mission_award": {
         "recognition": "OCR",
@@ -426,7 +491,9 @@
         "action": "Click",
         "post_wait_freezes": 200,
         "post_delay": 0,
-        "focus": "[color:DeepSkyBlue]领取忍法帖任务奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取忍法帖任务奖励</font>"
+        }
     },
     "get_ninja_book_mission_award_one_key": {
         "recognition": "OCR",
@@ -443,7 +510,9 @@
         "action": "Click",
         "post_wait_freezes": 200,
         "post_delay": 0,
-        "focus": "[color:DeepSkyBlue]一键领取忍法帖任务奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">一键领取忍法帖任务奖励</font>"
+        }
     },
     "ninja_book_liveness_done": {
         "recognition": "TemplateMatch",
@@ -457,15 +526,17 @@
         "threshold": 0.9,
         "inverse": true,
         "pre_delay": 0,
-        "post_wait_freezes": 500,
-        "post_delay": 0,
+        "post_delay": 500,
         "next": [
             "treasure_box_undone",
             "ninja_book_award_undone",
             "ninja_book_award_selected",
+            "ninja_book_award_done",
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]忍法帖活跃度奖励已领取[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">忍法帖活跃度奖励已领取</font>"
+        }
     },
     "ninja_book_liveness_undone": {
         "recognition": "TemplateMatch",
@@ -483,9 +554,11 @@
         "post_delay": 0,
         "next": [
             "check_selected_ninja_book_liveness",
-            "[JumpBack]ninja_book_liveness_undone"
+            "ninja_book_liveness_undone"
         ],
-        "focus": "[color:DeepSkyBlue]忍法帖活跃度奖励未领取[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">忍法帖活跃度奖励未领取</font>"
+        }
     },
     "check_selected_ninja_book_liveness": {
         "recognition": "TemplateMatch",
@@ -505,12 +578,14 @@
         "post_wait_freezes": 500,
         "post_delay": 0,
         "next": [
-            "check_no_ninja_book_liveness_award",
             "[JumpBack]ninja_book_liveness_award",
             "[JumpBack]close_ninja_book_level_up_page_when_liveness",
-            "[JumpBack]close_ninja_book_liveness_detail"
+            "[JumpBack]close_ninja_book_liveness_detail",
+            "check_no_ninja_book_liveness_award"
         ],
-        "focus": "[color:DeepSkyBlue]确认已经选中活跃度奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认已经选中活跃度奖励</font>"
+        }
     },
     "close_ninja_book_liveness_detail": {
         "recognition": "TemplateMatch",
@@ -531,7 +606,9 @@
         ],
         "post_wait_freezes": 500,
         "post_delay": 0,
-        "focus": "[color:DeepSkyBlue]关闭活跃度详情[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">关闭活跃度详情</font>"
+        }
     },
     "ninja_book_liveness_award": {
         "recognition": "TemplateMatch",
@@ -542,14 +619,17 @@
             170
         ],
         "template": [
-            "Ninja_book/liveness_waiting.png"
+            "Ninja_book/liveness_waiting.png",
+            "Ninja_book/liveness_waiting_plus.png"
         ],
         "method": 10001,
         "threshold": 0.95,
         "pre_delay": 0,
         "action": "Click",
         "post_delay": 3000,
-        "focus": "[color:DeepSkyBlue]领取活跃度奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取活跃度奖励</font>"
+        }
     },
     "check_no_ninja_book_liveness_award": {
         "recognition": "TemplateMatch",
@@ -560,29 +640,32 @@
             111
         ],
         "template": [
-            "Ninja_book/liveness_undone_selected.png"
+            "Ninja_book/liveness_undone_selected.png",
+            "Ninja_book/liveness_undone_selected_1.png"
         ],
         "green_mask": true,
         "threshold": 0.9,
         "inverse": true,
         "pre_delay": 0,
-        "post_wait_freezes": 500,
-        "post_delay": 0,
+        "post_delay": 500,
         "next": [
             "treasure_box_undone",
             "ninja_book_award_undone",
             "ninja_book_award_selected",
+            "ninja_book_award_done",
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]没有可领取的活跃度奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">没有可领取的活跃度奖励</font>"
+        }
     },
     "treasure_box_undone": {
         "recognition": "OCR",
         "roi": [
-            96,
-            402,
-            95,
-            133
+            71,
+            394,
+            175,
+            323
         ],
         "expected": [
             "宝"
@@ -595,7 +678,9 @@
             "treasure_box_in_treasure_box",
             "[JumpBack]treasure_box_undone"
         ],
-        "focus": "[color:DeepSkyBlue]宝匣未领取[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">宝匣未领取</font>"
+        }
     },
     "treasure_box_in_treasure_box": {
         "recognition": "TemplateMatch",
@@ -627,14 +712,16 @@
         "template": "Ninja_book/mechanical_treasure_box_access_method_undone.png",
         "inverse": true,
         "pre_delay": 0,
-        "post_wait_freezes": 500,
-        "post_delay": 0,
+        "post_delay": 500,
         "next": [
             "ninja_book_award_undone",
             "ninja_book_award_selected",
+            "ninja_book_award_done",
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]宝匣可抽奖[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">宝匣可抽奖</font>"
+        }
     },
     "treasure_box_access_method_undone": {
         "recognition": "TemplateMatch",
@@ -651,9 +738,11 @@
         "post_delay": 0,
         "next": [
             "ninja_book_check_in_treasure_box_access_method",
-            "[JumpBack]treasure_box_access_method_undone"
+            "treasure_box_access_method_undone"
         ],
-        "focus": "[color:DeepSkyBlue]宝匣可领取或挑战[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">宝匣可领取或挑战</font>"
+        }
     },
     "ninja_book_check_in_treasure_box_access_method": {
         "recognition": "OCR",
@@ -674,7 +763,9 @@
             "check_no_treasure_box_award",
             "[JumpBack]get_treasure_box_award"
         ],
-        "focus": "[color:DeepSkyBlue]进入宝匣获取方式[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入宝匣获取方式</font>"
+        }
     },
     "get_treasure_box_award": {
         "recognition": "TemplateMatch",
@@ -690,14 +781,14 @@
         "pre_delay": 200,
         "action": "Click",
         "post_wait_freezes": {
-            "threshold": 0.8,
             "time": 400,
             "target": [
                 600,
                 293,
                 79,
                 49
-            ]
+            ],
+            "threshold": 0.8
         },
         "post_delay": 0,
         "next": [
@@ -705,7 +796,9 @@
             "get_treasure_box_award",
             "check_no_treasure_box_award"
         ],
-        "focus": "[color:DeepSkyBlue]领取宝匣奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取宝匣奖励</font>"
+        }
     },
     "check_no_treasure_box_award": {
         "recognition": "TemplateMatch",
@@ -718,14 +811,16 @@
         "template": "Ninja_book/get_mechanical_treasure_box_award.png",
         "inverse": true,
         "pre_delay": 0,
-        "post_wait_freezes": 500,
-        "post_delay": 0,
+        "post_delay": 500,
         "next": [
             "ninja_book_award_undone",
             "ninja_book_award_selected",
+            "ninja_book_award_done",
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]检查还有没有宝匣奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">检查还有没有宝匣奖励</font>"
+        }
     },
     "get_treasure_box_award_one_key": {
         "recognition": "TemplateMatch",
@@ -745,9 +840,11 @@
         "post_delay": 0,
         "next": [
             "get_treasure_box_award_without_one_key",
-            "[JumpBack]get_treasure_box_award_one_key"
+            "get_treasure_box_award_one_key"
         ],
-        "focus": "[color:DeepSkyBlue]一键领取宝匣奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">一键领取宝匣奖励</font>"
+        }
     },
     "get_treasure_box_award_without_one_key": {
         "recognition": "TemplateMatch",
@@ -781,9 +878,11 @@
         "next": [
             "treasure_box_challenge_confirm_ninja",
             "treasure_box_celebrate",
-            "[JumpBack]treasure_box_challenge"
+            "treasure_box_challenge"
         ],
-        "focus": "[color:DeepSkyBlue]前往宝匣挑战[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">前往宝匣挑战</font>"
+        }
     },
     "treasure_box_celebrate": {
         "recognition": "OCR",
@@ -805,7 +904,9 @@
             "treasure_box_without_celebrate",
             "treasure_box_celebrate"
         ],
-        "focus": "[color:DeepSkyBlue]宝匣扫荡完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">宝匣扫荡完成</font>"
+        }
     },
     "treasure_box_without_celebrate": {
         "recognition": "OCR",
@@ -821,13 +922,15 @@
         ],
         "inverse": true,
         "pre_delay": 0,
-        "post_wait_freezes": 500,
-        "post_delay": 0,
+        "post_delay": 500,
         "next": [
             "ninja_book_award_undone",
-            "ninja_book_award_selected"
+            "ninja_book_award_selected",
+            "ninja_book_award_done"
         ],
-        "focus": "[color:DeepSkyBlue]宝匣扫荡完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">宝匣扫荡完成</font>"
+        }
     },
     "treasure_box_sweep": {
         "recognition": "OCR",
@@ -853,9 +956,12 @@
         "next": [
             "ninja_book_award_undone",
             "ninja_book_award_selected",
-            "[JumpBack]treasure_box_sweep"
+            "treasure_box_sweep",
+            "ninja_book_award_done"
         ],
-        "focus": "[color:DeepSkyBlue]前往宝匣挑战[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">前往宝匣挑战</font>"
+        }
     },
     "treasure_box_challenge_confirm_ninja": {
         "recognition": "OCR",
@@ -876,7 +982,9 @@
             "treasure_box_challenge_without_confirm_ninja",
             "treasure_box_challenge_confirm_ninja"
         ],
-        "focus": "[color:DeepSkyBlue]宝匣挑战确认忍者[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">宝匣挑战确认忍者</font>"
+        }
     },
     "treasure_box_challenge_without_confirm_ninja": {
         "recognition": "OCR",
@@ -909,7 +1017,9 @@
             "资源加载"
         ],
         "post_delay": 1000,
-        "focus": "[color:DeepSkyBlue]宝匣挑战加载中[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">宝匣挑战加载中</font>"
+        }
     },
     "treasure_box_challenge_in_fight": {
         "recognition": "TemplateMatch",
@@ -926,7 +1036,7 @@
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
-            "[JumpBack]treasure_box_click_All_skill",
+            "treasure_box_click_All_skill",
             "treasure_box_challenge_not_in_fight"
         ]
     },
@@ -949,7 +1059,9 @@
             "treasure_box_challenge_quit",
             "treasure_box_challenge_in_fight"
         ],
-        "focus": "[color:DeepSkyBlue]宝匣不在战斗[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">宝匣不在战斗</font>"
+        }
     },
     "treasure_box_challenge_quit": {
         "recognition": "OCR",
@@ -971,7 +1083,9 @@
             "treasure_box_challenge_out_quit",
             "treasure_box_challenge_quit"
         ],
-        "focus": "[color:DeepSkyBlue]宝匣退出战斗[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">宝匣退出战斗</font>"
+        }
     },
     "treasure_box_challenge_out_quit": {
         "recognition": "OCR",
@@ -991,7 +1105,8 @@
         "post_delay": 2000,
         "next": [
             "ninja_book_award_undone",
-            "ninja_book_award_selected"
+            "ninja_book_award_selected",
+            "ninja_book_award_done"
         ]
     },
     "close_ninja_book_level_up_page_when_liveness": {
@@ -1015,7 +1130,9 @@
         ],
         "post_wait_freezes": 600,
         "post_delay": 0,
-        "focus": "[color:darkgray]关闭领取活跃度奖励时的升级界面[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"darkgray\">关闭领取活跃度奖励时的升级界面</font>"
+        }
     },
     "ninja_book_leaderboard": {
         "recognition": "TemplateMatch",
@@ -1033,9 +1150,12 @@
         "next": [
             "ninja_book_leaderboard_like_undone",
             "ninja_book_leaderboard_like_done",
-            "[JumpBack]ninja_book_leaderboard"
+            "ninja_book_leaderboard",
+            "[JumpBack]hit_to_enter_ninja_book_x"
         ],
-        "focus": "[color:DeepSkyBlue]进入忍法帖排行榜界面[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入忍法帖排行榜界面</font>"
+        }
     },
     "ninja_book_leaderboard_like_done": {
         "recognition": "TemplateMatch",
@@ -1051,7 +1171,9 @@
         "next": [
             "ninja_book_share"
         ],
-        "focus": "[color:DeepSkyBlue]进入忍法帖排行榜界面已点赞[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入忍法帖排行榜界面已点赞</font>"
+        }
     },
     "ninja_book_leaderboard_like_undone": {
         "recognition": "TemplateMatch",
@@ -1067,7 +1189,9 @@
             "ninja_book_share",
             "[JumpBack]close_ninja_book_level_up_page_when_like"
         ],
-        "focus": "[color:DeepSkyBlue]忍法帖排行榜点赞[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">忍法帖排行榜点赞</font>"
+        }
     },
     "close_ninja_book_level_up_page_when_like": {
         "recognition": "OCR",
@@ -1090,7 +1214,9 @@
         ],
         "post_wait_freezes": 200,
         "post_delay": 0,
-        "focus": "[color:DeepSkyBlue]关闭出现在排行榜点赞后的升级界面[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">关闭出现在排行榜点赞后的升级界面</font>"
+        }
     },
     "ninja_book_share": {
         "recognition": "OCR",
@@ -1109,9 +1235,22 @@
         "next": [
             "ninja_book_share_to_qq",
             "ninja_book_share_to_wechat",
-            "[JumpBack]ninja_book_share"
+            "ninja_book_share"
         ],
-        "focus": "[color:darkgray]进入分享页面[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"darkgray\">进入分享页面</font>"
+        }
+    },
+    "ninja_book_is_android_then_no_share": {
+        "recognition": "Custom",
+        "custom_recognition": "CheckIsAndroid",
+        "next": [
+            "ninja_book_mission_undone",
+            "ninja_book_mission_done"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"darkorange\">安卓端man-MaaFwApp目前不尝试唤起qq</font>"
+        }
     },
     "close_ninja_book_leaderboard": {
         "recognition": "TemplateMatch",
@@ -1129,9 +1268,11 @@
         "next": [
             "ninja_book_mission_undone",
             "ninja_book_mission_done",
-            "[JumpBack]close_ninja_book_leaderboard"
+            "close_ninja_book_leaderboard"
         ],
-        "focus": "[color:DeepSkyBlue]关闭忍法帖排行榜[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">关闭忍法帖排行榜</font>"
+        }
     },
     "ninja_book_award_undone": {
         "max_hit": 4,
@@ -1143,7 +1284,8 @@
             108
         ],
         "template": [
-            "Ninja_book/has_award.png"
+            "Ninja_book/has_award.png",
+            "Ninja_book/has_award_1.png"
         ],
         "pre_delay": 0,
         "action": "Click",
@@ -1151,10 +1293,31 @@
         "post_delay": 0,
         "next": [
             "ninja_book_award_selected",
-            "[JumpBack]ninja_book_award_undone",
-            "[JumpBack]back_main_screen_and_stop"
+            "ninja_book_award_undone",
+            "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]忍法帖奖励未领取[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">忍法帖奖励未领取</font>"
+        }
+    },
+    "ninja_book_award_done": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            89,
+            98,
+            111,
+            108
+        ],
+        "template": [
+            "Ninja_book/award_done.png",
+            "Ninja_book/award_select_done.png"
+        ],
+        "threshold": 0.95,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "back_main_screen_and_stop"
+        ]
     },
     "ninja_book_award_selected": {
         "max_hit": 3,
@@ -1175,9 +1338,11 @@
         "post_delay": 0,
         "next": [
             "ninja_book_award_swip_to_left",
-            "[JumpBack]back_main_screen_and_stop"
+            "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]忍法帖奖励未领取[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">忍法帖奖励未领取</font>"
+        }
     },
     "ninja_book_award_swip_to_left": {
         "action": "Swipe",
@@ -1197,10 +1362,13 @@
         "next": [
             "check_no_ninja_book_award_red_point",
             "top_level_award",
+            "[JumpBack]get_ninja_book_free_award",
             "[JumpBack]get_ninja_book_award",
             "[JumpBack]ninja_book_award_swipe_to_right"
         ],
-        "focus": "[color:DeepSkyBlue]左滑动到忍法帖奖励前部[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">左滑动到忍法帖奖励前部</font>"
+        }
     },
     "top_level_award": {
         "recognition": "OCR",
@@ -1216,7 +1384,9 @@
         "next": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]滑动到忍法帖165级[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">滑动到忍法帖165级</font>"
+        }
     },
     "ninja_book_award_swipe_to_right": {
         "recognition": "TemplateMatch",
@@ -1245,7 +1415,9 @@
             86
         ],
         "duration": 500,
-        "focus": "[color:DeepSkyBlue]右滑领取忍法帖奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">右滑领取忍法帖奖励</font>"
+        }
     },
     "check_no_ninja_book_award_red_point": {
         "recognition": "TemplateMatch",
@@ -1262,12 +1434,40 @@
         "threshold": 0.85,
         "inverse": true,
         "pre_delay": 0,
-        "post_wait_freezes": 500,
-        "post_delay": 0,
+        "post_delay": 500,
         "next": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]检查没有忍法帖奖励红点[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">检查没有忍法帖奖励红点</font>"
+        }
+    },
+    "get_ninja_book_free_award": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            165,
+            490,
+            1114,
+            39
+        ],
+        "template": "Ninja_book/free_award.png",
+        "green_mask": true,
+        "method": 10001,
+        "threshold": 0.95,
+        "action": "Click",
+        "target_offset": [
+            40,
+            47,
+            -79,
+            15
+        ],
+        "timeout": 8000,
+        "next": [
+            "confirm_ninja_book_award"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取忍法帖免费奖励</font>"
+        }
     },
     "get_ninja_book_award": {
         "recognition": "TemplateMatch",
@@ -1293,11 +1493,13 @@
         ],
         "threshold": 0.85,
         "action": "Click",
-        "timeout": 1000,
+        "timeout": 8000,
         "next": [
             "confirm_ninja_book_award"
         ],
-        "focus": "[color:DeepSkyBlue]领取忍法帖奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取忍法帖奖励</font>"
+        }
     },
     "confirm_ninja_book_award": {
         "recognition": "TemplateMatch",
@@ -1310,7 +1512,9 @@
         "template": "Ninja_book/get_award.png",
         "action": "Click",
         "post_wait_freezes": 200,
-        "focus": "[color:DeepSkyBlue]确认领取忍法帖奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认领取忍法帖奖励</font>"
+        }
     },
     "treasure_box_click_All_skill": {
         "recognition": "TemplateMatch",
@@ -1456,6 +1660,10 @@
                 "duration": 100
             }
         ],
-        "post_delay": 0
+        "post_delay": 0,
+        "next": [
+            "treasure_box_click_All_skill",
+            "treasure_box_challenge_not_in_fight"
+        ]
     }
 }

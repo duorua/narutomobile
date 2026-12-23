@@ -6,16 +6,16 @@ from typing import TYPE_CHECKING
 
 from loguru import logger as _logger
 
-if TYPE_CHECKING:
-    from loguru import Logger
+from utils import debug_dir
 
-from utils import root
+if TYPE_CHECKING:
+    import loguru
 
 # 默认日志目录使用绝对路径
-log_dir = root / "debug" / "custom"
+log_dir = debug_dir / "custom"
 
 
-def setup_logger(log_dir: Path = log_dir, console_level: str = "INFO") -> Logger:
+def setup_logger(log_dir: Path = log_dir, console_level: str = "INFO") -> loguru.Logger:
     """
     Set up the logger with optional file logging.
 

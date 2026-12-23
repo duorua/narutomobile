@@ -7,12 +7,13 @@ from maa.agent.agent_server import AgentServer, TaskDetail
 from maa.context import Context
 from maa.custom_action import CustomAction
 from maa.define import RectType
+from utils import debug_dir
 from utils.counter import counter
 from utils.logger import logger
 
 from ..utils import (
     check_resolution,
-    clean_images_in_dir,
+    clean_images_in_dirs,
     clean_logs_in_dir,
     cleanup_maafw_bak_logs,
     click,
@@ -27,7 +28,6 @@ from ..utils import (
 
 root = Path(__file__).parent.parent.parent.parent
 sys.path.insert(0, str(root))
-debug_folder = root / "debug"
 
 
 @AgentServer.custom_action("StopTaskList")
@@ -359,54 +359,31 @@ class NonlinearSwipe(CustomAction):
             return CustomAction.RunResult(success=False)
 
 
-def _run_cleanup(action_name: str, cleanup_func, *args, **kwargs):
-    """通用清理模板"""
-    try:
-        if not debug_folder.exists():
-            logger.info(f"[{action_name}] debug文件夹不存在,跳过")
-            return CustomAction.RunResult(success=True)
-
-        cleanup_func(debug_folder, *args, **kwargs)
-        return CustomAction.RunResult(success=True)
-    except Exception as e:
-        logger.error(f"{action_name} 执行异常: {e}")
-        return CustomAction.RunResult(success=False)
-
-
-@AgentServer.custom_action("CleanupMaafwBakLogs")
-class CleanupMaafwBakLogs(CustomAction):
+@AgentServer.custom_action("CleanupAgentDebug")
+class CleanupAgentDebug(CustomAction):
     def run(self, context, argv):
         keep_count = 3
         if argv.custom_action_param:
             param_dict = json.loads(argv.custom_action_param)
             count_val = param_dict.get("save_log_count", "")
             if count_val and str(count_val).isdigit():
-                keep_count = int(count_val)
-        return _run_cleanup("MaafwBak日志清理", cleanup_maafw_bak_logs, keep_count)
+                keep_count = max(int(count_val), 1)
 
+        if not debug_dir.exists():
+            logger.info("[日志清理action] debug文件夹不存在,跳过")
+            return CustomAction.RunResult(success=True)
 
-@AgentServer.custom_action("CleanupOnErrorImg")
-class CleanupOnErrorImg(CustomAction):
-    def run(self, context, argv):
-        return _run_cleanup("on_error图片清理", clean_images_in_dir, "on_error")
-
-
-@AgentServer.custom_action("CleanupVisionImg")
-class CleanupVisionImg(CustomAction):
-    def run(self, context, argv):
-        return _run_cleanup("vision图片清理", clean_images_in_dir, "vision")
-
-
-@AgentServer.custom_action("CleanupCustomImg")
-class CleanupCustomImg(CustomAction):
-    def run(self, context, argv):
-        return _run_cleanup("custom图片清理", clean_images_in_dir, "custom")
-
-
-@AgentServer.custom_action("CleanupCustomLog")
-class CleanupCustomLog(CustomAction):
-    def run(self, context, argv):
-        return _run_cleanup("custom日志清理", clean_logs_in_dir, "custom")
+        try:
+            cutoff = cleanup_maafw_bak_logs(keep_count)
+            if cutoff is None:
+                logger.info("[日志清理action] 无法确定最旧日志,跳过日志/图片清理")
+                return CustomAction.RunResult(success=True)
+            clean_logs_in_dir(cutoff)
+            clean_images_in_dirs(cutoff)
+            return CustomAction.RunResult(success=True)
+        except Exception as e:
+            logger.error(f"[日志清理action] 执行异常: {e}")
+            return CustomAction.RunResult(success=False)
 
 
 @AgentServer.custom_action("ShopSwipeBack")
@@ -433,3 +410,117 @@ class SecondaryPasswordAction(CustomAction):
 
     def run(self, context: Context, argv: CustomAction.RunArg) -> CustomAction.RunResult:
         return CustomAction.RunResult(success=True)
+
+
+@AgentServer.custom_action("ClickWithConsent")
+class ClickWithConsent(CustomAction):
+    """
+    带用户授权校验的点击动作。
+    只有当 custom_action_param 等于 "我同意" 时才执行点击。
+    """
+
+    def run(
+        self,
+        context: Context,
+        argv: CustomAction.RunArg,
+    ) -> CustomAction.RunResult:
+        # 1. 校验用户授权
+        # 注意：从 pipeline_override 传递的 JSON 字符串可能被额外包裹引号
+        consent = argv.custom_action_param
+        # 去除可能的首尾空格和引号（JSON 字符串常会带引号）
+        if isinstance(consent, str):
+            consent = consent.strip().strip('"').strip("'")
+
+        logger.info(f"收到授权文本: '{consent}'")
+
+        if consent != "我同意":
+            logger.error(f"未经授权（输入为“{consent}”），禁止执行协议勾选动作！")
+            context.tasker.post_stop()
+            return CustomAction.RunResult(success=False)
+
+        # 2. 授权通过，执行点击逻辑
+        node_name = argv.node_name  # "agree_agreement"
+        image = context.tasker.controller.cached_image
+        if image is None:
+            logger.error("无法获取截图")
+            return CustomAction.RunResult(success=False)
+
+        # 使用节点自身的 recognition 配置来识别
+        reco_detail = context.run_recognition(node_name, image, {})
+        if reco_detail is None or not reco_detail.hit:
+            logger.error("未识别到协议勾选框")
+            return CustomAction.RunResult(success=False)
+
+        best_box = reco_detail.best_result.box
+        if best_box is None:
+            logger.error("识别结果无有效 box")
+            return CustomAction.RunResult(success=False)
+
+        # 原 target_offset 为 [9, -45, -17, -20]
+        x, y, w, h = best_box
+        click_x = x + 9
+        click_y = y - 45
+
+        # 确保点击坐标在屏幕内
+        resolution = context.tasker.controller.resolution
+        click_x = max(0, min(click_x, resolution[0] - 1))
+        click_y = max(0, min(click_y, resolution[1] - 1))
+
+        logger.debug(f"执行协议勾选点击，坐标: ({click_x}, {click_y})")
+        context.tasker.controller.post_click(click_x, click_y).wait()
+
+        return CustomAction.RunResult(success=True)
+
+
+@AgentServer.custom_action("SecondaryPasswordClear")
+class SecondaryPasswordClear(CustomAction):
+    """
+    二级密码日志脱敏
+    苦手的馊主意,如果任务没有执行或者炸了就不会脱敏
+    """
+
+    def run(
+        self,
+        context: Context,
+        argv: CustomAction.RunArg,
+    ) -> CustomAction.RunResult:
+        psd = ""
+        if argv.custom_action_param:
+            try:
+                param = json.loads(argv.custom_action_param)
+                psd = str(param.get("psd", "")).strip()
+            except (json.JSONDecodeError, AttributeError, TypeError) as e:
+                logger.error(f"SecondaryPasswordClear: 参数解析失败: {e}")
+                return CustomAction.RunResult(success=False)
+
+        if not psd:
+            logger.info("SecondaryPasswordClear: 未提供有效 psd, 跳过脱敏")
+            return CustomAction.RunResult(success=True)
+
+        log_file = debug_dir / "maafw.log"
+        if not log_file.exists():
+            logger.warning(f"SecondaryPasswordClear: 日志文件不存在: {log_file}")
+            return CustomAction.RunResult(success=True)
+
+        try:
+            with open(log_file, encoding="utf-8", errors="ignore") as f:
+                content = f.read()
+
+            masked = "*" * len(psd)
+            new_content = content.replace(psd, masked)
+
+            if new_content == content:
+                logger.info("SecondaryPasswordClear: 日志中未发现密码字符串, 无需脱敏")
+                return CustomAction.RunResult(success=True)
+
+            with open(log_file, "w", encoding="utf-8") as f:
+                f.write(new_content)
+
+            logger.info(f"SecondaryPasswordClear: 已完成脱敏 (共替换 {content.count(psd)} 处)")
+            return CustomAction.RunResult(success=True)
+        except OSError as e:
+            logger.error(f"SecondaryPasswordClear: 文件读写失败: {e}")
+            return CustomAction.RunResult(success=False)
+        except Exception as e:
+            logger.error(f"SecondaryPasswordClear 执行失败: {e}")
+            return CustomAction.RunResult(success=False)

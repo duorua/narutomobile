@@ -1,5 +1,7 @@
 {
     "sky_ground": {
+        "pre_delay": 0,
+        "post_delay": 0,
         "timeout": 1500,
         "next": [
             "ninja_guide_returning_player",
@@ -8,7 +10,9 @@
             "[JumpBack]open_ninja_guide",
             "[JumpBack]back_main_screen_before_task"
         ],
-        "focus": "[color:DeepSkyBlue]进入天地任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入天地任务</font>"
+        }
     },
     "sky_ground_entry": {
         "recognition": "Or",
@@ -52,7 +56,9 @@
             "no_group",
             "sky_ground_entry"
         ],
-        "focus": "[color:DeepSkyBlue]组织主界面入口[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">组织主界面入口</font>"
+        }
     },
     "sky_ground_gameplay": {
         "recognition": "TemplateMatch",
@@ -79,13 +85,16 @@
             118
         ],
         "template": "Group/selected_group_gameplay.png",
-        "action": "DoNothing",
+        "pre_delay": 0,
         "post_wait_freezes": 300,
+        "post_delay": 0,
         "next": [
             "sky_ground_mode",
             "[JumpBack]swipe_for_sky_ground_mode"
         ],
-        "focus": "[color:DeepSkyBlue]确认选中组织玩法按钮[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认选中组织玩法按钮</font>"
+        }
     },
     "sky_ground_mode": {
         "recognition": "TemplateMatch",
@@ -109,13 +118,17 @@
             "[JumpBack]sky_ground_mode",
             "group_mode_not_open"
         ],
-        "focus": "[color:DeepSkyBlue]进入天地模式[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入天地模式</font>"
+        }
     },
     "group_mode_not_open": {
         "recognition": "OCR",
         "expected": [
             "未开启"
         ],
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "back_main_screen_and_stop"
         ]
@@ -144,7 +157,9 @@
         ],
         "duration": 300,
         "post_delay": 800,
-        "focus": "[color:DeepSkyBlue]寻找天地模式[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">寻找天地模式</font>"
+        }
     },
     "sky_ground_battlefield_selection": {
         "recognition": "OCR",
@@ -160,13 +175,17 @@
             "战",
             "场"
         ],
+        "pre_delay": 0,
         "post_wait_freezes": 400,
+        "post_delay": 0,
         "next": [
             "sky_battlefield",
             "ground_battlefield",
             "sky_ground_settlement"
         ],
-        "focus": "[color:DeepSkyBlue]选择战场[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">选择战场</font>"
+        }
     },
     "sky_ground_settlement": {
         "recognition": "OCR",
@@ -179,11 +198,15 @@
         "expected": [
             "下次开启"
         ],
+        "pre_delay": 0,
         "post_wait_freezes": 400,
+        "post_delay": 0,
         "next": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]天地战场结束[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">天地战场结束</font>"
+        }
     },
     "sky_ground_not_open": {
         "recognition": "OCR",
@@ -196,11 +219,15 @@
         "expected": [
             "活动开启"
         ],
+        "pre_delay": 0,
         "post_wait_freezes": 400,
+        "post_delay": 0,
         "next": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]天地战场未开始[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">天地战场未开始</font>"
+        }
     },
     "sky_battlefield": {
         "recognition": "TemplateMatch",
@@ -211,15 +238,18 @@
             185
         ],
         "template": "Sky_ground/sky_entry.png",
+        "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 400,
+        "post_delay": 0,
         "next": [
             "sky_ground_confirm_battlefield_selection",
-            "sky_ground_confirm_set",
-            "sky_ground_to_column",
+            "sky_ground_in_set",
             "[JumpBack]sky_battlefield"
         ],
-        "focus": "[color:DeepSkyBlue]选择天战场[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">选择天战场</font>"
+        }
     },
     "ground_battlefield": {
         "recognition": "TemplateMatch",
@@ -230,14 +260,18 @@
             123
         ],
         "template": "Sky_ground/ground.png",
+        "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 400,
+        "post_delay": 0,
         "next": [
             "sky_ground_confirm_battlefield_selection",
-            "sky_ground_confirm_set",
+            "sky_ground_in_set",
             "[JumpBack]ground_battlefield"
         ],
-        "focus": "[color:DeepSkyBlue]选择地战场[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">选择地战场</font>"
+        }
     },
     "sky_ground_confirm_battlefield_selection": {
         "recognition": "OCR",
@@ -250,14 +284,18 @@
         "expected": [
             "确认"
         ],
+        "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 800,
+        "post_delay": 0,
         "next": [
             "sky_ground_recommended_ninja",
             "sky_ground_select_ninja",
             "[JumpBack]sky_ground_confirm_battlefield_selection"
         ],
-        "focus": "[color:DeepSkyBlue]确认战场选择[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认战场选择</font>"
+        }
     },
     "sky_ground_select_ninja": {
         "recognition": "TemplateMatch",
@@ -268,13 +306,17 @@
             390
         ],
         "template": "Sky_ground/ninja_star.png",
+        "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 800,
+        "post_delay": 0,
         "next": [
             "sky_ground_selected_ninja",
             "[JumpBack]sky_ground_select_ninja"
         ],
-        "focus": "[color:DeepSkyBlue]选择忍者[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">选择忍者</font>"
+        }
     },
     "sky_ground_recommended_ninja": {
         "recognition": "TemplateMatch",
@@ -285,13 +327,17 @@
             390
         ],
         "template": "Sky_ground/recommended_ninja.png",
+        "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 800,
+        "post_delay": 0,
         "next": [
             "sky_ground_selected_ninja",
             "[JumpBack]sky_ground_recommended_ninja"
         ],
-        "focus": "[color:DeepSkyBlue]选择推荐忍者[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">选择推荐忍者</font>"
+        }
     },
     "sky_ground_selected_ninja": {
         "recognition": "TemplateMatch",
@@ -303,12 +349,14 @@
         ],
         "template": "Sky_ground/no_ninja.png",
         "inverse": true,
-        "post_wait_freezes": 400,
+        "post_delay": 400,
         "next": [
             "sky_ground_to_select_summon",
             "sky_ground_in_select_summon"
         ],
-        "focus": "[color:DeepSkyBlue]确认选中忍者[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认选中忍者</font>"
+        }
     },
     "sky_ground_to_select_summon": {
         "recognition": "TemplateMatch",
@@ -324,7 +372,9 @@
             "sky_ground_in_select_summon",
             "[JumpBack]sky_ground_to_select_summon"
         ],
-        "focus": "[color:DeepSkyBlue]选择通灵[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">选择通灵</font>"
+        }
     },
     "sky_ground_in_select_summon": {
         "recognition": "TemplateMatch",
@@ -335,11 +385,15 @@
             253
         ],
         "template": "Sky_ground/summon_selected.png",
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "sky_ground_summon_done",
             "[JumpBack]sky_ground_select_summon"
         ],
-        "focus": "[color:DeepSkyBlue]开始选择通灵[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">开始选择通灵</font>"
+        }
     },
     "sky_ground_select_summon": {
         "recognition": "TemplateMatch",
@@ -353,7 +407,9 @@
             "battle/通灵"
         ],
         "action": "Click",
-        "focus": "[color:DeepSkyBlue]识别通灵[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">识别通灵</font>"
+        }
     },
     "sky_ground_summon_done": {
         "recognition": "OCR",
@@ -365,11 +421,15 @@
         ],
         "expected": "未选择",
         "inverse": true,
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "sky_ground_to_select_roll",
             "sky_ground_in_select_roll"
         ],
-        "focus": "[color:DeepSkyBlue]完成选择通灵[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">完成选择通灵</font>"
+        }
     },
     "sky_ground_to_select_roll": {
         "recognition": "TemplateMatch",
@@ -385,15 +445,22 @@
             "sky_ground_in_select_roll",
             "[JumpBack]sky_ground_to_select_roll"
         ],
-        "focus": "[color:DeepSkyBlue]选择秘卷[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">选择秘卷</font>"
+        }
     },
     "sky_ground_in_select_roll": {
         "recognition": "TemplateMatch",
         "template": "Sky_ground/roll_selected.png",
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
+            "sky_ground_selected_roll",
             "sky_ground_select_roll"
         ],
-        "focus": "[color:DeepSkyBlue]开始选择密卷[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">开始选择密卷</font>"
+        }
     },
     "sky_ground_select_roll": {
         "recognition": "TemplateMatch",
@@ -408,9 +475,12 @@
         ],
         "action": "Click",
         "next": [
-            "sky_ground_selected_roll"
+            "sky_ground_selected_roll",
+            "sky_ground_select_roll"
         ],
-        "focus": "[color:DeepSkyBlue]识别密卷[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">识别密卷</font>"
+        }
     },
     "sky_ground_selected_roll": {
         "recognition": "OCR",
@@ -422,10 +492,33 @@
         ],
         "expected": "未选择",
         "inverse": true,
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "sky_ground_confirm_set"
         ],
-        "focus": "[color:DeepSkyBlue]完成选择密卷[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">完成选择密卷</font>"
+        }
+    },
+    "sky_ground_in_set": {
+        "recognition": "OCR",
+        "roi": [
+            804,
+            471,
+            328,
+            209
+        ],
+        "expected": [
+            "确认"
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "sky_ground_selected_ninja",
+            "sky_ground_recommended_ninja",
+            "sky_ground_select_ninja"
+        ]
     },
     "sky_ground_confirm_set": {
         "recognition": "OCR",
@@ -438,7 +531,10 @@
         "expected": [
             "确认"
         ],
+        "pre_delay": 0,
         "action": "Click",
+        "post_wait_freezes": 300,
+        "post_delay": 0,
         "next": [
             "sky_ground_group_encouragement",
             "sky_ground_to_column",
@@ -447,7 +543,9 @@
             "left_swipe_for_empty_column",
             "up_swipe_for_empty_column"
         ],
-        "focus": "[color:DeepSkyBlue]确认配置[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认配置</font>"
+        }
     },
     "sky_ground_group_encouragement": {
         "recognition": "OCR",
@@ -467,7 +565,9 @@
             "left_swipe_for_empty_column",
             "up_swipe_for_empty_column"
         ],
-        "focus": "[color:DeepSkyBlue]组织激励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">组织激励</font>"
+        }
     },
     "sky_ground_to_column": {
         "recognition": "TemplateMatch",
@@ -494,7 +594,9 @@
             "down_swipe_for_empty_column",
             "sky_ground_in_main"
         ],
-        "focus": "[color:DeepSkyBlue]前往空柱子[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">前往空柱子</font>"
+        }
     },
     "sky_ground_to_award_column": {
         "recognition": "TemplateMatch",
@@ -524,6 +626,7 @@
         "expected": [
             "MaaAutoNaruto"
         ],
+        "pre_delay": 0,
         "post_delay": 5000
     },
     "sky_ground_to_fight_column": {
@@ -534,10 +637,10 @@
             796,
             718
         ],
-        "template": "Sky_ground/fight_column.png",
-        "threshold": [
-            0.8
+        "template": [
+            "Sky_ground/fight_column.png"
         ],
+        "threshold": 0.9,
         "action": "Click",
         "target_offset": [
             10,
@@ -582,7 +685,9 @@
             "[JumpBack]sky_ground_in_fight",
             "sky_ground_in_main"
         ],
-        "focus": "[color:DeepSkyBlue]右滑选择空柱子[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">右滑选择空柱子</font>"
+        }
     },
     "left_swipe_for_empty_column": {
         "max_hit": 1,
@@ -620,7 +725,9 @@
             "[JumpBack]sky_ground_in_fight",
             "sky_ground_in_main"
         ],
-        "focus": "[color:DeepSkyBlue]左滑选择空柱子[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">左滑选择空柱子</font>"
+        }
     },
     "down_swipe_for_empty_column": {
         "max_hit": 1,
@@ -658,7 +765,9 @@
             "[JumpBack]sky_ground_in_fight",
             "sky_ground_in_main"
         ],
-        "focus": "[color:DeepSkyBlue]下滑选择空柱子[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">下滑选择空柱子</font>"
+        }
     },
     "up_swipe_for_empty_column": {
         "max_hit": 1,
@@ -689,23 +798,28 @@
             "[JumpBack]sky_ground_to_award_column",
             "sky_ground_to_column",
             "[JumpBack]sky_ground_to_fight_column",
-            "left_swipe_for_empty_column",
+            "right_swipe_for_empty_column",
             "sky_ground_end",
             "sky_ground_group_encouragement",
             "[JumpBack]sky_ground_on_column",
             "[JumpBack]sky_ground_in_fight",
             "sky_ground_in_main"
         ],
-        "focus": "[color:DeepSkyBlue]上滑选择空柱子[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">上滑选择空柱子</font>"
+        }
     },
     "sky_ground_get_bead": {
+        "enabled": false,
         "recognition": "TemplateMatch",
         "template": "Sky_ground/bead.png",
         "threshold": [
             0.9
         ],
         "action": "Click",
-        "focus": "[color:DeepSkyBlue]抢经验球[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">抢经验球</font>"
+        }
     },
     "sky_ground_check_no_bead": {
         "recognition": "TemplateMatch",
@@ -714,7 +828,11 @@
             0.9
         ],
         "inverse": true,
-        "focus": "[color:DeepSkyBlue]确认没有经验求[/color]"
+        "pre_delay": 0,
+        "post_delay": 0,
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认没有经验求</font>"
+        }
     },
     "sky_ground_in_main": {
         "recognition": "TemplateMatch",
@@ -733,11 +851,12 @@
             "[JumpBack]sky_ground_to_award_column",
             "sky_ground_to_column",
             "[JumpBack]sky_ground_to_fight_column",
-            "[JumpBack]sky_ground_get_bead",
             "sky_ground_in_fight",
             "right_swipe_for_empty_column",
             "left_swipe_for_empty_column",
-            "up_swipe_for_empty_column"
+            "up_swipe_for_empty_column",
+            "sky_ground_success",
+            "sky_ground_fail"
         ]
     },
     "sky_ground_in_fight": {
@@ -751,12 +870,14 @@
         "template": "Weekly_win/battle_emoji.png",
         "green_mask": true,
         "threshold": 0.5,
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
-            "[JumpBack]sky_ground_click_All_skill",
+            "[JumpBack]battle_tips",
+            "sky_ground_click_All_skill",
             "sky_ground_success",
             "sky_ground_fail",
-            "sky_ground_in_main",
-            "[JumpBack]battle_tips"
+            "sky_ground_in_main"
         ]
     },
     "sky_ground_success": {
@@ -778,7 +899,9 @@
             "sky_ground_in_main",
             "win_to_entry"
         ],
-        "focus": "[color:DeepSkyBlue]战斗胜利[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">战斗胜利</font>"
+        }
     },
     "sky_ground_fail": {
         "recognition": "TemplateMatch",
@@ -797,7 +920,9 @@
             "sky_ground_confirm_new_set",
             "[JumpBack]sky_ground_fail"
         ],
-        "focus": "[color:DeepSkyBlue]战斗失败[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">战斗失败</font>"
+        }
     },
     "sky_ground_confirm_new_set": {
         "recognition": "OCR",
@@ -816,7 +941,9 @@
             "sky_ground_in_main",
             "[JumpBack]sky_ground_confirm_new_set"
         ],
-        "focus": "[color:DeepSkyBlue]确认配置[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认配置</font>"
+        }
     },
     "sky_ground_end": {
         "recognition": "OCR",
@@ -830,6 +957,8 @@
             "天地战场活动已结束",
             "提前结束"
         ],
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "sky_ground_end_back_main_screen"
         ]
@@ -850,7 +979,9 @@
             "sky_ground_end_confirm_back_main_screen",
             "[JumpBack]sky_ground_end_back_main_screen"
         ],
-        "focus": "[color:DeepSkyBlue]天地开始回主页面[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">天地开始回主界面</font>"
+        }
     },
     "sky_ground_end_confirm_back_main_screen": {
         "recognition": "OCR",
@@ -869,7 +1000,9 @@
             "sky_ground_end_not_in_main",
             "[JumpBack]sky_ground_end_confirm_back_main_screen"
         ],
-        "focus": "[color:DeepSkyBlue]天地确认回主页面[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">天地确认回主界面</font>"
+        }
     },
     "sky_ground_end_not_in_main": {
         "recognition": "TemplateMatch",
@@ -1028,6 +1161,13 @@
                 "duration": 100
             }
         ],
-        "post_delay": 0
+        "post_delay": 0,
+        "next": [
+            "[JumpBack]battle_tips",
+            "sky_ground_click_All_skill",
+            "sky_ground_success",
+            "sky_ground_fail",
+            "sky_ground_in_main"
+        ]
     }
 }

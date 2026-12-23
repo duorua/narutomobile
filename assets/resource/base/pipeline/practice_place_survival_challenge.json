@@ -7,7 +7,9 @@
             "[JumpBack]award_center_enter",
             "[JumpBack]back_main_screen_before_task"
         ],
-        "focus": "[color:DeepSkyBlue]进入生存挑战任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入生存挑战任务</font>"
+        }
     },
     "survival_challenge_in_center_enter": {
         "recognition": "TemplateMatch",
@@ -26,7 +28,9 @@
             "survival_challenge_ac_done",
             "[JumpBack]swipe_for_award_center_find"
         ],
-        "focus": "[color:DeepSkyBlue]检测是否已在奖励中心[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">检测是否已在奖励中心</font>"
+        }
     },
     "survival_challenge_ac_entry_undone": {
         "recognition": "TemplateMatch",
@@ -49,11 +53,29 @@
         ],
         "post_delay": 0,
         "next": [
-            "survival_challenge_above_kage",
-            "survival_challenge_yesterday_award",
+            "survival_challenge_in_survival_challenge",
             "survival_challenge_ac_entry_undone"
         ],
-        "focus": "[color:DeepSkyBlue]进入生存挑战[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入生存挑战</font>"
+        }
+    },
+    "survival_challenge_in_survival_challenge": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            451,
+            626,
+            108,
+            19
+        ],
+        "template": "Practice_place/survival_challenge_yesterday_award.png",
+        "pre_delay": 0,
+        "post_wait_freezes": 300,
+        "post_delay": 0,
+        "next": [
+            "survival_challenge_above_kage",
+            "survival_challenge_yesterday_award"
+        ]
     },
     "survival_challenge_above_kage": {
         "recognition": "TemplateMatch",
@@ -63,11 +85,15 @@
             385,
             227
         ],
-        "template": "Weekly_win/battle_tips.png",
+        "template": "SharedNode/tip.png",
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "survival_challenge_confirm_above_kage"
         ],
-        "focus": "[color:DeepSkyBlue]生存挑战超影服务触发[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">生存挑战超影服务触发</font>"
+        }
     },
     "survival_challenge_confirm_above_kage": {
         "recognition": "OCR",
@@ -80,7 +106,9 @@
         "expected": [
             "确定"
         ],
+        "pre_delay": 0,
         "action": "Click",
+        "post_delay": 300,
         "next": [
             "survival_challenge_without_confirm_above_kage",
             "survival_challenge_confirm_above_kage"
@@ -131,7 +159,9 @@
         "post_wait_freezes": 200,
         "post_delay": 0,
         "next": "survival_challenge_yesterday_award_1",
-        "focus": "[color:DeepSkyBlue]尝试领取昨日奖励[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">尝试领取昨日奖励</font>"
+        }
     },
     "survival_challenge_yesterday_award_1": {
         "recognition": "TemplateMatch",
@@ -165,8 +195,13 @@
         "pre_delay": 0,
         "post_wait_freezes": 200,
         "post_delay": 0,
-        "next": "start_survival_challenge_sweep",
-        "focus": "[color:DeepSkyBlue]生存挑战已重置[/color]"
+        "next": [
+            "survival_challenge_above_kage",
+            "start_survival_challenge_sweep"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">生存挑战已重置</font>"
+        }
     },
     "survival_challenge_reset_undone": {
         "recognition": "TemplateMatch",
@@ -190,7 +225,9 @@
         "next": [
             "confirm_survival_challenge_reset"
         ],
-        "focus": "[color:DeepSkyBlue]生存挑战未重置[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">生存挑战未重置</font>"
+        }
     },
     "confirm_survival_challenge_reset": {
         "recognition": "TemplateMatch",
@@ -209,7 +246,9 @@
         "next": [
             "survival_challenge_confirm_tp"
         ],
-        "focus": "[color:DeepSkyBlue]确认生存挑战重置[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认生存挑战重置</font>"
+        }
     },
     "survival_challenge_confirm_tp": {
         "recognition": "TemplateMatch",
@@ -227,7 +266,9 @@
         "next": [
             "survival_challenge_confirm_tp_1"
         ],
-        "focus": "[color:DeepSkyBlue]生存挑战传送[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">生存挑战传送</font>"
+        }
     },
     "survival_challenge_confirm_tp_1": {
         "recognition": "TemplateMatch",
@@ -242,7 +283,11 @@
         "action": "Click",
         "post_wait_freezes": 200,
         "post_delay": 0,
-        "next": "start_survival_challenge_sweep"
+        "next": [
+            "survival_challenge_above_kage",
+            "start_survival_challenge_sweep",
+            "survival_challenge_confirm_tp_1"
+        ]
     },
     "start_survival_challenge_sweep": {
         "max_hit": 10,
@@ -259,18 +304,19 @@
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": {
-            "threshold": 0.8,
             "time": 300,
             "target": [
                 520,
                 285,
                 261,
                 150
-            ]
+            ],
+            "threshold": 0.8
         },
         "post_delay": 0,
-        "timeout": 3000,
+        "timeout": 5000,
         "next": [
+            "survival_challenge_above_kage",
             "check_survival_challenge_done",
             "survival_challenge_ticket_used_up",
             "survival_challenge_sweep_ready",
@@ -280,7 +326,9 @@
         "on_error": [
             "retry_failed"
         ],
-        "focus": "[color:DeepSkyBlue]进入生存挑战扫荡任务[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入生存挑战扫荡任务</font>"
+        }
     },
     "check_survival_challenge_done": {
         "recognition": "OCR",
@@ -312,7 +360,9 @@
         "pre_delay": 0,
         "post_delay": 0,
         "next": "back_main_screen_and_stop",
-        "focus": "[color:DeepSkyBlue]扫荡券不足[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">扫荡券不足</font>"
+        }
     },
     "survival_challenge_sweep_ready": {
         "recognition": "OCR",
@@ -332,7 +382,8 @@
         "post_delay": 0,
         "timeout": 1500,
         "next": [
-            "survival_challenge_sweep_confirm"
+            "survival_challenge_sweep_confirm",
+            "survival_challenge_sweep_ticket_used_up"
         ],
         "on_error": [
             "survival_challenge_sweep_ready"
@@ -355,10 +406,13 @@
         "post_delay": 0,
         "next": [
             "survival_challenge_sweep_ticket_confirm",
+            "survival_challenge_sweep_ticket_used_up",
             "survival_challenge_sweep_confirm",
             "survival_challenge_ninja_select_confirm"
         ],
-        "focus": "[color:DeepSkyBlue]确认进行生存挑战[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认进行生存挑战</font>"
+        }
     },
     "survival_challenge_ninja_select_confirm": {
         "recognition": "TemplateMatch",
@@ -389,17 +443,18 @@
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": {
-            "threshold": 0.8,
             "time": 300,
             "target": [
                 520,
                 285,
                 261,
                 150
-            ]
+            ],
+            "threshold": 0.8
         },
         "post_delay": 0,
         "next": [
+            "survival_challenge_above_kage",
             "start_survival_challenge_sweep",
             "survival_challenge_close_ninja_select_confirm"
         ]
@@ -429,7 +484,9 @@
         "on_error": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]确认生存挑战挑战卷提示[/color]",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认生存挑战挑战卷提示</font>"
+        },
         "$doc": "这里设置了post_wait_freezes,所以timeout可以调的很短"
     },
     "survival_challenge_check_done": {
@@ -497,7 +554,9 @@
         "pre_delay": 0,
         "post_delay": 0,
         "next": "back_main_screen_and_stop",
-        "focus": "[color:DeepSkyBlue]生存挑战卷用完了[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">生存挑战卷用完了</font>"
+        }
     },
     "wait_for_survival_challenge_sweep_complete": {
         "recognition": "TemplateMatch",
@@ -511,6 +570,8 @@
         "next": [
             "back_main_screen_and_stop"
         ],
-        "focus": "[color:DeepSkyBlue]生存挑战扫荡完成[/color]"
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">生存挑战扫荡完成</font>"
+        }
     }
 }
