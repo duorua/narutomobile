@@ -1,0 +1,58 @@
+{
+    "task": [
+        {
+            "name": "媒体静音",
+            "entry": "shell_media_volume_mute",
+            "description": "测试中;安卓实机可能无效",
+            "group": [
+                "external"
+            ]
+        },
+        {
+            "name": "媒体调音",
+            "entry": "shell_media_volume_mute",
+            "description": "测试中;安卓实机可能无效",
+            "group": [
+                "external"
+            ],
+            "option": ["设置音量"]
+        },
+        {
+            "name": "游戏静音",
+            "entry": "shell_game_volume_deny",
+            "description": "测试中;需要有应用调音功能;模拟器和部分系统可能无效",
+            "group": [
+                "external"
+            ]
+        },
+        {
+            "name": "游戏恢复声音",
+            "entry": "shell_game_volume_allow",
+            "description": "测试中;需要有应用调音功能;模拟器和部分系统可能无效",
+            "group": [
+                "external"
+            ],
+            "option": ["设置音量"]
+        }
+    ],
+    "option": {
+        "设置音量": {
+            "type": "input",
+            "inputs": [
+                {
+                    "name": "音量",
+                    "label": "音量",
+                    "description": "范围0-100",
+                    "default": "10",
+                    "pipeline_type": "string",
+                    "verify": "^([1-9]|1[0-4])$"
+                }
+            ],
+            "pipeline_override": {
+                "shell_media_volume_mute": {
+                    "cmd": "cmd media_session volume --stream 3 --set {音量}"
+                }
+            }
+        }
+    }
+}

@@ -130,6 +130,7 @@
         "tasks/tip.json",
         "tasks/cleanupLogs.json",
         "tasks/replay.json",
+        "tasks/mediaVolume.json",
         "tasks/standaloneMiniGame.json",
         "tasks/ninjaGuide.json",
         "tasks/sharedOption.json"
