@@ -510,6 +510,7 @@
         "pre_delay": 0,
         "post_delay": 400,
         "next": [
+            "rebel_ninja_free_auto_fight",
             "rebel_ninja_high_enemy",
             "[JumpBack]rebel_ninja_find_enemy",
             "[JumpBack]rebel_ninja_find_back_enemy",
@@ -518,6 +519,31 @@
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">准备战斗</font>"
         }
+    },
+    "rebel_ninja_free_auto_fight": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            1182,
+            416,
+            56,
+            54
+        ],
+        "template": "Rebel_ninja/free_auto.png",
+        "threshold": 0.9,
+        "pre_delay": 0,
+        "action": "Click",
+        "target": [
+            1209,
+            382,
+            17,
+            14
+        ],
+        "post_delay": 400,
+        "next": [
+            "rebel_ninja_free_auto_fight",
+            "rebel_ninja_end",
+            "[JumpBack]wait_5_second"
+        ]
     },
     "rebel_ninja_not_find_enemy": {
         "recognition": "OCR",
