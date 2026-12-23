@@ -6,6 +6,7 @@
         "next": [
             "ninja_guide_returning_player",
             "ninja_guide_in_ninja_guide",
+            "sky_ground_battlefield_selection_wait",
             "sky_ground_battlefield_selection",
             "sky_ground_in_main",
             "[JumpBack]open_ninja_guide",
@@ -117,7 +118,8 @@
         "next": [
             "sky_ground_battlefield_selection",
             "[JumpBack]sky_ground_mode",
-            "group_mode_not_open"
+            "group_mode_not_open",
+            "sky_ground_battlefield_selection_wait"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入天地模式</font>"
@@ -853,10 +855,10 @@
     "sky_ground_in_main": {
         "recognition": "TemplateMatch",
         "roi": [
-            1014,
-            377,
-            265,
-            342
+            1096,
+            382,
+            183,
+            337
         ],
         "template": "Sky_ground/rule_book.png",
         "pre_delay": 0,
