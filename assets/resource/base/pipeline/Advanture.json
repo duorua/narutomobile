@@ -487,8 +487,25 @@
             "quit_advanture_battle_from_win",
             "advanture_win"
         ],
+        "on_error": ["advanture_win_in_level"],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">胜利啦</font>"
+        }
+    },
+    "advanture_win_in_level": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            975,
+            419,
+            305,
+            301
+        ],
+        "template": "Advanture/go_fight.png",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "advanture",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"tomato\">停在关卡界面,重启任务</font>"
         }
     },
     "advanture_new_function_unlock": {

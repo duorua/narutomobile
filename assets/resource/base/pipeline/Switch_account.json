@@ -62,8 +62,24 @@
         "post_delay": 0,
         "next": [
             "switch_account_already_in_target_area",
-            "switch_account_logout"
+            "switch_account_logout",
+            "switch_account_update"
         ]
+    },
+    "switch_account_update": {
+        "max_hit": 4,
+        "recognition": "OCR",
+        "roi": [
+            160,
+            219,
+            152,
+            49
+        ],
+        "expected": "功能",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 300,
+        "$doc": "更新的时候会去拓展下载界面"
     },
     "switch_account_already_in_target_area": {
         "recognition": "OCR",
@@ -314,7 +330,8 @@
         "post_delay": 500,
         "next": [
             "switch_account_switch_qq",
-            "switch_account_switch_social_media_account"
+            "switch_account_switch_social_media_account",
+            "switch_account_in_start_game"
         ]
     },
     "switch_account_switch_qq": {
@@ -340,10 +357,10 @@
     "switch_account_in_switch_qq": {
         "recognition": "OCR",
         "roi": [
-            982,
-            209,
-            297,
-            510
+            1165,
+            120,
+            114,
+            599
         ],
         "expected": [
             "添加账号"
@@ -372,17 +389,19 @@
         "next": [
             "switch_account_to_switch_area",
             "[JumpBack]agree_log_in",
-            "[JumpBack]agree_info"
+            "[JumpBack]agree_info",
+            "check_agreement",
+            "agree_agreement"
         ]
     },
     "swipe_for_switch_account_find_target_qq_account": {
         "max_hit": 7,
         "recognition": "OCR",
         "roi": [
-            982,
-            209,
-            297,
-            510
+            1165,
+            120,
+            114,
+            599
         ],
         "expected": [
             "添加账号"
@@ -406,10 +425,10 @@
     "switch_account_not_find_target_qq_account": {
         "recognition": "OCR",
         "roi": [
-            982,
-            209,
-            297,
-            510
+            1165,
+            120,
+            114,
+            599
         ],
         "expected": [
             "添加账号"

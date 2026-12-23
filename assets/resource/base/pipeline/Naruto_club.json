@@ -21,8 +21,7 @@
         ],
         "template": "Naruto_club/club_icon.png",
         "pre_delay": 0,
-        "action": "Swipe",
-        "duration": 50,
+        "action": "Click",
         "post_wait_freezes": 300,
         "post_delay": 0,
         "next": [
@@ -404,7 +403,7 @@
             "unknow_error"
         ],
         "focus": {
-            "Node.Action.Starting": "<font color=\"DarkGoldenRod\">没有评论的世界还有什么意义</font>"
+            "Node.Action.Starting": "<font color=\"DarkGoldenRod\">没有评论的话题还有什么意义</font>"
         }
     },
     "close_surf_post": {
@@ -496,7 +495,8 @@
         "post_delay": 0,
         "next": [
             "close_ninja_station",
-            "ninja_station"
+            "ninja_station",
+            "close_scroll"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入忍者站</font>"
@@ -560,7 +560,8 @@
             74
         ],
         "expected": [
-            "首页"
+            "首",
+            "页"
         ],
         "pre_delay": 0,
         "action": "Click",
@@ -1042,7 +1043,8 @@
             "[JumpBack]naruto_club_duplicate_claim",
             "[JumpBack]submit_lag",
             "[JumpBack]club_submit",
-            "check_club_all_submit"
+            "check_club_all_submit",
+            "[JumpBack]club_6_yuan_weekly_award"
         ],
         "on_error": [
             "unknow_error"
@@ -1066,7 +1068,7 @@
         }
     },
     "check_club_all_submit": {
-        "max_hit": 5,
+        "max_hit": 17,
         "recognition": "TemplateMatch",
         "template": "Naruto_club/mission_submit.png",
         "threshold": 0.8,
@@ -1081,7 +1083,8 @@
             "benefit_station",
             "club_third_award",
             "club_third_award_done",
-            "check_club_all_submit"
+            "check_club_all_submit",
+            "roger_naruto_club_sign"
         ],
         "on_error": [
             "club_second_award_done",
@@ -1093,6 +1096,34 @@
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">检测任务是否已经全部提交</font>"
         }
+    },
+    "club_6_yuan_weekly_award": {
+        "recognition": "ColorMatch",
+        "roi": [
+            839,
+            46,
+            434,
+            673
+        ],
+        "method": 4,
+        "lower": [
+            96,
+            183,
+            148
+        ],
+        "upper": [
+            96,
+            183,
+            148
+        ],
+        "connected": true,
+        "count": 500,
+        "order_by": "Vertical",
+        "pre_wait_freezes": 300,
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": 600,
+        "post_delay": 0
     },
     "club_submit": {
         "recognition": "ColorMatch",
@@ -1228,7 +1259,7 @@
             624
         ],
         "template": "Naruto_club/club_first_award_done.png",
-        "threshold": 0.8,
+        "threshold": 0.75,
         "pre_wait_freezes": 300,
         "pre_delay": 0,
         "post_wait_freezes": 300,
@@ -1248,7 +1279,7 @@
             624
         ],
         "template": "Naruto_club/first_award.png",
-        "threshold": 0.9,
+        "threshold": 0.8,
         "pre_wait_freezes": 300,
         "pre_delay": 0,
         "action": "Click",
@@ -1277,7 +1308,7 @@
             624
         ],
         "template": "Naruto_club/first_award.png",
-        "threshold": 0.9,
+        "threshold": 0.8,
         "pre_wait_freezes": 300,
         "pre_delay": 0,
         "action": "Click",
@@ -1367,7 +1398,8 @@
             "second_award_lock",
             "confirm_club_second_award",
             "club_second_award",
-            "club_second_award_done"
+            "club_second_award_done",
+            "roger_naruto_club_sign"
         ],
         "on_error": "award_kale",
         "focus": {
@@ -1429,7 +1461,7 @@
             527
         ],
         "template": "Naruto_club/club_second_award_done.png",
-        "threshold": 0.8,
+        "threshold": 0.75,
         "pre_delay": 0,
         "post_wait_freezes": 300,
         "post_delay": 0,
@@ -1474,7 +1506,8 @@
             "third_award_lock",
             "confirm_club_third_award",
             "club_third_award",
-            "club_third_award_done"
+            "club_third_award_done",
+            "roger_naruto_club_sign"
         ],
         "on_error": ["no_third_award"],
         "focus": {
@@ -1579,7 +1612,7 @@
             512
         ],
         "template": "Naruto_club/club_third_award_done.png",
-        "threshold": 0.8,
+        "threshold": 0.75,
         "pre_delay": 0,
         "post_wait_freezes": 300,
         "post_delay": 0,

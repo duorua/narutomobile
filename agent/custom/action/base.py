@@ -1,15 +1,16 @@
+import ctypes
 import json
 import sys
 from pathlib import Path
-from time import sleep
+from time import monotonic, sleep
 
 from maa.agent.agent_server import AgentServer, TaskDetail
 from maa.context import Context
 from maa.custom_action import CustomAction
 from maa.define import RectType
-from utils import debug_dir
 from utils.counter import counter
 from utils.logger import logger
+from utils.utils import get_maafw_log_dirs
 
 from ..utils import (
     check_resolution,
@@ -369,21 +370,25 @@ class CleanupAgentDebug(CustomAction):
             if count_val and str(count_val).isdigit():
                 keep_count = max(int(count_val), 1)
 
-        if not debug_dir.exists():
-            logger.info("[日志清理action] debug文件夹不存在,跳过")
+        log_dirs = [d for d in get_maafw_log_dirs() if d.exists()]
+        if not log_dirs:
+            logger.info("[日志清理action] 日志目录不存在,跳过")
             return CustomAction.RunResult(success=True)
 
-        try:
-            cutoff = cleanup_maafw_bak_logs(keep_count)
-            if cutoff is None:
-                logger.info("[日志清理action] 无法确定最旧日志,跳过日志/图片清理")
-                return CustomAction.RunResult(success=True)
-            clean_logs_in_dir(cutoff)
-            clean_images_in_dirs(cutoff)
-            return CustomAction.RunResult(success=True)
-        except Exception as e:
-            logger.error(f"[日志清理action] 执行异常: {e}")
-            return CustomAction.RunResult(success=False)
+        has_error = False
+        for target_dir in log_dirs:
+            try:
+                cutoff = cleanup_maafw_bak_logs(keep_count, target_debug_dir=target_dir)
+                if cutoff is None:
+                    logger.info(f"[日志清理action] 目录 {target_dir} 无法确定最旧日志,跳过日志/图片清理")
+                    continue
+                clean_logs_in_dir(cutoff, target_debug_dir=target_dir)
+                clean_images_in_dirs(cutoff, target_debug_dir=target_dir)
+            except Exception as e:
+                logger.error(f"[日志清理action] 清理目录 {target_dir} 执行异常: {e}")
+                has_error = True
+
+        return CustomAction.RunResult(success=not has_error)
 
 
 @AgentServer.custom_action("ShopSwipeBack")
@@ -472,6 +477,60 @@ class ClickWithConsent(CustomAction):
         return CustomAction.RunResult(success=True)
 
 
+def _mask_password_in_log_inplace(log_file: Path, psd: str) -> int:
+    """
+    分块扫描并在原位等长覆写日志中的密码字节，避免截断(O_TRUNC)主进程正在追加写入的活跃日志。
+    返回实际脱敏替换次数。
+    """
+    psd_bytes = psd.encode("utf-8")
+    psd_len = len(psd_bytes)
+    if psd_len == 0:
+        return 0
+
+    mask_bytes = b"*" * psd_len
+    chunk_size = 1024 * 1024
+    overlap = psd_len - 1
+    offsets: list[int] = []
+
+    with open(log_file, "rb") as f:
+        base_offset = 0
+        tail = b""
+        while True:
+            chunk = f.read(chunk_size)
+            if not chunk:
+                break
+            buf = tail + chunk
+            buf_start = base_offset - len(tail)
+            search_from = 0
+            while True:
+                idx = buf.find(psd_bytes, search_from)
+                if idx == -1:
+                    break
+                abs_offset = buf_start + idx
+                if not offsets or abs_offset >= offsets[-1] + psd_len:
+                    offsets.append(abs_offset)
+                    search_from = idx + psd_len
+                else:
+                    search_from = max(idx + 1, offsets[-1] + psd_len - buf_start)
+            base_offset += len(chunk)
+            tail = buf[-overlap:] if overlap > 0 and len(buf) >= overlap else (buf if overlap > 0 else b"")
+
+    if not offsets:
+        return 0
+
+    replaced = 0
+    with open(log_file, "r+b") as f:
+        for off in offsets:
+            f.seek(off)
+            if f.read(psd_len) == psd_bytes:
+                f.seek(off)
+                f.write(mask_bytes)
+                replaced += 1
+        f.flush()
+
+    return replaced
+
+
 @AgentServer.custom_action("SecondaryPasswordClear")
 class SecondaryPasswordClear(CustomAction):
     """
@@ -493,34 +552,223 @@ class SecondaryPasswordClear(CustomAction):
                 logger.error(f"SecondaryPasswordClear: 参数解析失败: {e}")
                 return CustomAction.RunResult(success=False)
 
-        if not psd:
-            logger.info("SecondaryPasswordClear: 未提供有效 psd, 跳过脱敏")
+        # 过滤空值、默认值 "0" 及过短字符串，避免误把日志中常见数字替换成 "*"
+        if len(psd) < 4:
+            logger.info("SecondaryPasswordClear: 未提供有效二级密码(长度不足4位或为默认值), 跳过脱敏")
             return CustomAction.RunResult(success=True)
 
-        log_file = debug_dir / "maafw.log"
-        if not log_file.exists():
-            logger.warning(f"SecondaryPasswordClear: 日志文件不存在: {log_file}")
+        log_files = [log_dir / "maafw.log" for log_dir in get_maafw_log_dirs()]
+        existing_files = [p for p in log_files if p.exists()]
+        if not existing_files:
+            logger.warning(f"SecondaryPasswordClear: 日志文件不存在: {', '.join(str(p) for p in log_files)}")
+            return CustomAction.RunResult(success=True)
+
+        total_replaced = 0
+        has_error = False
+        for log_file in existing_files:
+            try:
+                count = _mask_password_in_log_inplace(log_file, psd)
+                total_replaced += count
+                if count > 0:
+                    logger.info(f"SecondaryPasswordClear: 已完成脱敏 {log_file} (共替换 {count} 处)")
+            except OSError as e:
+                logger.error(f"SecondaryPasswordClear: 文件读写失败 ({log_file}): {e}")
+                has_error = True
+            except Exception as e:
+                logger.error(f"SecondaryPasswordClear 执行失败 ({log_file}): {e}")
+                has_error = True
+
+        if total_replaced == 0 and not has_error:
+            logger.info("SecondaryPasswordClear: 日志中未发现密码字符串, 无需脱敏")
+
+        return CustomAction.RunResult(success=not has_error)
+
+
+class _MumuIPC:
+    """MuMu IPC 封装，使用多指 finger_touch_down / finger_touch_up 接口。"""
+
+    def __init__(self, mumu_path: str, instance_index: int, package: bytes):
+        dll_path = Path(mumu_path) / "shell" / "sdk" / "external_renderer_ipc.dll"
+        if not dll_path.exists():
+            raise RuntimeError(f"DLL 不存在: {dll_path}")
+
+        self.lib = ctypes.CDLL(str(dll_path))
+
+        self.lib.nemu_connect.argtypes = [ctypes.c_wchar_p, ctypes.c_int]
+        self.lib.nemu_connect.restype = ctypes.c_int
+
+        self.lib.nemu_get_display_id.argtypes = [
+            ctypes.c_int,
+            ctypes.c_char_p,
+            ctypes.c_int,
+        ]
+        self.lib.nemu_get_display_id.restype = ctypes.c_int
+
+        # 多指接口 finger_touch_down / finger_touch_up
+        self.lib.nemu_input_event_finger_touch_down.argtypes = [
+            ctypes.c_int,  # handle
+            ctypes.c_int,  # display_id
+            ctypes.c_int,  # finger_id (1-based)
+            ctypes.c_int,  # x
+            ctypes.c_int,  # y
+        ]
+        self.lib.nemu_input_event_finger_touch_down.restype = ctypes.c_int
+
+        self.lib.nemu_input_event_finger_touch_up.argtypes = [
+            ctypes.c_int,  # handle
+            ctypes.c_int,  # display_id
+            ctypes.c_int,  # finger_id (1-based)
+        ]
+        self.lib.nemu_input_event_finger_touch_up.restype = ctypes.c_int
+
+        self.handle = self.lib.nemu_connect(mumu_path, instance_index)
+        if self.handle == 0:
+            raise RuntimeError(f"nemu_connect 失败: mumu_path={mumu_path}, instance_index={instance_index}")
+
+        self.display_id = self.lib.nemu_get_display_id(self.handle, package, 0)
+        if self.display_id < 0:
+            raise RuntimeError(f"nemu_get_display_id 失败: package={package!r}")
+
+    def down(self, finger_id: int, x: int, y: int) -> int:
+        return self.lib.nemu_input_event_finger_touch_down(self.handle, self.display_id, finger_id, x, y)
+
+    def up(self, finger_id: int) -> int:
+        return self.lib.nemu_input_event_finger_touch_up(self.handle, self.display_id, finger_id)
+
+    def release_all(self) -> None:
+        """抬起 finger_id 1-11,清理残留。"""
+        for fid in range(1, 11):
+            try:
+                self.up(fid)
+            except Exception:
+                pass
+
+
+# .mmor 坐标映射默认边界(这是测试时候的近似值,可能没那么准)
+_MMOR_A_TOP, _MMOR_A_BOTTOM = 0.55, 0.0
+_MMOR_B_LEFT, _MMOR_B_RIGHT = 0.0, 1.75
+
+
+def _mmor_convert(a: float, b: float, screen_w: int, screen_h: int) -> tuple[int, int]:
+    """press_rel:(a,b) → 像素坐标 (x,y)。"""
+    nx = (b - _MMOR_B_LEFT) / (_MMOR_B_RIGHT - _MMOR_B_LEFT) * screen_w
+    ny = (a - _MMOR_A_TOP) / (_MMOR_A_BOTTOM - _MMOR_A_TOP) * screen_h
+    return int(round(nx)), int(round(ny))
+
+
+def _build_timeline(actions: list, screen_w: int, screen_h: int):
+    """解析成 (time_ms, cid, kind, x, y) ;up 事件保留最后一次坐标。"""
+    tl: list[tuple[int, str, str, int, int]] = []
+    t = 0
+    active: dict[str, tuple[int, int]] = {}
+    for act in actions:
+        t += act.get("timing", 0)
+        if act.get("type") != "touch":
+            continue
+        cid = str(act.get("extra1", ""))
+        if not cid:
+            continue
+        data = act.get("data", "")
+        if data.startswith("press_rel:"):
+            a, b = map(float, data.split(":", 1)[1].strip("()").split(","))
+            x, y = _mmor_convert(a, b, screen_w, screen_h)
+            kind = "move" if cid in active else "down"
+            tl.append((t, cid, kind, x, y))
+            active[cid] = (x, y)
+        elif data == "release" and cid in active:
+            x, y = active[cid]  # 记录的最后位置
+            tl.append((t, cid, "up", x, y))
+            del active[cid]
+    tl.sort(key=lambda e: e[0])
+    return tl
+
+
+@AgentServer.custom_action("ReplayMMOR")
+class ReplayMMOR(CustomAction):
+    """
+    重放 .mmor 录制文件，通过 MuMu 多指 IPC 接口发送触控事件。
+
+    可选参数:
+        instance_index: int,默认 0
+        package: str,游戏包名,默认从 .mmor 的 info.package_name 读取
+    """
+
+    def run(self, context: Context, argv: CustomAction.RunArg) -> CustomAction.RunResult:
+        param = json.loads(argv.custom_action_param or "{}")
+        path = Path(param["path"])
+        speed = float(param.get("speed", 1.0))
+        adb_path = param.get("adb_path", "")
+        instance_index = int(param.get("instance_index", 0))
+        package_override = param.get("package")
+
+        if not path.exists():
+            logger.error(f"[ReplayMMOR] 文件不存在: {path}")
+            return CustomAction.RunResult(success=False)
+
+        if not adb_path:
+            logger.error("[ReplayMMOR] 缺少 adb_path 参数")
+            return CustomAction.RunResult(success=False)
+
+        mumu_path = Path(adb_path).parent.parent
+
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+
+        # 从 .mmor 的 info 读取分辨率和包名
+        info = data.get("info", {})
+        screen_w = int(info.get("resolution_x", 1600))
+        screen_h = int(info.get("resolution_y", 900))
+        package = (package_override or info.get("package_name") or "com.tencent.KiHan").encode()
+
+        timeline = _build_timeline(data.get("actions", []), screen_w, screen_h)
+        if not timeline:
+            logger.warning("[ReplayMMOR] 没有可重放的事件")
             return CustomAction.RunResult(success=True)
 
         try:
-            with open(log_file, encoding="utf-8", errors="ignore") as f:
-                content = f.read()
-
-            masked = "*" * len(psd)
-            new_content = content.replace(psd, masked)
-
-            if new_content == content:
-                logger.info("SecondaryPasswordClear: 日志中未发现密码字符串, 无需脱敏")
-                return CustomAction.RunResult(success=True)
-
-            with open(log_file, "w", encoding="utf-8") as f:
-                f.write(new_content)
-
-            logger.info(f"SecondaryPasswordClear: 已完成脱敏 (共替换 {content.count(psd)} 处)")
-            return CustomAction.RunResult(success=True)
-        except OSError as e:
-            logger.error(f"SecondaryPasswordClear: 文件读写失败: {e}")
-            return CustomAction.RunResult(success=False)
+            nemu = _MumuIPC(str(mumu_path), instance_index, package)
         except Exception as e:
-            logger.error(f"SecondaryPasswordClear 执行失败: {e}")
+            logger.error(f"[ReplayMMOR] IPC 初始化失败: {e}")
             return CustomAction.RunResult(success=False)
+
+        # cid → finger_id (1-based)
+        cid_to_fid: dict[str, int] = {}
+        next_fid = 1
+        for _, cid, kind, _, _ in timeline:
+            if kind == "down" and cid not in cid_to_fid:
+                if next_fid > 10:
+                    logger.warning(f"[ReplayMMOR] finger_id 超限，跳过 cid={cid}")
+                    continue
+                cid_to_fid[cid] = next_fid
+                next_fid += 1
+
+        logger.info(f"[ReplayMMOR] finger 映射: {cid_to_fid}")
+
+        # 重放前清理残留触点
+        nemu.release_all()
+        sleep(0.1)
+
+        t_start = monotonic()
+        try:
+            for t_ms, cid, kind, x, y in timeline:
+                if cid not in cid_to_fid:
+                    continue
+                fid = cid_to_fid[cid]
+
+                target = t_start + t_ms / 1000.0 / speed
+                now = monotonic()
+                if target > now:
+                    sleep(target - now)
+
+                if kind == "down":
+                    nemu.down(fid, x, y)
+                elif kind == "move":
+                    # NemuIPC 没有独立 move，用 down 刷新坐标
+                    nemu.down(fid, x, y)
+                elif kind == "up":
+                    nemu.up(fid)
+        finally:
+            nemu.release_all()
+
+        logger.info(f"[ReplayMMOR] 重放完成，共 {len(timeline)} 个事件")
+        return CustomAction.RunResult(success=True)

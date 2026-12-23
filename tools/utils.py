@@ -4,13 +4,13 @@ from urllib import request
 
 
 def get_maafw_version():
-    self_path = Path(__file__)
-    requirements_path = self_path.parent.parent / "requirements.txt"
+    requirements_path = Path(__file__).parent.parent / "requirements.txt"
 
-    with open(requirements_path) as f:
+    with open(requirements_path, encoding="utf-8") as f:
         for line in f:
-            if "maafw" in line:
-                return line.split("==")[1].strip()
+            line = line.strip()
+            if line.startswith("maafw=="):
+                return line.split("==", 1)[1].split(";")[0].strip()
 
     raise ValueError(f"MaaFramework not found in {requirements_path}")
 

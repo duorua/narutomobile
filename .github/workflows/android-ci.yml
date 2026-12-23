@@ -56,8 +56,8 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-          cache: gradle
-          cache-dependency-path: Android/MaaFwApp/gradle/wrapper/gradle-wrapper.properties
+
+      - uses: gradle/actions/setup-gradle@v6
 
       - uses: android-actions/setup-android@v4
         with:
@@ -101,13 +101,18 @@ jobs:
             --abi "${{ matrix.abi }}" \
             --requirements requirements.txt \
             --exclude ruff --exclude pillow --exclude opencv-python --exclude win32-setctime --exclude colorama --exclude jeepney \
+            --exclude pytest --exclude iniconfig --exclude pluggy --exclude pygments --exclude packaging \
+            --exclude pyright --exclude nodeenv \
             --require pillow==11.0.0 --extra-index-url https://chaquo.com/pypi-13.1/
 
       - name: Assemble debug APK
         working-directory: Android/MaaFwApp
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon :app:assembleDebug
+          ./gradlew --no-daemon \
+            -Dorg.gradle.internal.repository.max.tentatives=6 \
+            -Dorg.gradle.internal.repository.initial.backoff=1000 \
+            :app:assembleDebug
 
       - name: Rename debug APK
         working-directory: Android/MaaFwApp

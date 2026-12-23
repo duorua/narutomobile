@@ -8,8 +8,15 @@ YELLOW='\033[1;33m'
 RED='\033[0;31m'
 NC='\033[0m' # No Color
 
-VENV_DIR=".venv"
-REQ_FILE="requirements.txt"
+SCRIPT_PATH=$(readlink -f -- "${BASH_SOURCE[0]}")
+INSTALL_DIR=$(dirname -- "$SCRIPT_PATH")
+# Source checkouts keep this script in tools/, releases put it next to requirements.txt.
+if [[ ${INSTALL_DIR##*/} == tools && -f "$INSTALL_DIR/ci/install.py" &&
+      ! -f "$INSTALL_DIR/requirements.txt" && -f "$INSTALL_DIR/../requirements.txt" ]]; then
+    INSTALL_DIR=$(dirname -- "$INSTALL_DIR")
+fi
+VENV_DIR="$INSTALL_DIR/.venv"
+REQ_FILE="$INSTALL_DIR/requirements.txt"
 
 # Help function
 function show_help {

@@ -111,14 +111,28 @@
     },
     "joy_club_get_weekly_award": {
         "max_hit": 5,
-        "recognition": "TemplateMatch",
+        "recognition": "OCR",
         "roi": [
             1012,
             11,
             251,
             671
         ],
-        "template": "Joy_club/get.png",
+        "expected": "领取",
+        "replace": [
+            [
+                "已领取",
+                ""
+            ],
+            [
+                "p领取",
+                ""
+            ],
+            [
+                "P领取",
+                ""
+            ]
+        ],
         "threshold": 0.9,
         "pre_wait_freezes": 200,
         "pre_delay": 0,
@@ -150,15 +164,14 @@
         ]
     },
     "joy_club_weekly_award_done": {
-        "recognition": "TemplateMatch",
+        "recognition": "OCR",
         "roi": [
             1012,
             11,
             251,
             671
         ],
-        "template": "Joy_club/done.png",
-        "method": 10001,
+        "expected": "已领取",
         "threshold": 0.9,
         "pre_delay": 0,
         "post_delay": 0,

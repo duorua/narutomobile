@@ -156,15 +156,19 @@
         "expected": "同意",
         "pre_delay": 0,
         "action": "Click",
-        "post_delay": 700,
+        "post_delay": 500,
+        "timeout": 8000,
         "next": [
             "without_agree_log_in",
-            "empty_number",
+            "empty_number"
+        ],
+        "on_error": [
             "agree_log_in"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认登录</font>"
-        }
+        },
+        "$doc": "这个节点容易进入on_error是刻意设计,因为这里很容易因为卡顿点击预输入点到微信登录按钮"
     },
     "without_agree_log_in": {
         "recognition": "OCR",
@@ -219,7 +223,12 @@
         "next": [
             "confirm_refuse_info",
             "refuse_info",
-            "switch_account_in_start_game"
+            "before_game_loading",
+            "[JumpBack]before_game_loading_1",
+            "back_main_screen_and_stop",
+            "switch_account_in_start_game",
+            "check_agreement",
+            "agree_agreement"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认同意信息</font>"

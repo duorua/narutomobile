@@ -64,6 +64,10 @@
                     [
                         "涩",
                         "忍"
+                    ],
+                    [
+                        "招",
+                        "忍"
                     ]
                 ]
             }
@@ -152,6 +156,7 @@
             "ninja_book_share_back_to_natuto",
             "close_ninja_book_qq_share"
         ],
+        "on_error": "back_main_screen_and_stop",
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">qq分享</font>"
         }
@@ -189,6 +194,7 @@
             "ninja_book_share_back_to_natuto",
             "close_ninja_book_wechat_share"
         ],
+        "on_error": "back_main_screen_and_stop",
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">微信分享</font>"
         }
@@ -1246,7 +1252,10 @@
         "custom_recognition": "CheckIsAndroid",
         "next": [
             "ninja_book_mission_undone",
-            "ninja_book_mission_done"
+            "ninja_book_mission_done",
+            "[JumpBack]hit_to_enter_ninja_book",
+            "[JumpBack]hit_to_enter_ninja_book_x",
+            "[JumpBack]ninja_book_skip"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"darkorange\">安卓端man-MaaFwApp目前不尝试唤起qq</font>"
@@ -1463,7 +1472,10 @@
         ],
         "timeout": 8000,
         "next": [
-            "confirm_ninja_book_award"
+            "confirm_ninja_book_award",
+            "get_ninja_book_award",
+            "get_ninja_book_free_award",
+            "ninja_book_award_done"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取忍法帖免费奖励</font>"
@@ -1492,10 +1504,23 @@
             "Ninja_book/exchange_token_waiting.png"
         ],
         "threshold": 0.85,
+        "pre_delay": 0,
         "action": "Click",
+        "post_wait_freezes": {
+            "time": 400,
+            "target": [
+                417,
+                527,
+                432,
+                39
+            ]
+        },
         "timeout": 8000,
         "next": [
-            "confirm_ninja_book_award"
+            "confirm_ninja_book_award",
+            "get_ninja_book_award",
+            "get_ninja_book_free_award",
+            "ninja_book_award_done"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取忍法帖奖励</font>"

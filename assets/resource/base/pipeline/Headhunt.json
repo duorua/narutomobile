@@ -82,16 +82,18 @@
             "Headhunt/free_headhunt.png",
             "Headhunt/free_headhunt_1.png"
         ],
-        "threshold": 0.9,
+        "threshold": 0.85,
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 500,
         "post_delay": 0,
         "next": [
+            "headhunt_recruit_count_change",
             "confirm_free_headhunt",
             "free_headhunt_fake",
             "free_headhunt_waiting",
-            "[JumpBack]headhunt_whole_ninja"
+            "[JumpBack]headhunt_whole_ninja",
+            "[JumpBack]headhunt_skip_anime"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">有免费高级招募</font>"
@@ -277,13 +279,45 @@
         "post_wait_freezes": 500,
         "post_delay": 0,
         "next": [
+            "headhunt_recruit_count_change",
             "confirm_headhunt_recruit",
             "headhunt_recruit",
-            "[JumpBack]headhunt_whole_ninja"
+            "[JumpBack]headhunt_whole_ninja",
+            "[JumpBack]headhunt_skip_anime"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进行免费普通招募</font>"
         }
+    },
+    "headhunt_recruit_count_change": {
+        "recognition": "OCR",
+        "roi": [
+            353,
+            352,
+            614,
+            368
+        ],
+        "expected": [
+            "有变化",
+            "重新点击"
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "headhunt"
+    },
+    "headhunt_skip_anime": {
+        "recognition": "OCR",
+        "roi": [
+            402,
+            612,
+            453,
+            88
+        ],
+        "expected": "跳过动画",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": 500,
+        "post_delay": 0
     },
     "confirm_headhunt_recruit": {
         "recognition": "OCR",

@@ -21,5 +21,15 @@
         "pre_delay": 0,
         "post_delay": 0,
         "$doc": "教学任务"
+    },
+    "replay_mmor": {
+        "action": "Custom",
+        "custom_action": "ReplayMMOR",
+        "custom_action_param": {
+            "path": "",
+            "speed": 1.0,
+            "adb_path": "",
+            "address": ""
+        }
     }
 }

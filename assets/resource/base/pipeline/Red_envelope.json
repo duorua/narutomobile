@@ -1,5 +1,7 @@
 {
     "red_envelope": {
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "red_envelope_in_fire_work",
             "red_envelope_to_activity",
@@ -7,7 +9,7 @@
             "[JumpBack]back_main_screen"
         ],
         "focus": {
-            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入抢红包任务</font>"
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入冬日烟花任务</font>"
         }
     },
     "red_envelope_to_activity": {
@@ -20,6 +22,7 @@
         ],
         "template": "Activity/headhunt.png",
         "threshold": 0.9,
+        "pre_delay": 0,
         "action": "Click",
         "target": [
             1196,
@@ -28,6 +31,7 @@
             45
         ],
         "post_wait_freezes": 900,
+        "post_delay": 0,
         "next": [
             "red_envelope_check_in_activity",
             "red_envelope_to_activity"
@@ -48,6 +52,8 @@
             "一乐",
             "外卖"
         ],
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "swipes_for_red_envelope"
         ],
@@ -146,6 +152,8 @@
         "expected": [
             "烟花"
         ],
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
             "red_envelope_clicker_1"
         ],
@@ -154,6 +162,7 @@
         }
     },
     "red_envelope_clicker_1": {
+        "pre_delay": 0,
         "action": "Click",
         "target": [
             627,
@@ -161,14 +170,16 @@
             76,
             64
         ],
+        "post_delay": 100,
         "next": [
             "red_envelope_clicker_2"
         ],
         "focus": {
-            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">抢红包连点器</font>"
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">冬日烟花连点器</font>"
         }
     },
     "red_envelope_clicker_2": {
+        "pre_delay": 0,
         "action": "Click",
         "target": [
             980,
@@ -176,6 +187,7 @@
             56,
             64
         ],
+        "post_delay": 100,
         "next": [
             "red_envelope_clicker_1"
         ]
@@ -183,16 +195,21 @@
     "get_red_envelope": {
         "recognition": "TemplateMatch",
         "roi": [
-            138,
-            179,
-            1044,
-            382
+            118,
+            157,
+            214,
+            200
         ],
         "template": "Red_envelope/christmas_stocking.png",
+        "pre_delay": 0,
         "action": "Click",
+        "post_delay": 500,
         "next": [
-            "without_red_envelope",
-            "[JumpBack]get_red_envelope"
+            "red_envelope_celebreate",
+            "red_envelope_bless",
+            "check_main_screen",
+            "[JumpBack]check_has_x",
+            "get_red_envelope"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">领取红包雨</font>"
@@ -208,8 +225,65 @@
         ],
         "template": "Red_envelope/christmas_stocking.png",
         "inverse": true,
+        "pre_delay": 0,
+        "post_delay": 0,
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">离开红包雨</font>"
         }
+    },
+    "red_envelope_celebreate": {
+        "recognition": "OCR",
+        "roi": [
+            464,
+            98,
+            360,
+            138
+        ],
+        "expected": [
+            "恭喜你",
+            "你获得"
+        ],
+        "pre_delay": 0,
+        "action": "Click",
+        "target": [
+            800,
+            683,
+            29,
+            22
+        ],
+        "post_delay": 0
+    },
+    "red_envelope_bless": {
+        "recognition": "OCR",
+        "roi": [
+            29,
+            580,
+            1241,
+            49
+        ],
+        "expected": "送上",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 300,
+        "next": [
+            "red_envelope_post_bless",
+            "red_envelope_bless"
+        ]
+    },
+    "red_envelope_post_bless": {
+        "recognition": "OCR",
+        "roi": [
+            79,
+            207,
+            1132,
+            113
+        ],
+        "expected": [
+            "的祝福",
+            "领到"
+        ],
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 300
     }
 }

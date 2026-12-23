@@ -275,10 +275,22 @@
         ],
         "pre_delay": 0,
         "action": "Click",
-        "post_delay": 300,
+        "post_wait_freezes": {
+            "time": 400,
+            "target": [
+                160,
+                63,
+                973,
+                607
+            ]
+        },
         "next": [
             "more_gameplay_in_mission_book",
-            "more_gameplay_check_point"
+            "more_gameplay_check_point",
+            "more_gameplay_trace_vanish_in_match",
+            "more_gameplay_in_trace_vanish",
+            "more_gameplay_trace_vanish_confirm_fight",
+            "more_gameplay_trace_vanish_choose_ninja"
         ]
     },
     "more_gameplay_in_mission_book": {
@@ -534,10 +546,17 @@
         "action": "Click",
         "post_delay": 200,
         "next": [
+            "[JumpBack]battle_tips",
             "[JumpBack]more_gameplay_trace_vanish_choose_ninja",
             "more_gameplay_trace_vanish_without_confirm_selcet_ninja",
-            "[JumpBack]more_gameplay_trace_vanish_confirm_selcet_ninja",
-            "more_gameplay_in_trace_vanish"
+            "more_gameplay_trace_vanish_confirm_selcet_ninja",
+            "more_gameplay_in_trace_vanish",
+            "more_gameplay_trace_vanish_check_fight",
+            "[JumpBack]more_gameplay_trace_vanish_waiting_fight",
+            "[JumpBack]more_gameplay_go_fight",
+            "[JumpBack]more_gameplay_trace_vanish_loading",
+            "more_gameplay_trace_vanish_confirm_fight",
+            "more_gameplay_match_win"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">绝迹战场确定选忍者</font>"
@@ -556,6 +575,7 @@
         "post_delay": 0,
         "timeout": 40000,
         "next": [
+            "[JumpBack]battle_tips",
             "more_gameplay_trace_vanish_check_fight",
             "[JumpBack]more_gameplay_trace_vanish_waiting_fight",
             "[JumpBack]more_gameplay_trace_vanish_choose_ninja",
@@ -608,6 +628,7 @@
         "next": [
             "more_gameplay_trace_vanish_check_no_fight",
             "more_gameplay_click_All_skill",
+            "[JumpBack]battle_tips",
             "more_gameplay_go_fight"
         ],
         "focus": {
@@ -645,6 +666,8 @@
             345
         ],
         "template": "More_gameplay/attack.png",
+        "method": 10001,
+        "threshold": 0.9,
         "pre_delay": 0,
         "action": "MultiSwipe",
         "swipes": [
@@ -749,6 +772,7 @@
         "next": [
             "more_gameplay_trace_vanish_check_no_fight",
             "more_gameplay_click_All_skill",
+            "[JumpBack]battle_tips",
             "more_gameplay_go_fight"
         ]
     },

@@ -184,13 +184,14 @@
     "rebel_ninja_summon_member": {
         "recognition": "OCR",
         "roi": [
-            627,
-            406,
-            150,
-            51
+            572,
+            328,
+            283,
+            155
         ],
         "expected": [
-            "召唤成员"
+            "召唤成员",
+            "即将开始"
         ],
         "pre_delay": 0,
         "post_delay": 300,
@@ -882,7 +883,8 @@
             65
         ],
         "expected": [
-            "点击"
+            "点击",
+            "屏幕继续游戏"
         ],
         "action": "Click",
         "post_delay": 300,
@@ -903,7 +905,8 @@
             135
         ],
         "expected": [
-            "点击"
+            "点击",
+            "屏幕继续游戏"
         ],
         "inverse": true,
         "post_delay": 300,

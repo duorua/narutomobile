@@ -263,16 +263,14 @@
     "first_group_award_done": {
         "recognition": "OCR",
         "roi": [
-            592,
-            216,
-            167,
-            266
+            593,
+            330,
+            234,
+            89
         ],
         "expected": [
             "奖励",
-            "功勋",
-            "轮回石",
-            "勾玉"
+            "轮回石"
         ],
         "pre_delay": 0,
         "action": "Click",
@@ -285,16 +283,14 @@
     "first_group_award_done_close_detail": {
         "recognition": "OCR",
         "roi": [
-            592,
-            216,
-            167,
-            266
+            593,
+            330,
+            234,
+            89
         ],
         "expected": [
             "奖励",
-            "功勋",
-            "轮回石",
-            "勾玉"
+            "轮回石"
         ],
         "inverse": true,
         "pre_delay": 0,
@@ -464,21 +460,22 @@
     "third_group_award_done": {
         "recognition": "OCR",
         "roi": [
-            592,
-            216,
-            167,
-            266
+            593,
+            330,
+            234,
+            89
         ],
         "expected": [
             "奖励",
-            "功勋",
-            "轮回石",
-            "勾玉"
+            "轮回石"
         ],
         "pre_delay": 0,
         "action": "Click",
         "post_delay": 300,
-        "next": "third_group_award_done_close_detail",
+        "next": [
+            "third_group_award_done_close_detail",
+            "third_group_award_done"
+        ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">25人签到奖励已领取</font>"
         }
@@ -486,16 +483,14 @@
     "third_group_award_done_close_detail": {
         "recognition": "OCR",
         "roi": [
-            592,
-            216,
-            167,
-            266
+            593,
+            330,
+            234,
+            89
         ],
         "expected": [
             "奖励",
-            "功勋",
-            "轮回石",
-            "勾玉"
+            "轮回石"
         ],
         "inverse": true,
         "pre_delay": 0,
@@ -567,6 +562,12 @@
     },
     "pursuit_dawn_organization_award": {
         "recognition": "TemplateMatch",
+        "roi": [
+            390,
+            567,
+            696,
+            152
+        ],
         "template": "Group/dawn_organization_award_check.png",
         "pre_delay": 0,
         "post_delay": 400,
@@ -618,14 +619,29 @@
         },
         "post_delay": 0,
         "next": [
-            "one_key_get_pursuit_dawn_organization_award",
-            "[JumpBack]get_pursuit_dawn_organization_award",
-            "check_no_pursuit_dawn_organization_award",
+            "pursuit_dawn_organization_in_award",
             "pursuit_dawn_organization_award_undone"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">追击晓组织奖励未领取</font>"
         }
+    },
+    "pursuit_dawn_organization_in_award": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            160,
+            201,
+            150,
+            103
+        ],
+        "template": "Group/check_in_dawn_organization_award.png",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "one_key_get_pursuit_dawn_organization_award",
+            "[JumpBack]get_pursuit_dawn_organization_award",
+            "check_no_pursuit_dawn_organization_award"
+        ]
     },
     "one_key_get_pursuit_dawn_organization_award": {
         "recognition": "TemplateMatch",

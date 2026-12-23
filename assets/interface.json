@@ -10,9 +10,11 @@
         "resource/announcement/1.简介.md",
         "resource/announcement/2.用户协议.md",
         "resource/announcement/3.决斗场推荐忍者.md",
-        "resource/announcement/4.加入我们.md"
+        "resource/announcement/4.加入我们.md",
+        "docs/guide/issue.md",
+        "resource/Changelog.md"
     ],
-    "description": "本软件开源免费,受AGPL v3协议保护。",
+    "description": "本软件开源免费,受AGPL v3协议保护.",
     "controller": [
         {
             "name": "连接模拟器",
@@ -89,6 +91,8 @@
         "tasks/teamDash.json",
         "tasks/headhunt.json",
         "tasks/activity.json",
+        "tasks/gangshouChallenge.json",
+        "tasks/ninjaBiography.json",
         "tasks/useEnergy.json",
         "tasks/richRoom.json",
         "tasks/ninjaBook.json",
@@ -112,16 +116,20 @@
         "tasks/moreGameplay.json",
         "tasks/rebelNinja.json",
         "tasks/joyClub.json",
+        "tasks/vipWeeklyGift.json",
         "tasks/advanture.json",
         "tasks/eliteInstance.json",
         "tasks/asuraInstance.json",
         "tasks/miniGame.json",
+        "tasks/bettingCoin.json",
+        "tasks/eventWatch.json",
         "tasks/blackMarketMerchant.json",
         "tasks/huanZhi.json",
         "tasks/globalCommunityBan.json",
         "tasks/Debug.json",
         "tasks/tip.json",
         "tasks/cleanupLogs.json",
+        "tasks/replay.json",
         "tasks/standaloneMiniGame.json",
         "tasks/ninjaGuide.json",
         "tasks/sharedOption.json"
