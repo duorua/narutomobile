@@ -44,7 +44,6 @@
             ],
             "default_case": "开"
         },
-
         "忍界指引寻找组织": {
             "type": "select",
             "description": "这个选项不需要选择,开启从奖励中心进入之后会改变进入方式",
@@ -276,6 +275,8 @@
                         },
                         "ninja_guide_to_funtion_entry": {
                             "next": [
+                                "secret_realm_ticket_insufficient",
+                                "secret_realm_sweep_lobby",
                                 "secret_realm_create_room",
                                 "ninja_guide_to_funtion_entry"
                             ]
@@ -302,6 +303,8 @@
                         },
                         "ninja_guide_returning_player_to_funtion_entry": {
                             "next": [
+                                "secret_realm_ticket_insufficient",
+                                "secret_realm_sweep_lobby",
                                 "secret_realm_create_room",
                                 "ninja_guide_returning_player_to_funtion_entry"
                             ]

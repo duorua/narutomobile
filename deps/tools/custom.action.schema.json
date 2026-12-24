@@ -17,7 +17,8 @@
                 "ClickWithConsent",
                 "SecondaryPasswordClear",
                 "ReplayMMOR",
-                "EventWatchRewardLoop"
+                "EventWatchRewardLoop",
+                "SecretRealmSweep"
             ]
         },
         "custom_action_param": {
@@ -63,6 +64,9 @@
                 },
                 {
                     "$ref": "#/$defs/EventWatchRewardLoopParam"
+                },
+                {
+                    "$ref": "#/$defs/SecretRealmSweepParam"
                 }
             ]
         }
@@ -236,6 +240,11 @@
                     "description": "最大循环轮数,默认值为4"
                 }
             }
+        },
+        "SecretRealmSweepParam": {
+            "type": "object",
+            "description": "秘境扫荡：按剩余次数和总任务目标自动执行",
+            "properties": {}
         }
     }
 }
