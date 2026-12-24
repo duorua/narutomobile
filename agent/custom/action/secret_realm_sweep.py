@@ -4,86 +4,21 @@ import time
 from maa.agent.agent_server import AgentServer
 from maa.context import Context
 from maa.custom_action import CustomAction
-from maa.custom_recognition import CustomRecognition
-from maa.define import Rect
 from utils.counter import counter
 from utils.logger import logger
-from utils.secret_realm_sweep import decrement_confirmed, parse_sweep_count, sweep_allowed
+from utils.secret_realm_sweep import (
+    _action_is_custom,
+    _capture,
+    _read_lobby,
+    _recognize,
+    _remaining_target,
+    _run_matched_action,
+    _sweep_key,
+    decrement_confirmed,
+    sweep_allowed,
+)
 
 from ..utils import click
-
-
-def _capture(context):
-    return context.tasker.controller.post_screencap().wait().get()
-
-
-def _recognize(context, node, image):
-    if image is None:
-        return None
-    result = context.run_recognition(node, image)
-    return result if result is not None and result.hit else None
-
-
-def _remaining_target(context, image):
-    """Use the existing per-task target, including the user's pipeline override."""
-    return _recognize(context, "secret_realm_check_overflow", image) is not None
-
-
-def _sweep_key(task_id):
-    return ("secret_realm_sweep", task_id)
-
-
-def _read_lobby(context, image):
-    if not _recognize(context, "secret_realm_sweep_lobby_marker", image):
-        return None
-    count = _recognize(context, "secret_realm_sweep_count", image)
-    if count is None or count.best_result is None:
-        return None
-    return parse_sweep_count(getattr(count.best_result, "text", None))
-
-
-def _action_is_custom(context, node):
-    data = context.get_node_data(node) or {}
-    if not data.get("enabled", True):
-        return False
-    action = data.get("action")
-    if isinstance(action, dict):
-        return action.get("type") == "Custom"
-    return action == "Custom"
-
-
-def _run_matched_action(context, node, recognition):
-    if _action_is_custom(context, node):
-        # run_action supplies reco_id=0, so the framework rejects CustomAction
-        # before its Python run method. Re-recognize in a one-node task and
-        # prevent the normal reward pipeline from running its successors.
-        result = context.run_task(node, {node: {"next": [], "on_error": [], "timeout": 1000}})
-        return result is not None and result.status.succeeded
-    result = context.run_action(node, recognition.box or (0, 0, 0, 0))
-    return result is not None and result.success
-
-
-@AgentServer.custom_recognition("SecretRealmSweepReturnNeeded")
-class SecretRealmSweepReturnNeeded(CustomRecognition):
-    """Only reopen the lobby when the normal task still needs sweep attempts."""
-
-    def analyze(self, context: Context, argv: CustomRecognition.AnalyzeArg) -> CustomRecognition.AnalyzeResult:
-        hit = argv.task_detail.entry == "secret_realm" and _remaining_target(context, argv.image)
-        return CustomRecognition.AnalyzeResult(box=Rect(0, 0, 1, 1) if hit else None, detail={})
-
-
-@AgentServer.custom_recognition("SecretRealmSweepRoomCanReturn")
-class SecretRealmSweepRoomCanReturn(CustomRecognition):
-    """A visible solo-room control, never a return button behind a dialog."""
-
-    def analyze(self, context: Context, argv: CustomRecognition.AnalyzeArg) -> CustomRecognition.AnalyzeResult:
-        image = argv.image
-        hit = (
-            _recognize(context, "secret_realm_sweep_room_header", image) is not None
-            and _recognize(context, "secret_realm_fight", image) is not None
-            and _recognize(context, "secret_realm_sweep_confirm_leave", image) is None
-        )
-        return CustomRecognition.AnalyzeResult(box=Rect(33, 640, 142, 59) if hit else None, detail={})
 
 
 @AgentServer.custom_action("SecretRealmSweep")
@@ -132,7 +67,7 @@ class SecretRealmSweep(CustomAction):
                 logger.info("现在还不能扫荡，先打一次秘境")
                 break
             if outcome != "success":
-                logger.error("没能确认扫荡结果，先停一下，避免浪费次数")
+                logger.error("无法确认扫荡结果,可能账号上有秘境扫荡卷")
                 return CustomAction.RunResult(success=False)
             counter.increment(_sweep_key(task_id))
             counter.increment(task_id)
