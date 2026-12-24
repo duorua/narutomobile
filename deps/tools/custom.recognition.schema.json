@@ -23,7 +23,9 @@
                 "SwitchAccountFindTargetArea",
                 "CheckIsAndroid",
                 "NodeRecognitionResultRegister",
-                "UseEnergyCheckGear"
+                "UseEnergyCheckGear",
+                "SecretRealmSweepReturnNeeded",
+                "SecretRealmSweepRoomCanReturn"
             ]
         },
         "custom_recognition_param": {
@@ -87,6 +89,12 @@
                 },
                 {
                     "$ref": "#/$defs/UseEnergyCheckGear"
+                },
+                {
+                    "$ref": "#/$defs/SecretRealmSweepReturnNeededParam"
+                },
+                {
+                    "$ref": "#/$defs/SecretRealmSweepRoomCanReturnParam"
                 }
             ]
         }
@@ -264,6 +272,16 @@
             "type": "object",
             "description": "刷体力(做装备)检查是否进入对应装备的制作界面",
             "markdownDescription": "如果当前识别和寄存器的结果有双向字串返回通过",
+            "properties": {}
+        },
+        "SecretRealmSweepReturnNeededParam": {
+            "type": "object",
+            "description": "秘境扫荡：按剩余次数和总任务目标自动执行",
+            "properties": {}
+        },
+        "SecretRealmSweepRoomCanReturnParam": {
+            "type": "object",
+            "description": "识别可退出的秘境房间，并避免点击已弹出的退队确认框后面的返回按钮",
             "properties": {}
         }
     }
