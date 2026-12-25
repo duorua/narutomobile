@@ -3,9 +3,12 @@
         {
             "name": "限时点券签到爽",
             "entry": "limited_time_point",
-            "description": "测试中,目前只有阶段1",
+            "description": "只会领取限时点卷;不使用限时点卷和普通补签卡",
             "group": [
                 "event"
+            ],
+            "option": [
+                "现时点卷超影补签"
             ]
         },
         {
