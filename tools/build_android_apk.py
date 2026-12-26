@@ -12,7 +12,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 APP_DIR = REPO / "Android" / "MaaFwApp"
-MAAFW_TAG = "v5.15.0"
+MAAFW_TAG = "v6.0.0"
+AGENT_CORE_TAG = "3.13.15-maafw6.0.0"
 ABIS = ("arm64-v8a", "x86_64")
 
 
@@ -119,6 +120,8 @@ def prepare_inputs(variant: str, abis: Sequence[str], skip_setup: bool) -> None:
         str(APP_DIR / "scripts" / "build_agent_bundle.py"),
         "--out",
         str(REPO / "Android" / "agent-dist"),
+        "--core-tag",
+        AGENT_CORE_TAG,
         "--requirements",
         str(REPO / "requirements.txt"),
         "--exclude",
