@@ -260,7 +260,7 @@ def get_flip_ticket_count(context: Context, image: ndarray, roi: list[int], text
     # 数字转换（异常捕获）
     try:
         ticket_count = int(num_match.group())
-        logger.info(f"[get_flip_ticket_count] ROI{roi} 解析到数量:{ticket_count}")
+        logger.debug(f"[get_flip_ticket_count] ROI{roi} 解析到数量:{ticket_count}")
         return ticket_count
     except ValueError:
         logger.warning(f"[get_flip_ticket_count] ROI{roi} 数字转换失败，提取字符串：{num_match.group()}")
