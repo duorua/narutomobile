@@ -147,8 +147,8 @@
         "post_delay": 0,
         "timeout": 10000,
         "next": [
-            "winner_decided",
-            "click_All_skill",
+            "[JumpBack]winner_decided",
+            "[JumpBack]arena_fight",
             "battle_tips",
             "[JumpBack]go_to_war",
             "battle_end",
