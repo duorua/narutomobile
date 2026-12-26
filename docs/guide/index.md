@@ -4,7 +4,7 @@ MaaAutoNaruto 是一款基于[MaaFramework](https://maafw.xyz)开发的`火影�
 
 ## 快速开始
 
-请查看[使用说明](./manual.md)。
+请查看[使用说明](./manual.md)和[普通单人决斗开战检查](./guarded-gameplay.md)。
 
 > [!TIP]
 > 日常配置、模拟器注意事项、安卓实机限制请阅读[使用说明](./manual.md)，自定义键位请参考[常见问题](./faq#自定义键位)。如果遇到问题，请再仔细阅读[常见问题解决方案](./faq)。
