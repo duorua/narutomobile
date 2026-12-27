@@ -124,6 +124,42 @@ def test_target_box_must_be_next_to_the_full_label():
     assert screen.checkbox(image, [row]) is None
 
 
+@pytest.mark.parametrize("merged", ["战备决斗任务", "战备决斗任务战报"])
+def test_solo_lobby_with_merged_bottom_labels(duel, merged):
+    context, argv, ready, _ = duel
+    argv.image = np.zeros((720, 1280, 3), dtype=np.uint8)
+    argv.image[150:300, 70:108, 2] = 180
+    full = [
+        SimpleNamespace(text="单人模式", box=(26, 135, 58, 176), score=0.96),
+        SimpleNamespace(text=merged, box=(630, 661, 231, 44), score=0.99),
+    ]
+    prep = SimpleNamespace(text="战备", box=(627, 662, 105, 44), score=0.99)
+    mission = SimpleNamespace(text="决斗任务", box=(745, 665, 115, 39), score=0.99)
+    regions = {(0, 0, 1280, 720): full, (613, 659, 126, 55): [prep], (744, 657, 132, 62): [mission]}
+
+    def recognize(name, image, override=None):
+        assert image is argv.image
+        if name == "solo_duel_icon":
+            return SimpleNamespace(hit=True, box=(1122, 563, 90, 90), best_result=SimpleNamespace(score=0.99))
+        if name == "loading_page":
+            return SimpleNamespace(hit=False)
+        rows = regions[tuple(override["custom_ocr"]["roi"])]
+        return SimpleNamespace(hit=bool(rows), all_results=rows)
+
+    context.run_recognition = recognize
+    screen = guard.Screen(BASE)
+    assert screen.locate(context, argv.image, "战备") == (679, 684)
+    assert ready.analyze(context, argv) == (*WAR, 1, 1)
+    full.append(SimpleNamespace(text="匹配中"))
+    assert ready.analyze(context, argv) is None
+    full.pop()
+    mission.score = 0.7
+    assert ready.analyze(context, argv) is None
+    mission.score = 0.99
+    regions[(613, 659, 126, 55)].clear()
+    assert screen.locate(context, argv.image, "战备") is None
+
+
 def test_matching_and_loading_interrupt_same_round_retry(duel, monkeypatch):
     context, argv, ready, action = duel
     argv.image = np.zeros((720, 1280, 3), dtype=np.uint8)

@@ -91,30 +91,31 @@ class Screen:
             loading = context.run_recognition("loading_page", image)
             if loading is None or loading.hit is not False:
                 return None
-        detail = context.run_recognition(
-            "custom_ocr",
-            image,
-            {
-                "custom_ocr": {"roi": [0, 0, 1280, 720], "expected": [".+"], "replace": []},
-            },
-        )
-        if not detail or not detail.hit:
+
+        def ocr(roi):
+            detail = context.run_recognition(
+                "custom_ocr", image, {"custom_ocr": {"roi": roi, "expected": [".+"], "replace": []}}
+            )
+            return detail.all_results if detail and detail.hit else []
+
+        rows = ocr([0, 0, 1280, 720])
+        if not rows:
             return None
-        rows = detail.all_results
         if any(word in row.text for row in rows for word in ("是否", "购买", "确认", "取消", "接受", "拒绝", "邀请")):
             return None
         if stage in ("战备", "开战"):
             if any(word in row.text for row in rows for word in ("匹配", "寻找", "对手", "排队", "时间", "战斗力一致")):
                 return None
             # 单人和双人标签同时存在，红色选中背景才说明当前为单人。
-            prep = label(rows, "战备", (610, 646, 745, 716))
-            if (
-                prep
-                and label(rows, "单人模式", (0, 90, 110, 360))
+            if not (
+                label(rows, "单人模式", (0, 90, 110, 360))
                 and red_tab(image[150:300, 70:108])
                 and not red_tab(image[420:560, 70:108])
-                and label(rows, "决斗任务", (730, 640, 890, 720))
             ):
+                return None
+            # 全屏 OCR 可能把战备、决斗任务和战报合成一行。按本帧的独立按钮定位，避免点击合并框中心。
+            prep = label(ocr([613, 659, 126, 55]), "战备", (610, 646, 745, 716))
+            if prep and label(ocr([744, 657, 132, 62]), "决斗任务", (730, 640, 890, 720)):
                 return center(prep) if stage == "战备" else (wx, wy)
         if stage in ("更多设置", "检查开关"):
             # 公告可能遮挡页标题，以左栏同屏的三个独立标签核对战备大厅。
