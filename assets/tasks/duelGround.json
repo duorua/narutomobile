@@ -466,6 +466,7 @@
         },
         "开战前关闭只匹配玩家": {
             "type": "switch",
+            "description": "在启动任务前,检查一下只匹配玩家是否关闭",
             "cases": [
                 {
                     "name": "No"
@@ -475,7 +476,8 @@
                     "pipeline_override": {
                         "weekly_win_before_main_task": {
                             "next": [
-                                "weekly_win_set_match_bot"
+                                "weekly_win_set_match_bot",
+                                "[JumpBack]back_main_screen_before_task"
                             ]
                         }
                     }
