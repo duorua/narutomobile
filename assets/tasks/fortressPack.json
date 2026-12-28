@@ -1,0 +1,467 @@
+{
+    "task": [
+        {
+            "name": "发要塞包",
+            "entry": "fortress_pack",
+            "default_check": false,
+            "description": "自动发放要塞争夺战礼包：进入组织界面，依次给三个要塞分配礼包成员并确认发放，全部发完后返回主界面。本周礼包已发完时，任务会在「已分配」处结束。",
+            "group": [
+                "weekly"
+            ],
+            "option": [
+                "分配方式",
+                "忍界指引寻找组织(发要塞包)"
+            ]
+        }
+    ],
+    "option": {
+        "分配方式": {
+            "type": "select",
+            "description": "选择分配礼包成员的方式。「上次分配」沿用上次发包的成员名单；其余五种按对应排序选取前 5 名成员。默认「上次分配」。",
+            "cases": [
+                {
+                    "name": "上次分配",
+                    "pipeline_override": {
+                        "fp1_assign_last": {
+                            "enabled": true
+                        },
+                        "fp2_assign_last": {
+                            "enabled": true
+                        },
+                        "fp3_assign_last": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "战力升序",
+                    "pipeline_override": {
+                        "fp1_assign_last": {
+                            "enabled": false
+                        },
+                        "fp1_confirm_last": {
+                            "enabled": false
+                        },
+                        "fp1_as_open": {
+                            "next": [
+                                "fp1_as_m1"
+                            ]
+                        },
+                        "fp1_cf_open": {
+                            "next": [
+                                "fp1_cf_m1"
+                            ]
+                        },
+                        "fp1_as_m1": {
+                            "enabled": true
+                        },
+                        "fp1_cf_m1": {
+                            "enabled": true
+                        },
+                        "fp2_assign_last": {
+                            "enabled": false
+                        },
+                        "fp2_confirm_last": {
+                            "enabled": false
+                        },
+                        "fp2_as_open": {
+                            "next": [
+                                "fp2_as_m1"
+                            ]
+                        },
+                        "fp2_cf_open": {
+                            "next": [
+                                "fp2_cf_m1"
+                            ]
+                        },
+                        "fp2_as_m1": {
+                            "enabled": true
+                        },
+                        "fp2_cf_m1": {
+                            "enabled": true
+                        },
+                        "fp3_assign_last": {
+                            "enabled": false
+                        },
+                        "fp3_confirm_last": {
+                            "enabled": false
+                        },
+                        "fp3_as_open": {
+                            "next": [
+                                "fp3_as_m1"
+                            ]
+                        },
+                        "fp3_cf_open": {
+                            "next": [
+                                "fp3_cf_m1"
+                            ]
+                        },
+                        "fp3_as_m1": {
+                            "enabled": true
+                        },
+                        "fp3_cf_m1": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "要塞积分降序",
+                    "pipeline_override": {
+                        "fp1_assign_last": {
+                            "enabled": false
+                        },
+                        "fp1_confirm_last": {
+                            "enabled": false
+                        },
+                        "fp1_as_open": {
+                            "next": [
+                                "fp1_as_m2"
+                            ]
+                        },
+                        "fp1_cf_open": {
+                            "next": [
+                                "fp1_cf_m2"
+                            ]
+                        },
+                        "fp1_as_m2": {
+                            "enabled": true
+                        },
+                        "fp1_cf_m2": {
+                            "enabled": true
+                        },
+                        "fp2_assign_last": {
+                            "enabled": false
+                        },
+                        "fp2_confirm_last": {
+                            "enabled": false
+                        },
+                        "fp2_as_open": {
+                            "next": [
+                                "fp2_as_m2"
+                            ]
+                        },
+                        "fp2_cf_open": {
+                            "next": [
+                                "fp2_cf_m2"
+                            ]
+                        },
+                        "fp2_as_m2": {
+                            "enabled": true
+                        },
+                        "fp2_cf_m2": {
+                            "enabled": true
+                        },
+                        "fp3_assign_last": {
+                            "enabled": false
+                        },
+                        "fp3_confirm_last": {
+                            "enabled": false
+                        },
+                        "fp3_as_open": {
+                            "next": [
+                                "fp3_as_m2"
+                            ]
+                        },
+                        "fp3_cf_open": {
+                            "next": [
+                                "fp3_cf_m2"
+                            ]
+                        },
+                        "fp3_as_m2": {
+                            "enabled": true
+                        },
+                        "fp3_cf_m2": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "要塞积分升序",
+                    "pipeline_override": {
+                        "fp1_assign_last": {
+                            "enabled": false
+                        },
+                        "fp1_confirm_last": {
+                            "enabled": false
+                        },
+                        "fp1_as_open": {
+                            "next": [
+                                "fp1_as_m3"
+                            ]
+                        },
+                        "fp1_cf_open": {
+                            "next": [
+                                "fp1_cf_m3"
+                            ]
+                        },
+                        "fp1_as_m3": {
+                            "enabled": true
+                        },
+                        "fp1_cf_m3": {
+                            "enabled": true
+                        },
+                        "fp2_assign_last": {
+                            "enabled": false
+                        },
+                        "fp2_confirm_last": {
+                            "enabled": false
+                        },
+                        "fp2_as_open": {
+                            "next": [
+                                "fp2_as_m3"
+                            ]
+                        },
+                        "fp2_cf_open": {
+                            "next": [
+                                "fp2_cf_m3"
+                            ]
+                        },
+                        "fp2_as_m3": {
+                            "enabled": true
+                        },
+                        "fp2_cf_m3": {
+                            "enabled": true
+                        },
+                        "fp3_assign_last": {
+                            "enabled": false
+                        },
+                        "fp3_confirm_last": {
+                            "enabled": false
+                        },
+                        "fp3_as_open": {
+                            "next": [
+                                "fp3_as_m3"
+                            ]
+                        },
+                        "fp3_cf_open": {
+                            "next": [
+                                "fp3_cf_m3"
+                            ]
+                        },
+                        "fp3_as_m3": {
+                            "enabled": true
+                        },
+                        "fp3_cf_m3": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "总积分降序",
+                    "pipeline_override": {
+                        "fp1_assign_last": {
+                            "enabled": false
+                        },
+                        "fp1_confirm_last": {
+                            "enabled": false
+                        },
+                        "fp1_as_open": {
+                            "next": [
+                                "fp1_as_m4"
+                            ]
+                        },
+                        "fp1_cf_open": {
+                            "next": [
+                                "fp1_cf_m4"
+                            ]
+                        },
+                        "fp1_as_m4": {
+                            "enabled": true
+                        },
+                        "fp1_cf_m4": {
+                            "enabled": true
+                        },
+                        "fp2_assign_last": {
+                            "enabled": false
+                        },
+                        "fp2_confirm_last": {
+                            "enabled": false
+                        },
+                        "fp2_as_open": {
+                            "next": [
+                                "fp2_as_m4"
+                            ]
+                        },
+                        "fp2_cf_open": {
+                            "next": [
+                                "fp2_cf_m4"
+                            ]
+                        },
+                        "fp2_as_m4": {
+                            "enabled": true
+                        },
+                        "fp2_cf_m4": {
+                            "enabled": true
+                        },
+                        "fp3_assign_last": {
+                            "enabled": false
+                        },
+                        "fp3_confirm_last": {
+                            "enabled": false
+                        },
+                        "fp3_as_open": {
+                            "next": [
+                                "fp3_as_m4"
+                            ]
+                        },
+                        "fp3_cf_open": {
+                            "next": [
+                                "fp3_cf_m4"
+                            ]
+                        },
+                        "fp3_as_m4": {
+                            "enabled": true
+                        },
+                        "fp3_cf_m4": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "总积分升序",
+                    "pipeline_override": {
+                        "fp1_assign_last": {
+                            "enabled": false
+                        },
+                        "fp1_confirm_last": {
+                            "enabled": false
+                        },
+                        "fp1_as_open": {
+                            "next": [
+                                "fp1_as_m5"
+                            ]
+                        },
+                        "fp1_cf_open": {
+                            "next": [
+                                "fp1_cf_m5"
+                            ]
+                        },
+                        "fp1_as_m5": {
+                            "enabled": true
+                        },
+                        "fp1_as_m5_2": {
+                            "enabled": true
+                        },
+                        "fp1_cf_m5": {
+                            "enabled": true
+                        },
+                        "fp1_cf_m5_2": {
+                            "enabled": true
+                        },
+                        "fp2_assign_last": {
+                            "enabled": false
+                        },
+                        "fp2_confirm_last": {
+                            "enabled": false
+                        },
+                        "fp2_as_open": {
+                            "next": [
+                                "fp2_as_m5"
+                            ]
+                        },
+                        "fp2_cf_open": {
+                            "next": [
+                                "fp2_cf_m5"
+                            ]
+                        },
+                        "fp2_as_m5": {
+                            "enabled": true
+                        },
+                        "fp2_as_m5_2": {
+                            "enabled": true
+                        },
+                        "fp2_cf_m5": {
+                            "enabled": true
+                        },
+                        "fp2_cf_m5_2": {
+                            "enabled": true
+                        },
+                        "fp3_assign_last": {
+                            "enabled": false
+                        },
+                        "fp3_confirm_last": {
+                            "enabled": false
+                        },
+                        "fp3_as_open": {
+                            "next": [
+                                "fp3_as_m5"
+                            ]
+                        },
+                        "fp3_cf_open": {
+                            "next": [
+                                "fp3_cf_m5"
+                            ]
+                        },
+                        "fp3_as_m5": {
+                            "enabled": true
+                        },
+                        "fp3_as_m5_2": {
+                            "enabled": true
+                        },
+                        "fp3_cf_m5": {
+                            "enabled": true
+                        },
+                        "fp3_cf_m5_2": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ],
+            "default_case": "上次分配"
+        },
+        "忍界指引寻找组织(发要塞包)": {
+            "type": "select",
+            "description": "开启后通过忍界指引自动进入组织界面。",
+            "cases": [
+                {
+                    "name": "开",
+                    "pipeline_override": {
+                        "ninja_guide_find_funtion_entry": {
+                            "roi": [
+                                120,
+                                68,
+                                98,
+                                585
+                            ],
+                            "expected": [
+                                "组织"
+                            ]
+                        },
+                        "ninja_guide_in_funtion_entry": {
+                            "expected": [
+                                "组织"
+                            ]
+                        },
+                        "ninja_guide_to_funtion_entry": {
+                            "next": [
+                                "fp_in_org"
+                            ]
+                        },
+                        "ninja_guide_returning_player_find_funtion_entry": {
+                            "roi": [
+                                306,
+                                100,
+                                83,
+                                558
+                            ],
+                            "expected": [
+                                "组织"
+                            ]
+                        },
+                        "ninja_guide_returning_player_in_funtion_entry": {
+                            "expected": [
+                                "组织"
+                            ]
+                        },
+                        "ninja_guide_returning_player_to_funtion_entry": {
+                            "next": [
+                                "fp_in_org"
+                            ]
+                        }
+                    }
+                }
+            ],
+            "default_case": "开"
+        }
+    }
+}
