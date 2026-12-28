@@ -12,7 +12,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 APP_DIR = REPO / "Android" / "MaaFwApp"
-MAAFW_TAG = "v5.15.0"
+MAAFW_TAG = "v5.16.1"
 ABIS = ("arm64-v8a", "x86_64")
 
 
