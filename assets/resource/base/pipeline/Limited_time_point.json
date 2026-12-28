@@ -143,6 +143,42 @@
         "action": "Click",
         "post_delay": 500
     },
+    "limited_time_point_stage_2_get": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            931,
+            214,
+            308,
+            145
+        ],
+        "template": "Limited_time_point/point.png",
+        "method": 10001,
+        "threshold": 0.95,
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 500
+    },
+    "limited_time_point_stage_2_replenish_get": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            919,
+            333,
+            330,
+            145
+        ],
+        "template": "Limited_time_point/above_kage.png",
+        "method": 10001,
+        "threshold": 0.95,
+        "pre_delay": 0,
+        "action": "Click",
+        "target_offset": [
+            32,
+            -5,
+            11,
+            5
+        ],
+        "post_delay": 500
+    },
     "limited_time_point_stage_1_done": {
         "recognition": "OCR",
         "roi": [
@@ -180,6 +216,7 @@
         "post_delay": 0,
         "next": [
             "limited_time_point_stage_2_lock",
+            "limited_time_point_stage_2_unlock",
             "limited_time_point_to_stage_2"
         ]
     },
@@ -219,9 +256,39 @@
         },
         "post_delay": 0,
         "next": [
-            "select_limited_time_point",
+            "limited_time_point_in_stage_2",
             "limited_time_point_stage_2_unlock"
         ]
+    },
+    "limited_time_point_in_stage_2": {
+        "recognition": "OCR",
+        "roi": [
+            926,
+            402,
+            320,
+            56
+        ],
+        "expected": "限时点券",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "select_limited_time_point",
+            "limited_time_point_stage_2_done",
+            "[JumpBack]limited_time_point_stage_2_get"
+        ]
+    },
+    "limited_time_point_stage_2_done": {
+        "recognition": "OCR",
+        "roi": [
+            809,
+            66,
+            470,
+            111
+        ],
+        "expected": "限时点券",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "back_main_screen_and_stop"
     },
     "limited_time_point_done": {
         "recognition": "OCR",
