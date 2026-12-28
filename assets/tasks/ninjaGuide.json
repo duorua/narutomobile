@@ -551,11 +551,36 @@
             ],
             "default_case": "开"
         },
+        "开战前关闭只匹配玩家": {
+            "type": "switch",
+            "description": "仅普通单人每次开战前检查战备。已关闭时不切换，开启时点一次并复核。无法确认则停止，不恢复原开关。",
+            "cases": [
+                {
+                    "name": "No"
+                },
+                {
+                    "name": "Yes",
+                    "pipeline_override": {
+                        "go_to_war": {
+                            "recognition": "Custom",
+                            "custom_recognition": "SoloDuelReady",
+                            "action": "Custom",
+                            "custom_action": "StartSoloDuel",
+                            "on_error": []
+                        }
+                    }
+                }
+            ],
+            "default_case": "No"
+        },
         "打排位": {
             "type": "switch",
             "cases": [
                 {
                     "name": "No",
+                    "option": [
+                        "开战前关闭只匹配玩家"
+                    ],
                     "pipeline_override": {
                         "goto_duel_field_by_guide": {
                             "custom_action_param": {
