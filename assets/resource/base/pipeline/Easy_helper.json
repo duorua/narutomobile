@@ -468,7 +468,8 @@
             "secret_realm_celebreate",
             "secret_realm_celebreate_1",
             "secret_realm_old_settlement",
-            "easy_season_plus_find_sweep_card_event"
+            "easy_season_plus_find_sweep_card_event",
+            "[JumpBack]get_easy_helper_sweep"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">点击扫荡按钮</font>"
