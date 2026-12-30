@@ -46,6 +46,7 @@
         ],
         "method": 10001,
         "threshold": 0.95,
+        "max_hit": 2,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -2562,31 +2563,11 @@
         "post_delay": 1000,
         "max_hit": 1,
         "next": [
-            "fp_org_start_send",
-            "fp_org_back_retry",
-            "fp_org_give_up",
-            "fp_org_panel",
-            "fp2_pick",
-            "fp3_pick",
-            "fp_gift_select_done",
-            "fp2_send_gift",
-            "fp2_send_done",
-            "fp2_assign_ui",
-            "fp2_confirm_only",
-            "fp2_assign_confirm",
-            "fp2_cross_gift",
-            "fp_org_play_tab",
-            "fp_org_play_sel",
-            "ninja_guide_returning_player",
-            "ninja_guide_in_ninja_guide",
-            "[JumpBack]fp_open_guide",
-            "[JumpBack]close_notice",
-            "fp_back_from_misclick",
-            "fp_lost"
+            "back_main_screen_and_stop"
         ],
         "on_error": "back_main_screen_and_stop",
         "focus": {
-            "Node.Action.Starting": "发要塞包：发包面板在但没有「发放礼包」按钮（已发完/不可发），关闭面板，未发放"
+            "Node.Action.Starting": "发要塞包：发包面板在但没有「发放礼包」按钮（已发完），关闭面板，任务结束"
         }
     },
     "fp1_assign_ui": {
@@ -3434,30 +3415,11 @@
         "post_delay": 1000,
         "max_hit": 1,
         "next": [
-            "fp_org_start_send",
-            "fp_org_back_retry",
-            "fp_org_give_up",
-            "fp_org_panel",
-            "fp3_pick",
-            "fp_gift_select_done",
-            "fp3_send_gift",
-            "fp3_send_done",
-            "fp3_assign_ui",
-            "fp3_confirm_only",
-            "fp3_assign_confirm",
-            "fp3_cross_gift",
-            "fp_org_play_tab",
-            "fp_org_play_sel",
-            "ninja_guide_returning_player",
-            "ninja_guide_in_ninja_guide",
-            "[JumpBack]fp_open_guide",
-            "[JumpBack]close_notice",
-            "fp_back_from_misclick",
-            "fp_lost"
+            "back_main_screen_and_stop"
         ],
         "on_error": "back_main_screen_and_stop",
         "focus": {
-            "Node.Action.Starting": "发要塞包：发包面板在但没有「发放礼包」按钮（已发完/不可发），关闭面板，未发放"
+            "Node.Action.Starting": "发要塞包：发包面板在但没有「发放礼包」按钮（已发完），关闭面板，任务结束"
         }
     },
     "fp2_assign_ui": {
@@ -4298,29 +4260,11 @@
         "post_delay": 1000,
         "max_hit": 1,
         "next": [
-            "fp_org_start_send",
-            "fp_org_back_retry",
-            "fp_org_give_up",
-            "fp_org_panel",
-            "fp_gift_select_done",
-            "fp3_send_gift",
-            "fp3_send_done",
-            "fp3_assign_ui",
-            "fp3_confirm_only",
-            "fp3_assign_confirm",
-            "fp3_cross_gift",
-            "fp_org_play_tab",
-            "fp_org_play_sel",
-            "ninja_guide_returning_player",
-            "ninja_guide_in_ninja_guide",
-            "[JumpBack]fp_open_guide",
-            "[JumpBack]close_notice",
-            "fp_back_from_misclick",
-            "fp_lost"
+            "back_main_screen_and_stop"
         ],
         "on_error": "back_main_screen_and_stop",
         "focus": {
-            "Node.Action.Starting": "发要塞包：发包面板在但没有「发放礼包」按钮（已发完/不可发），关闭面板，未发放"
+            "Node.Action.Starting": "发要塞包：发包面板在但没有「发放礼包」按钮（已发完），关闭面板，任务结束"
         }
     },
     "fp3_assign_ui": {
