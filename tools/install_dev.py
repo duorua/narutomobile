@@ -18,7 +18,7 @@ from ci.install import (
 )
 from utils import download
 
-DEFAULT_MFA_VERSION = "v2.16.6"
+DEFAULT_MFA_VERSION = "v2.17.0"
 GHPROXY_URL = "https://gh-proxy.natsuu.top/"
 
 parser = argparse.ArgumentParser(description="Install MaaFramework to install directory")
