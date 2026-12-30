@@ -47,6 +47,7 @@
         },
         "决斗场开大": {
             "type": "switch",
+            "description": "无差别也用这个",
             "cases": [
                 {
                     "name": "Yes"

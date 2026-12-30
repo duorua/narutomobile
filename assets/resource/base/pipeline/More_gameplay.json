@@ -150,7 +150,7 @@
         "next": [
             "hundred_ninja_not_open",
             "hundred_ninja_match",
-            "[JumpBack]more_gameplay_hundred_ninja_gameplay"
+            "more_gameplay_hundred_ninja_gameplay"
         ]
     },
     "hundred_ninja_not_open": {
@@ -170,6 +170,7 @@
         "next": [
             "more_gameplay_trace_vanish",
             "more_gameplay_orochimaru_trial",
+            "more_gameplay_no_difference",
             "[JumpBack]swipe_for_select_more_gameplay",
             "back_main_screen_and_stop"
         ],
@@ -178,7 +179,6 @@
         }
     },
     "more_gameplay_trace_vanish": {
-        "enabled": true,
         "recognition": "OCR",
         "roi": [
             41,
@@ -196,11 +196,10 @@
         "post_delay": 0,
         "next": [
             "more_gameplay_in_trace_vanish",
-            "[JumpBack]more_gameplay_trace_vanish"
+            "more_gameplay_trace_vanish"
         ]
     },
     "more_gameplay_orochimaru_trial": {
-        "enabled": true,
         "recognition": "OCR",
         "roi": [
             41,
@@ -217,7 +216,26 @@
         "post_delay": 200,
         "next": [
             "more_gameplay_in_trace_vanish",
-            "[JumpBack]more_gameplay_orochimaru_trial"
+            "more_gameplay_orochimaru_trial"
+        ]
+    },
+    "more_gameplay_no_difference": {
+        "recognition": "OCR",
+        "roi": [
+            41,
+            95,
+            1212,
+            575
+        ],
+        "expected": [
+            "无差别"
+        ],
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 200,
+        "next": [
+            "more_gameplay_in_no_difference",
+            "more_gameplay_no_difference"
         ]
     },
     "more_gameplay_in_trace_vanish": {
@@ -384,21 +402,42 @@
     "more_gameplay_back_fight": {
         "recognition": "TemplateMatch",
         "roi": [
-            1140,
-            518,
-            139,
-            201
+            192,
+            587,
+            81,
+            56
         ],
-        "template": "More_gameplay/back_fight.png",
-        "method": 10001,
-        "threshold": 0.95,
+        "template": "More_gameplay/point_text.png",
+        "threshold": 0.9,
         "pre_delay": 0,
         "action": "Click",
-        "post_delay": 300,
+        "target": [
+            46,
+            66,
+            51,
+            59
+        ],
+        "post_delay": 500,
         "next": [
-            "more_gameplay_check_back_fight",
-            "more_gameplay_back_fight"
+            "more_gameplay_back_fight",
+            "more_gameplay_check_back_no_diffence",
+            "more_gameplay_check_back_fight"
         ]
+    },
+    "more_gameplay_check_back_no_diffence": {
+        "recognition": "OCR",
+        "roi": [
+            0,
+            0,
+            518,
+            170
+        ],
+        "expected": [
+            "无差别"
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": ["more_gameplay_no_difference_back_fight"]
     },
     "more_gameplay_check_back_fight": {
         "recognition": "TemplateMatch",
@@ -505,7 +544,7 @@
         "post_delay": 500,
         "next": [
             "more_gameplay_without_match_win",
-            "[JumpBack]more_gameplay_match_win"
+            "more_gameplay_match_win"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">敌人退出了,你获胜</font>"
@@ -650,12 +689,257 @@
         "post_delay": 200,
         "next": [
             "more_gameplay_match_win",
-            "[JumpBack]more_gameplay_trace_vanish_check_no_fight",
+            "more_gameplay_trace_vanish_check_no_fight",
             "more_gameplay_go_fight"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">绝迹战场战斗结束</font>"
         }
+    },
+    "more_gameplay_in_no_difference": {
+        "recognition": "OCR",
+        "roi": [
+            0,
+            0,
+            516,
+            164
+        ],
+        "expected": [
+            "无差别"
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": ["more_gameplay_no_difference_go_fight"]
+    },
+    "more_gameplay_no_difference_go_fight": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            1069,
+            506,
+            190,
+            190
+        ],
+        "template": "Weekly_win/go_to_war.png",
+        "method": 10001,
+        "threshold": 0.95,
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 200,
+        "next": [
+            "more_gameplay_no_difference_in_match",
+            "more_gameplay_no_difference_can_choose",
+            "[JumpBack]battle_tips",
+            "[JumpBack]wait_5_second"
+        ]
+    },
+    "more_gameplay_no_difference_back_fight": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            1069,
+            506,
+            190,
+            190
+        ],
+        "template": "Weekly_win/go_to_war.png",
+        "method": 10001,
+        "threshold": 0.95,
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 200,
+        "next": [
+            "more_gameplay_no_difference_in_match",
+            "more_gameplay_no_difference_can_choose",
+            "[JumpBack]battle_tips",
+            "[JumpBack]wait_5_second"
+        ]
+    },
+    "more_gameplay_no_difference_in_match": {
+        "recognition": "OCR",
+        "roi": [
+            412,
+            217,
+            424,
+            279
+        ],
+        "expected": [
+            "旗鼓相当"
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "more_gameplay_no_difference_in_match",
+            "more_gameplay_no_difference_can_choose",
+            "[JumpBack]battle_tips",
+            "[JumpBack]wait_5_second"
+        ]
+    },
+    "more_gameplay_no_difference_can_choose": {
+        "recognition": "OCR",
+        "roi": [
+            506,
+            587,
+            264,
+            132
+        ],
+        "expected": [
+            "确定",
+            "禁用"
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "more_gameplay_no_difference_choose_ninja",
+            "more_gameplay_no_difference_choose_roll",
+            "more_gameplay_no_difference_can_not_choose",
+            "more_gameplay_no_difference_wait_fight"
+        ]
+    },
+    "more_gameplay_no_difference_can_not_choose": {
+        "recognition": "OCR",
+        "roi": [
+            471,
+            167,
+            335,
+            123
+        ],
+        "expected": [
+            "等待对方",
+            "对方选择"
+        ],
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "more_gameplay_no_difference_can_choose",
+            "[JumpBack]battle_tips",
+            "more_gameplay_no_difference_wait_fight",
+            "[JumpBack]wait_5_second"
+        ]
+    },
+    "more_gameplay_no_difference_confirm_choose": {
+        "recognition": "OCR",
+        "roi": [
+            506,
+            587,
+            264,
+            132
+        ],
+        "expected": [
+            "确定",
+            "禁用"
+        ],
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 200,
+        "next": [
+            "more_gameplay_no_difference_choose_ninja",
+            "more_gameplay_no_difference_choose_roll",
+            "more_gameplay_no_difference_can_choose",
+            "more_gameplay_no_difference_can_not_choose",
+            "more_gameplay_no_difference_wait_fight"
+        ]
+    },
+    "more_gameplay_no_difference_choose_ninja": {
+        "recognition": "ColorMatch",
+        "roi": [
+            496,
+            266,
+            283,
+            340
+        ],
+        "method": 4,
+        "lower": [
+            127,
+            105,
+            65
+        ],
+        "upper": [
+            168,
+            144,
+            86
+        ],
+        "connected": true,
+        "count": 10,
+        "order_by": "Random",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 300,
+        "next": [
+            "more_gameplay_no_difference_confirm_choose",
+            "more_gameplay_no_difference_can_not_choose",
+            "more_gameplay_no_difference_wait_fight"
+        ]
+    },
+    "more_gameplay_no_difference_choose_roll": {
+        "recognition": "ColorMatch",
+        "roi": [
+            488,
+            269,
+            298,
+            323
+        ],
+        "method": 4,
+        "lower": [
+            152,
+            131,
+            75
+        ],
+        "upper": [
+            214,
+            186,
+            109
+        ],
+        "connected": true,
+        "count": 10,
+        "order_by": "Random",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 300,
+        "next": [
+            "more_gameplay_no_difference_confirm_choose",
+            "more_gameplay_no_difference_can_not_choose",
+            "more_gameplay_no_difference_wait_fight"
+        ]
+    },
+    "more_gameplay_no_difference_wait_fight": {
+        "recognition": "OCR",
+        "roi": [
+            518,
+            476,
+            244,
+            88
+        ],
+        "expected": [
+            "出场顺序"
+        ],
+        "pre_delay": 0,
+        "post_delay": 2000,
+        "next": [
+            "more_gameplay_no_difference_wait_fight",
+            "more_gameplay_no_difference_check_fight",
+            "[JumpBack]battle_tips"
+        ]
+    },
+    "more_gameplay_no_difference_check_fight": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            0,
+            224,
+            127,
+            154
+        ],
+        "template": "Weekly_win/battle_emoji.png",
+        "green_mask": true,
+        "threshold": 0.8,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "winner_decided",
+            "click_All_skill",
+            "[JumpBack]battle_tips",
+            "more_gameplay_no_difference_go_fight",
+            "battle_end",
+            "more_gameplay_no_difference_check_fight"
+        ]
     },
     "more_gameplay_click_All_skill": {
         "recognition": "TemplateMatch",
