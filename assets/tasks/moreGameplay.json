@@ -71,8 +71,6 @@
                         "hundred_ninja_not_open": {
                             "next": [
                                 "more_gameplay_hundred_ninja_gameplay",
-                                "more_gameplay_trace_vanish",
-                                "more_gameplay_orochimaru_trial",
                                 "[JumpBack]swipe_for_select_more_gameplay",
                                 "back_main_screen_and_stop"
                             ]
@@ -153,6 +151,20 @@
                                 "weekly_win_substitution",
                                 "more_gameplay_no_difference_check_fight",
                                 "battle_end"
+                            ]
+                        },
+                        "battle_end": {
+                            "on_error": [
+                                "[JumpBack]game_resource_loading",
+                                "more_gameplay_in_no_difference",
+                                "more_gameplay"
+                            ]
+                        },
+                        "winner_decided": {
+                            "on_error": [
+                                "[JumpBack]game_resource_loading",
+                                "more_gameplay_in_no_difference",
+                                "more_gameplay"
                             ]
                         }
                     }
