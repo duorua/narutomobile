@@ -51,7 +51,8 @@
             "[JumpBack]group_notice",
             "[JumpBack]im_come_back",
             "[JumpBack]im_come_back_award",
-            "[JumpBack]christmas_stocking",
+            "[JumpBack]get_red_envelope",
+            "[JumpBack]red_envelope_bless",
             "[JumpBack]level_up"
         ],
         "on_error": [
@@ -135,20 +136,6 @@
             153
         ],
         "template": "SharedNode/confirm.png",
-        "pre_delay": 0,
-        "action": "Click",
-        "post_wait_freezes": 500,
-        "post_delay": 0
-    },
-    "christmas_stocking": {
-        "recognition": "TemplateMatch",
-        "roi": [
-            118,
-            157,
-            214,
-            200
-        ],
-        "template": "SharedNode/christmas_stocking.png",
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 500,
@@ -1256,6 +1243,18 @@
     "shell_volume_down": {
         "action": "Shell",
         "cmd": "input keyevent 25"
+    },
+    "shell_media_volume_mute": {
+        "action": "Shell",
+        "cmd": "cmd media_session volume --stream 3 --set 0"
+    },
+    "shell_game_volume_deny": {
+        "action": "Shell",
+        "cmd": "cmd appops set com.tencent.KiHan PLAY_AUDIO deny"
+    },
+    "shell_game_volume_allow": {
+        "action": "Shell",
+        "cmd": "cmd appops set com.tencent.KiHan PLAY_AUDIO allow"
     },
     "shell_mute_and_unmute": {
         "action": "Shell",

@@ -2,7 +2,7 @@
     "task": [
         {
             "name": "决斗场(连点器)",
-            "entry": "weekly_win",
+            "entry": "weekly_win_before_main_task",
             "description": "请在主页开始任务,请尽量不要滥用这个功能影响其他人游戏体验;该功能**不支持雷电模拟器**,与之有关的问题也不会被受理",
             "group": [
                 "daily"
@@ -18,7 +18,8 @@
                 "出现提示时重启任务",
                 "决斗场不攻击",
                 "串行连点器(beta)",
-                "切换预设"
+                "切换预设",
+                "开战前关闭只匹配玩家"
             ]
         }
     ],
@@ -456,6 +457,27 @@
                                 564,
                                 142,
                                 154
+                            ]
+                        }
+                    }
+                }
+            ],
+            "default_case": "No"
+        },
+        "开战前关闭只匹配玩家": {
+            "type": "switch",
+            "description": "在战斗任务前,检查只匹配玩家选项,开启了就关掉",
+            "cases": [
+                {
+                    "name": "No"
+                },
+                {
+                    "name": "Yes",
+                    "pipeline_override": {
+                        "weekly_win_before_main_task": {
+                            "next": [
+                                "weekly_win_set_match_bot",
+                                "[JumpBack]back_main_screen_before_task"
                             ]
                         }
                     }

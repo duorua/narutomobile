@@ -1579,6 +1579,11 @@
             "confirm_club_third_award",
             "club_third_award_done"
         ],
+        "on_error": [
+            "club_third_award",
+            "club_second_award_done",
+            "club_second_award"
+        ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">确认领取第三个奖励</font>"
         }

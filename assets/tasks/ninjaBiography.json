@@ -1,19 +1,50 @@
 {
     "task": [
         {
-            "name": "忍传感悟",
+            "name": "忍传",
             "entry": "ninja_biography",
             "default_check": false,
-            "description": "进入忍者-忍传,先领取可领取的忍者之魂,再连续感悟直到魂玉不足;没有可领取的奖励时直接感悟,魂玉不足后结束任务",
+            "description": "进入忍者-忍传,先领取可领取的忍者之魂,再按模式执行忍传感悟或羁绊升级;魂玉或忍者之魂不足、或羁绊全部满级后结束任务",
             "group": [
                 "event"
             ],
             "option": [
-                "忍传感悟升级次数上限"
+                "忍传模式"
             ]
         }
     ],
     "option": {
+        "忍传模式": {
+            "type": "select",
+            "label": "忍传模式",
+            "description": "忍传感悟: 连续感悟直到材料不足或达到次数上限; 羁绊升级(需忍传1800级解锁): 按羁绊从高到低排序,依次选择最左侧未满级忍者点击右侧档位升级按钮(升至10/30/100级)消耗可用资源",
+            "cases": [
+                {
+                    "name": "忍传感悟",
+                    "option": [
+                        "忍传感悟升级次数上限"
+                    ],
+                    "pipeline_override": {
+                        "ninja_biography_mode_dispatch": {
+                            "next": [
+                                "ninja_biography_ganwu_dispatch"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "羁绊升级",
+                    "pipeline_override": {
+                        "ninja_biography_mode_dispatch": {
+                            "next": [
+                                "ninja_biography_bond_enter_tab"
+                            ]
+                        }
+                    }
+                }
+            ],
+            "default_case": "忍传感悟"
+        },
         "忍传感悟升级次数上限": {
             "type": "input",
             "description": "这次升级最多升级多少级,不是到多少级别",

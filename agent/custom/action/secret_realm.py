@@ -82,7 +82,7 @@ def _flip(
         score, x, y = candidates[0]
         click(context, x, y)
         clicked.append((x, y))
-        logger.info(f"{label}翻牌第 {len(clicked)} 次：点击 ({x}, {y})，分数 {score:.2f}，计数 {remain}")
+        logger.debug(f"{label}翻牌第 {len(clicked)} 次：点击 ({x}, {y})，分数 {score:.2f}，计数 {remain}")
 
         if not _wait_gone(context, node, card_roi, threshold, x, y, timeout=min(1.2, max(left, 0.3))):
             logger.warning(f"{label}第 {len(clicked)} 次点击后该位置仍是卡背，可能这一下没生效")

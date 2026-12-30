@@ -28,7 +28,7 @@
 
 4. Q: 感觉没有xxx的xxx好用 / 为什么不做xxx功能？
 
-    A: 开发组现在缺人，这些功能你来写吧。
+    A: 开发组现在缺人,软件开源并且有开发文档和教程视频,开发群随时可以提问,来加入开发实现这些功能。
 
 5. Q: 打不开Github？
 
@@ -47,14 +47,6 @@
     A: 如果报错 `403 rate limit exceeded`，说明 GitHub 匿名请求已达到限制。可以点击“关于 token”，前往 GitHub 生成个人 token，并填入“更新 token”栏。token 以 `github_pat` 开头。
 
     新版本下载失败可能是 GitHub 链接不稳定导致，请尝试更稳定的 GitHub 链接方式，或使用 [Mirror酱](https://mirrorchyan.com/zh/projects?rid=MaaAutoNaruto&os=windows&arch=x64&channel=stable&source=MaaAutoNarutogh-doc)下载。
-
-8. Q: 报错Agent 'python/python.exe' failed to start：External component has thrown an exception.
-
-    A: 这个报错可能是没法创建C盘Temp文件夹,导致socket文件创建不了.可以手动创建该文件夹,之后文件夹属性->安全->选择你当前的用户,给读写权限(或全部权限/完全控制)
-
-9. Q: 报错Agent 'python/python.exe' failed to start: Basepath argument is not fully qualified. (Parameter"basePath') 或 Access to the path 'X:\System Volume Information' is denied
-
-    A: 这个报错可能是因为放在了磁盘根目录,放在别的文件夹即可
 
 ## 软件启动问题
 
@@ -111,6 +103,22 @@
 8. Q: 下过.net依赖还是跳下载.net提示
 
     A: 可能是文件损坏,可以先尝试重启电脑,不行则重下man,还不行重下.net
+
+9. Q: 报错Agent 'python/python.exe' failed to start：External component has thrown an exception.
+
+    A: 这个报错可能是没法创建C盘Temp文件夹,导致socket文件创建不了.可以手动创建该文件夹,之后文件夹属性->安全->选择你当前的用户,给读写权限(或全部权限/完全控制)
+
+10. Q: 报错Agent 'python/python.exe' failed to start: Basepath argument is not fully qualified. (Parameter"basePath') 或 Access to the path 'X:\System Volume Information' is denied
+
+    A: 这个报错可能是因为放在了磁盘根目录,放在别的文件夹即可
+
+11. Q: 框架初始化失败 The input does not contain any JSON tokens
+
+    A: json文件损坏,可能是appsetting.json或者其他json文件.此时替换正常的json文件,或者重下软件
+
+12. Q: 报错MaaUtils.dll没有被指定在Windows上运行，或者它包含错误。
+
+    A: 通常是被windows的智能应用控制阻止了,可以设置->隐私和安全性->Windows 安全中心->应用和浏览器控制->智能应用控制设置,关闭智能应用控制
 
 #### 模拟器相关问题
 
@@ -245,7 +253,7 @@
 
 #### 权限相关
 
-1. 注意给后台权限(或者耗电无限制,电池策略等),不然容易被清后台
+1. 注意给后台权限(或者耗电无限制,电池策略等),不然容易被清后台.火影,man,shizuku可能都需要这些权限
 
 2. 小米要开启USB调试(安全设置),防止点击被系统阻止
 
@@ -305,13 +313,13 @@
 
 #### 启动时拉起模拟器和启动后自动运行
 
-启动前的操作有`启动软件`和`启动软件并启动脚本`，这里的软件指模拟器，脚本指 MAN。如果你希望启动后立即运行，就在启动设置里将启动后操作设为`启动模拟器并启动脚本`，然后填写对应模拟器的可执行文件，MuMu 模拟器的参考如下:
+启动前的操作有`启动软件`和`启动软件并启动脚本`，这里的软件指模拟器，脚本指 MAN。如果你希望启动后立即运行，就在启动设置里将启动后操作设为`启动模拟器并启动脚本`，然后输入对应模拟器的可执行文件地址，注意填入的地址没有双引号，MuMu 模拟器的参考如下:
 
 | MuMu12 模拟器(旧) | MuMu12 模拟器V5(新) |
 | :---: | :---: |
-| `{安装目录}\shell\MuMuPlayer.exe` | `{安装目录}\\nx_device\12.0\shell\MuMuNxDevice.exe` |
+| `{安装目录}\shell\MuMuPlayer.exe` | `{安装目录}\\nx_device\12.0\nx_main\MuMuNxDevice.exe` |
 
-游戏路径选择`MuMuPlayer.exe`所在的位置。附加命令请使用`多开快捷设置`填写。`启动后尝试连接时长`应填写为等待模拟器启动的时间（以个人实际情况为准）。
+游戏路径可能不一样,比如可能是`{安装目录}\\nx_device\12.0\shell\MuMuNxDevice.exe`可以搜索选择`MuMuPlayer.exe`或`MuMuNxDevice.exe`所在的位置,以实际位置为准。附加命令请使用`多开快捷设置`填写。`启动后尝试连接时长`应填写为等待模拟器启动的时间（以个人实际情况为准）。
 
 ![startup](../imgs/startup.png)
 

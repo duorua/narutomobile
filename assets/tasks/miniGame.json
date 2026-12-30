@@ -32,6 +32,9 @@
                 {
                     "name": "限时点券签到爽",
                     "description": "测试中,目前只有阶段1",
+                    "option": [
+                        "现时点卷超影补签"
+                    ],
                     "pipeline_override": {
                         "mini_game": {
                             "next": "limited_time_point"
@@ -40,7 +43,7 @@
                 },
                 {
                     "name": "全服ban选决斗场",
-                    "description": "这个任务最好在有全服票选文字的界面开启,不推荐直接在主界面开;主界面开需要使用已经适配的主题,且不稳定",
+                    "description": "这个任务最好在有全服票选文字的界面开启,不推荐直接在主界面开;主界面开需要使用已经适配的主场景,且不稳定",
                     "option": [
                         "全服ban选投票",
                         "全服ban选战斗",
@@ -130,6 +133,18 @@
                     "pipeline_override": {
                         "mini_game": {
                             "next": "betting_coin"
+                        }
+                    }
+                },
+                {
+                    "name": "赛事观赛领奖",
+                    "option": [
+                        "观赛最长等待时长",
+                        "忍界指引寻找赛事观赛"
+                    ],
+                    "pipeline_override": {
+                        "mini_game": {
+                            "next": "event_watch"
                         }
                     }
                 },
@@ -337,6 +352,54 @@
                         },
                         "konoha_snack_high": {
                             "enabled": false
+                        }
+                    }
+                }
+            ],
+            "default_case": "No"
+        },
+        "现时点卷超影补签": {
+            "type": "switch",
+            "description": "要已经开启超影服务,注意开启之后千亿补贴就不会正常签到了",
+            "cases": [
+                {
+                    "name": "No"
+                },
+                {
+                    "name": "Yes",
+                    "pipeline_override": {
+                        "limited_time_point_get": {
+                            "roi": [
+                                358,
+                                587,
+                                821,
+                                49
+                            ],
+                            "template": "Limited_time_point/above_kage.png",
+                            "target_offset": [
+                                32,
+                                -5,
+                                11,
+                                5
+                            ]
+                        },
+                        "limited_time_point_stage_1_get": {
+                            "template": "Limited_time_point/above_kage.png",
+                            "target_offset": [
+                                32,
+                                -5,
+                                11,
+                                5
+                            ]
+                        },
+                        "limited_time_point_stage_2_replenish_get": {},
+                        "limited_time_point_in_stage_2": {
+                            "next": [
+                                "select_limited_time_point",
+                                "limited_time_point_stage_2_done",
+                                "[JumpBack]limited_time_point_stage_2_replenish_get",
+                                "[JumpBack]limited_time_point_stage_2_get"
+                            ]
                         }
                     }
                 }
