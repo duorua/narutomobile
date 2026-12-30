@@ -12,8 +12,8 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 APP_DIR = REPO / "Android" / "MaaFwApp"
-MAAFW_TAG = "v6.0.0"
-AGENT_CORE_TAG = "3.13.15-maafw6.0.0"
+MAAFW_TAG = "v6.1.0-rc.1"
+AGENT_CORE_TAG = "3.13.15-maafw6.1.0-rc.1"
 ABIS = ("arm64-v8a", "x86_64")
 
 
