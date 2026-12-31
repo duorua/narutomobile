@@ -31,6 +31,7 @@
         }
     },
     "fp_open_guide": {
+        "max_hit": 2,
         "recognition": "TemplateMatch",
         "roi": [
             934,
@@ -46,7 +47,6 @@
         ],
         "method": 10001,
         "threshold": 0.95,
-        "max_hit": 2,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -92,9 +92,9 @@
         }
     },
     "fp_lost": {
+        "max_hit": 3,
         "pre_delay": 0,
         "post_delay": 0,
-        "max_hit": 3,
         "next": [
             "ninja_guide_returning_player",
             "ninja_guide_in_ninja_guide",
@@ -107,12 +107,12 @@
         }
     },
     "fp_back_from_misclick": {
+        "max_hit": 2,
         "recognition": "DirectHit",
         "pre_delay": 0,
         "action": "ClickKey",
         "key": 4,
         "post_delay": 2000,
-        "max_hit": 2,
         "next": [
             "fp_org_start_send",
             "fp_org_back_retry",
@@ -143,6 +143,7 @@
         }
     },
     "fp_org_start_send": {
+        "max_hit": 3,
         "recognition": "Or",
         "any_of": [
             "fp_el_org_in",
@@ -157,7 +158,6 @@
             449
         ],
         "post_delay": 2000,
-        "max_hit": 3,
         "next": [
             "fp_org_start_send",
             "fp_org_back_retry",
@@ -188,6 +188,7 @@
         }
     },
     "fp_org_back_retry": {
+        "max_hit": 2,
         "recognition": "Or",
         "any_of": [
             "fp_el_org_in",
@@ -202,7 +203,6 @@
             43
         ],
         "post_delay": 1500,
-        "max_hit": 2,
         "next": [
             "fp_org_start_send",
             "fp_org_back_retry",
@@ -233,6 +233,7 @@
         }
     },
     "fp_org_give_up": {
+        "max_hit": 1,
         "recognition": "Or",
         "any_of": [
             "fp_el_org_in",
@@ -242,7 +243,6 @@
         ],
         "pre_delay": 0,
         "post_delay": 0,
-        "max_hit": 1,
         "next": [
             "back_main_screen_and_stop"
         ],
@@ -294,6 +294,7 @@
         }
     },
     "fp_gift_select_done": {
+        "max_hit": 1,
         "recognition": "Or",
         "any_of": [
             "fp_el_gift_select",
@@ -306,7 +307,6 @@
             40
         ],
         "post_delay": 1000,
-        "max_hit": 1,
         "next": [
             "fp_gift_select_back"
         ],
@@ -414,6 +414,7 @@
         "recognition": "And",
         "all_of": [
             {
+                "sub_name": "anchor",
                 "recognition": "ColorMatch",
                 "roi": [
                     1031,
@@ -432,10 +433,10 @@
                     255,
                     127
                 ],
-                "count": 1,
-                "sub_name": "anchor"
+                "count": 1
             },
             {
+                "sub_name": "p1",
                 "recognition": "ColorMatch",
                 "roi": [
                     1020,
@@ -454,10 +455,10 @@
                     48,
                     16
                 ],
-                "count": 1,
-                "sub_name": "p1"
+                "count": 1
             },
             {
+                "sub_name": "p2",
                 "recognition": "ColorMatch",
                 "roi": [
                     1008,
@@ -476,10 +477,10 @@
                     255,
                     127
                 ],
-                "count": 1,
-                "sub_name": "p2"
+                "count": 1
             },
             {
+                "sub_name": "p3",
                 "recognition": "ColorMatch",
                 "roi": [
                     990,
@@ -498,10 +499,10 @@
                     255,
                     127
                 ],
-                "count": 1,
-                "sub_name": "p3"
+                "count": 1
             },
             {
+                "sub_name": "p4",
                 "recognition": "ColorMatch",
                 "roi": [
                     979,
@@ -520,8 +521,7 @@
                     188,
                     16
                 ],
-                "count": 1,
-                "sub_name": "p4"
+                "count": 1
             }
         ],
         "pre_delay": 0,
@@ -531,6 +531,7 @@
         "recognition": "And",
         "all_of": [
             {
+                "sub_name": "anchor",
                 "recognition": "ColorMatch",
                 "roi": [
                     291,
@@ -549,10 +550,10 @@
                     171,
                     52
                 ],
-                "count": 1,
-                "sub_name": "anchor"
+                "count": 1
             },
             {
+                "sub_name": "p1",
                 "recognition": "ColorMatch",
                 "roi": [
                     291,
@@ -571,10 +572,10 @@
                     183,
                     49
                 ],
-                "count": 1,
-                "sub_name": "p1"
+                "count": 1
             },
             {
+                "sub_name": "p2",
                 "recognition": "ColorMatch",
                 "roi": [
                     278,
@@ -593,10 +594,10 @@
                     177,
                     136
                 ],
-                "count": 1,
-                "sub_name": "p2"
+                "count": 1
             },
             {
+                "sub_name": "p3",
                 "recognition": "ColorMatch",
                 "roi": [
                     265,
@@ -615,10 +616,10 @@
                     166,
                     49
                 ],
-                "count": 1,
-                "sub_name": "p3"
+                "count": 1
             },
             {
+                "sub_name": "p4",
                 "recognition": "ColorMatch",
                 "roi": [
                     252,
@@ -637,8 +638,7 @@
                     179,
                     54
                 ],
-                "count": 1,
-                "sub_name": "p4"
+                "count": 1
             }
         ],
         "pre_delay": 0,
@@ -648,6 +648,7 @@
         "recognition": "And",
         "all_of": [
             {
+                "sub_name": "anchor",
                 "recognition": "ColorMatch",
                 "roi": [
                     624,
@@ -666,10 +667,10 @@
                     97,
                     74
                 ],
-                "count": 1,
-                "sub_name": "anchor"
+                "count": 1
             },
             {
+                "sub_name": "p1",
                 "recognition": "ColorMatch",
                 "roi": [
                     589,
@@ -688,10 +689,10 @@
                     98,
                     75
                 ],
-                "count": 1,
-                "sub_name": "p1"
+                "count": 1
             },
             {
+                "sub_name": "p2",
                 "recognition": "ColorMatch",
                 "roi": [
                     459,
@@ -710,8 +711,7 @@
                     97,
                     74
                 ],
-                "count": 1,
-                "sub_name": "p2"
+                "count": 1
             }
         ],
         "pre_delay": 0,
@@ -721,6 +721,7 @@
         "recognition": "And",
         "all_of": [
             {
+                "sub_name": "anchor",
                 "recognition": "ColorMatch",
                 "roi": [
                     432,
@@ -739,10 +740,10 @@
                     255,
                     232
                 ],
-                "count": 1,
-                "sub_name": "anchor"
+                "count": 1
             },
             {
+                "sub_name": "p1",
                 "recognition": "ColorMatch",
                 "roi": [
                     432,
@@ -761,10 +762,10 @@
                     254,
                     227
                 ],
-                "count": 1,
-                "sub_name": "p1"
+                "count": 1
             },
             {
+                "sub_name": "p2",
                 "recognition": "ColorMatch",
                 "roi": [
                     432,
@@ -783,10 +784,10 @@
                     254,
                     229
                 ],
-                "count": 1,
-                "sub_name": "p2"
+                "count": 1
             },
             {
+                "sub_name": "p3",
                 "recognition": "ColorMatch",
                 "roi": [
                     432,
@@ -805,10 +806,10 @@
                     209,
                     190
                 ],
-                "count": 1,
-                "sub_name": "p3"
+                "count": 1
             },
             {
+                "sub_name": "p4",
                 "recognition": "ColorMatch",
                 "roi": [
                     432,
@@ -827,8 +828,7 @@
                     211,
                     191
                 ],
-                "count": 1,
-                "sub_name": "p4"
+                "count": 1
             }
         ],
         "pre_delay": 0,
@@ -838,6 +838,7 @@
         "recognition": "And",
         "all_of": [
             {
+                "sub_name": "anchor",
                 "recognition": "ColorMatch",
                 "roi": [
                     1188,
@@ -856,10 +857,10 @@
                     236,
                     196
                 ],
-                "count": 1,
-                "sub_name": "anchor"
+                "count": 1
             },
             {
+                "sub_name": "p1",
                 "recognition": "ColorMatch",
                 "roi": [
                     1188,
@@ -878,10 +879,10 @@
                     237,
                     197
                 ],
-                "count": 1,
-                "sub_name": "p1"
+                "count": 1
             },
             {
+                "sub_name": "p2",
                 "recognition": "ColorMatch",
                 "roi": [
                     1188,
@@ -900,10 +901,10 @@
                     127,
                     126
                 ],
-                "count": 1,
-                "sub_name": "p2"
+                "count": 1
             },
             {
+                "sub_name": "p3",
                 "recognition": "ColorMatch",
                 "roi": [
                     1178,
@@ -922,10 +923,10 @@
                     236,
                     196
                 ],
-                "count": 1,
-                "sub_name": "p3"
+                "count": 1
             },
             {
+                "sub_name": "p4",
                 "recognition": "ColorMatch",
                 "roi": [
                     1176,
@@ -944,8 +945,7 @@
                     239,
                     197
                 ],
-                "count": 1,
-                "sub_name": "p4"
+                "count": 1
             }
         ],
         "pre_delay": 0,
@@ -955,6 +955,7 @@
         "recognition": "And",
         "all_of": [
             {
+                "sub_name": "anchor",
                 "recognition": "ColorMatch",
                 "roi": [
                     79,
@@ -973,10 +974,10 @@
                     62,
                     88
                 ],
-                "count": 1,
-                "sub_name": "anchor"
+                "count": 1
             },
             {
+                "sub_name": "p1",
                 "recognition": "ColorMatch",
                 "roi": [
                     79,
@@ -995,10 +996,10 @@
                     141,
                     212
                 ],
-                "count": 1,
-                "sub_name": "p1"
+                "count": 1
             },
             {
+                "sub_name": "p2",
                 "recognition": "ColorMatch",
                 "roi": [
                     78,
@@ -1017,8 +1018,7 @@
                     140,
                     211
                 ],
-                "count": 1,
-                "sub_name": "p2"
+                "count": 1
             }
         ],
         "pre_delay": 0,
@@ -1028,6 +1028,7 @@
         "recognition": "And",
         "all_of": [
             {
+                "sub_name": "anchor",
                 "recognition": "ColorMatch",
                 "roi": [
                     542,
@@ -1046,10 +1047,10 @@
                     48,
                     16
                 ],
-                "count": 1,
-                "sub_name": "anchor"
+                "count": 1
             },
             {
+                "sub_name": "p1",
                 "recognition": "ColorMatch",
                 "roi": [
                     542,
@@ -1068,10 +1069,10 @@
                     198,
                     16
                 ],
-                "count": 1,
-                "sub_name": "p1"
+                "count": 1
             },
             {
+                "sub_name": "p2",
                 "recognition": "ColorMatch",
                 "roi": [
                     531,
@@ -1090,10 +1091,10 @@
                     255,
                     127
                 ],
-                "count": 1,
-                "sub_name": "p2"
+                "count": 1
             },
             {
+                "sub_name": "p3",
                 "recognition": "ColorMatch",
                 "roi": [
                     529,
@@ -1112,10 +1113,10 @@
                     48,
                     16
                 ],
-                "count": 1,
-                "sub_name": "p3"
+                "count": 1
             },
             {
+                "sub_name": "p4",
                 "recognition": "ColorMatch",
                 "roi": [
                     520,
@@ -1134,8 +1135,7 @@
                     255,
                     127
                 ],
-                "count": 1,
-                "sub_name": "p4"
+                "count": 1
             }
         ],
         "pre_delay": 0,
@@ -1145,6 +1145,7 @@
         "recognition": "And",
         "all_of": [
             {
+                "sub_name": "anchor",
                 "recognition": "ColorMatch",
                 "roi": [
                     653,
@@ -1163,10 +1164,10 @@
                     17,
                     17
                 ],
-                "count": 1,
-                "sub_name": "anchor"
+                "count": 1
             },
             {
+                "sub_name": "p1",
                 "recognition": "ColorMatch",
                 "roi": [
                     650,
@@ -1185,10 +1186,10 @@
                     255,
                     255
                 ],
-                "count": 1,
-                "sub_name": "p1"
+                "count": 1
             },
             {
+                "sub_name": "p2",
                 "recognition": "ColorMatch",
                 "roi": [
                     642,
@@ -1207,10 +1208,10 @@
                     255,
                     255
                 ],
-                "count": 1,
-                "sub_name": "p2"
+                "count": 1
             },
             {
+                "sub_name": "p3",
                 "recognition": "ColorMatch",
                 "roi": [
                     631,
@@ -1229,10 +1230,10 @@
                     255,
                     255
                 ],
-                "count": 1,
-                "sub_name": "p3"
+                "count": 1
             },
             {
+                "sub_name": "p4",
                 "recognition": "ColorMatch",
                 "roi": [
                     617,
@@ -1251,8 +1252,7 @@
                     114,
                     156
                 ],
-                "count": 1,
-                "sub_name": "p4"
+                "count": 1
             }
         ],
         "pre_delay": 0,
@@ -1262,6 +1262,7 @@
         "recognition": "And",
         "all_of": [
             {
+                "sub_name": "anchor",
                 "recognition": "ColorMatch",
                 "roi": [
                     335,
@@ -1280,10 +1281,10 @@
                     27,
                     16
                 ],
-                "count": 1,
-                "sub_name": "anchor"
+                "count": 1
             },
             {
+                "sub_name": "p1",
                 "recognition": "ColorMatch",
                 "roi": [
                     324,
@@ -1302,10 +1303,10 @@
                     167,
                     48
                 ],
-                "count": 1,
-                "sub_name": "p1"
+                "count": 1
             },
             {
+                "sub_name": "p2",
                 "recognition": "ColorMatch",
                 "roi": [
                     313,
@@ -1324,10 +1325,10 @@
                     161,
                     51
                 ],
-                "count": 1,
-                "sub_name": "p2"
+                "count": 1
             },
             {
+                "sub_name": "p3",
                 "recognition": "ColorMatch",
                 "roi": [
                     301,
@@ -1346,10 +1347,10 @@
                     174,
                     55
                 ],
-                "count": 1,
-                "sub_name": "p3"
+                "count": 1
             },
             {
+                "sub_name": "p4",
                 "recognition": "ColorMatch",
                 "roi": [
                     290,
@@ -1368,8 +1369,7 @@
                     167,
                     55
                 ],
-                "count": 1,
-                "sub_name": "p4"
+                "count": 1
             }
         ],
         "pre_delay": 0,
@@ -1379,6 +1379,7 @@
         "recognition": "And",
         "all_of": [
             {
+                "sub_name": "anchor",
                 "recognition": "ColorMatch",
                 "roi": [
                     1121,
@@ -1397,10 +1398,10 @@
                     255,
                     127
                 ],
-                "count": 1,
-                "sub_name": "anchor"
+                "count": 1
             },
             {
+                "sub_name": "p1",
                 "recognition": "ColorMatch",
                 "roi": [
                     1109,
@@ -1419,10 +1420,10 @@
                     255,
                     127
                 ],
-                "count": 1,
-                "sub_name": "p1"
+                "count": 1
             },
             {
+                "sub_name": "p2",
                 "recognition": "ColorMatch",
                 "roi": [
                     1097,
@@ -1441,10 +1442,10 @@
                     255,
                     127
                 ],
-                "count": 1,
-                "sub_name": "p2"
+                "count": 1
             },
             {
+                "sub_name": "p3",
                 "recognition": "ColorMatch",
                 "roi": [
                     1085,
@@ -1463,10 +1464,10 @@
                     48,
                     16
                 ],
-                "count": 1,
-                "sub_name": "p3"
+                "count": 1
             },
             {
+                "sub_name": "p4",
                 "recognition": "ColorMatch",
                 "roi": [
                     1069,
@@ -1485,8 +1486,7 @@
                     255,
                     127
                 ],
-                "count": 1,
-                "sub_name": "p4"
+                "count": 1
             }
         ],
         "pre_delay": 0,
@@ -1496,6 +1496,7 @@
         "recognition": "And",
         "all_of": [
             {
+                "sub_name": "anchor",
                 "recognition": "ColorMatch",
                 "roi": [
                     650,
@@ -1514,10 +1515,10 @@
                     146,
                     48
                 ],
-                "count": 1,
-                "sub_name": "anchor"
+                "count": 1
             },
             {
+                "sub_name": "p1",
                 "recognition": "ColorMatch",
                 "roi": [
                     632,
@@ -1536,10 +1537,10 @@
                     158,
                     40
                 ],
-                "count": 1,
-                "sub_name": "p1"
+                "count": 1
             },
             {
+                "sub_name": "p2",
                 "recognition": "ColorMatch",
                 "roi": [
                     597,
@@ -1558,10 +1559,10 @@
                     158,
                     49
                 ],
-                "count": 1,
-                "sub_name": "p2"
+                "count": 1
             },
             {
+                "sub_name": "p3",
                 "recognition": "ColorMatch",
                 "roi": [
                     568,
@@ -1580,10 +1581,10 @@
                     150,
                     49
                 ],
-                "count": 1,
-                "sub_name": "p3"
+                "count": 1
             },
             {
+                "sub_name": "p4",
                 "recognition": "ColorMatch",
                 "roi": [
                     557,
@@ -1602,8 +1603,7 @@
                     154,
                     40
                 ],
-                "count": 1,
-                "sub_name": "p4"
+                "count": 1
             }
         ],
         "pre_delay": 0,
@@ -1613,6 +1613,7 @@
         "recognition": "And",
         "all_of": [
             {
+                "sub_name": "anchor",
                 "recognition": "ColorMatch",
                 "roi": [
                     776,
@@ -1631,10 +1632,10 @@
                     207,
                     32
                 ],
-                "count": 1,
-                "sub_name": "anchor"
+                "count": 1
             },
             {
+                "sub_name": "p1",
                 "recognition": "ColorMatch",
                 "roi": [
                     766,
@@ -1653,10 +1654,10 @@
                     198,
                     24
                 ],
-                "count": 1,
-                "sub_name": "p1"
+                "count": 1
             },
             {
+                "sub_name": "p2",
                 "recognition": "ColorMatch",
                 "roi": [
                     758,
@@ -1675,10 +1676,10 @@
                     200,
                     50
                 ],
-                "count": 1,
-                "sub_name": "p2"
+                "count": 1
             },
             {
+                "sub_name": "p3",
                 "recognition": "ColorMatch",
                 "roi": [
                     741,
@@ -1697,10 +1698,10 @@
                     228,
                     33
                 ],
-                "count": 1,
-                "sub_name": "p3"
+                "count": 1
             },
             {
+                "sub_name": "p4",
                 "recognition": "ColorMatch",
                 "roi": [
                     704,
@@ -1719,8 +1720,7 @@
                     222,
                     32
                 ],
-                "count": 1,
-                "sub_name": "p4"
+                "count": 1
             }
         ],
         "pre_delay": 0,
@@ -1730,6 +1730,7 @@
         "recognition": "And",
         "all_of": [
             {
+                "sub_name": "anchor",
                 "recognition": "ColorMatch",
                 "roi": [
                     79,
@@ -1748,10 +1749,10 @@
                     159,
                     188
                 ],
-                "count": 1,
-                "sub_name": "anchor"
+                "count": 1
             },
             {
+                "sub_name": "p1",
                 "recognition": "ColorMatch",
                 "roi": [
                     79,
@@ -1770,8 +1771,7 @@
                     141,
                     213
                 ],
-                "count": 1,
-                "sub_name": "p1"
+                "count": 1
             }
         ],
         "pre_delay": 0,
@@ -1781,6 +1781,7 @@
         "recognition": "And",
         "all_of": [
             {
+                "sub_name": "anchor",
                 "recognition": "ColorMatch",
                 "roi": [
                     1185,
@@ -1799,10 +1800,10 @@
                     244,
                     205
                 ],
-                "count": 1,
-                "sub_name": "anchor"
+                "count": 1
             },
             {
+                "sub_name": "p1",
                 "recognition": "ColorMatch",
                 "roi": [
                     1185,
@@ -1821,10 +1822,10 @@
                     240,
                     200
                 ],
-                "count": 1,
-                "sub_name": "p1"
+                "count": 1
             },
             {
+                "sub_name": "p2",
                 "recognition": "ColorMatch",
                 "roi": [
                     1183,
@@ -1843,10 +1844,10 @@
                     242,
                     202
                 ],
-                "count": 1,
-                "sub_name": "p2"
+                "count": 1
             },
             {
+                "sub_name": "p3",
                 "recognition": "ColorMatch",
                 "roi": [
                     1173,
@@ -1865,8 +1866,7 @@
                     242,
                     200
                 ],
-                "count": 1,
-                "sub_name": "p3"
+                "count": 1
             }
         ],
         "pre_delay": 0,
@@ -1876,6 +1876,7 @@
         "recognition": "And",
         "all_of": [
             {
+                "sub_name": "anchor",
                 "recognition": "ColorMatch",
                 "roi": [
                     1039,
@@ -1894,10 +1895,10 @@
                     170,
                     18
                 ],
-                "count": 1,
-                "sub_name": "anchor"
+                "count": 1
             },
             {
+                "sub_name": "p1",
                 "recognition": "ColorMatch",
                 "roi": [
                     1039,
@@ -1916,10 +1917,10 @@
                     191,
                     16
                 ],
-                "count": 1,
-                "sub_name": "p1"
+                "count": 1
             },
             {
+                "sub_name": "p2",
                 "recognition": "ColorMatch",
                 "roi": [
                     1028,
@@ -1938,10 +1939,10 @@
                     255,
                     127
                 ],
-                "count": 1,
-                "sub_name": "p2"
+                "count": 1
             },
             {
+                "sub_name": "p3",
                 "recognition": "ColorMatch",
                 "roi": [
                     1016,
@@ -1960,10 +1961,10 @@
                     49,
                     16
                 ],
-                "count": 1,
-                "sub_name": "p3"
+                "count": 1
             },
             {
+                "sub_name": "p4",
                 "recognition": "ColorMatch",
                 "roi": [
                     1014,
@@ -1982,8 +1983,7 @@
                     255,
                     127
                 ],
-                "count": 1,
-                "sub_name": "p4"
+                "count": 1
             }
         ],
         "pre_delay": 0,
@@ -1993,6 +1993,7 @@
         "recognition": "And",
         "all_of": [
             {
+                "sub_name": "anchor",
                 "recognition": "ColorMatch",
                 "roi": [
                     120,
@@ -2011,10 +2012,10 @@
                     153,
                     63
                 ],
-                "count": 1,
-                "sub_name": "anchor"
+                "count": 1
             },
             {
+                "sub_name": "p1",
                 "recognition": "ColorMatch",
                 "roi": [
                     118,
@@ -2033,10 +2034,10 @@
                     60,
                     24
                 ],
-                "count": 1,
-                "sub_name": "p1"
+                "count": 1
             },
             {
+                "sub_name": "p2",
                 "recognition": "ColorMatch",
                 "roi": [
                     107,
@@ -2055,10 +2056,10 @@
                     53,
                     34
                 ],
-                "count": 1,
-                "sub_name": "p2"
+                "count": 1
             },
             {
+                "sub_name": "p3",
                 "recognition": "ColorMatch",
                 "roi": [
                     107,
@@ -2077,10 +2078,10 @@
                     55,
                     38
                 ],
-                "count": 1,
-                "sub_name": "p3"
+                "count": 1
             },
             {
+                "sub_name": "p4",
                 "recognition": "ColorMatch",
                 "roi": [
                     96,
@@ -2099,8 +2100,7 @@
                     56,
                     40
                 ],
-                "count": 1,
-                "sub_name": "p4"
+                "count": 1
             }
         ],
         "pre_delay": 0,
@@ -2110,6 +2110,7 @@
         "recognition": "And",
         "all_of": [
             {
+                "sub_name": "anchor",
                 "recognition": "ColorMatch",
                 "roi": [
                     653,
@@ -2128,10 +2129,10 @@
                     223,
                     105
                 ],
-                "count": 1,
-                "sub_name": "anchor"
+                "count": 1
             },
             {
+                "sub_name": "p1",
                 "recognition": "ColorMatch",
                 "roi": [
                     639,
@@ -2150,10 +2151,10 @@
                     48,
                     16
                 ],
-                "count": 1,
-                "sub_name": "p1"
+                "count": 1
             },
             {
+                "sub_name": "p2",
                 "recognition": "ColorMatch",
                 "roi": [
                     627,
@@ -2172,10 +2173,10 @@
                     255,
                     127
                 ],
-                "count": 1,
-                "sub_name": "p2"
+                "count": 1
             },
             {
+                "sub_name": "p3",
                 "recognition": "ColorMatch",
                 "roi": [
                     616,
@@ -2194,10 +2195,10 @@
                     48,
                     16
                 ],
-                "count": 1,
-                "sub_name": "p3"
+                "count": 1
             },
             {
+                "sub_name": "p4",
                 "recognition": "ColorMatch",
                 "roi": [
                     605,
@@ -2216,8 +2217,7 @@
                     255,
                     127
                 ],
-                "count": 1,
-                "sub_name": "p4"
+                "count": 1
             }
         ],
         "pre_delay": 0,
@@ -2227,6 +2227,7 @@
         "recognition": "And",
         "all_of": [
             {
+                "sub_name": "anchor",
                 "recognition": "ColorMatch",
                 "roi": [
                     832,
@@ -2245,10 +2246,10 @@
                     80,
                     49
                 ],
-                "count": 1,
-                "sub_name": "anchor"
+                "count": 1
             },
             {
+                "sub_name": "p1",
                 "recognition": "ColorMatch",
                 "roi": [
                     832,
@@ -2267,10 +2268,10 @@
                     61,
                     46
                 ],
-                "count": 1,
-                "sub_name": "p1"
+                "count": 1
             },
             {
+                "sub_name": "p2",
                 "recognition": "ColorMatch",
                 "roi": [
                     832,
@@ -2289,10 +2290,10 @@
                     161,
                     62
                 ],
-                "count": 1,
-                "sub_name": "p2"
+                "count": 1
             },
             {
+                "sub_name": "p3",
                 "recognition": "ColorMatch",
                 "roi": [
                     832,
@@ -2311,10 +2312,10 @@
                     138,
                     37
                 ],
-                "count": 1,
-                "sub_name": "p3"
+                "count": 1
             },
             {
+                "sub_name": "p4",
                 "recognition": "ColorMatch",
                 "roi": [
                     832,
@@ -2333,8 +2334,7 @@
                     88,
                     55
                 ],
-                "count": 1,
-                "sub_name": "p4"
+                "count": 1
             }
         ],
         "pre_delay": 0,
@@ -2344,6 +2344,7 @@
         "recognition": "And",
         "all_of": [
             {
+                "sub_name": "anchor",
                 "recognition": "ColorMatch",
                 "roi": [
                     768,
@@ -2362,10 +2363,10 @@
                     184,
                     184
                 ],
-                "count": 1,
-                "sub_name": "anchor"
+                "count": 1
             },
             {
+                "sub_name": "p1",
                 "recognition": "ColorMatch",
                 "roi": [
                     740,
@@ -2384,10 +2385,10 @@
                     255,
                     255
                 ],
-                "count": 1,
-                "sub_name": "p1"
+                "count": 1
             },
             {
+                "sub_name": "p2",
                 "recognition": "ColorMatch",
                 "roi": [
                     727,
@@ -2406,10 +2407,10 @@
                     255,
                     255
                 ],
-                "count": 1,
-                "sub_name": "p2"
+                "count": 1
             },
             {
+                "sub_name": "p3",
                 "recognition": "ColorMatch",
                 "roi": [
                     699,
@@ -2428,10 +2429,10 @@
                     255,
                     255
                 ],
-                "count": 1,
-                "sub_name": "p3"
+                "count": 1
             },
             {
+                "sub_name": "p4",
                 "recognition": "ColorMatch",
                 "roi": [
                     678,
@@ -2450,14 +2451,14 @@
                     255,
                     255
                 ],
-                "count": 1,
-                "sub_name": "p4"
+                "count": 1
             }
         ],
         "pre_delay": 0,
         "post_delay": 0
     },
     "fp1_pick": {
+        "max_hit": 3,
         "recognition": "Or",
         "any_of": [
             "fp_el_gift_select",
@@ -2470,7 +2471,6 @@
             382
         ],
         "post_delay": 1000,
-        "max_hit": 3,
         "next": [
             "fp_org_start_send",
             "fp_org_back_retry",
@@ -2549,6 +2549,7 @@
         }
     },
     "fp1_send_done": {
+        "max_hit": 1,
         "recognition": "Or",
         "any_of": [
             "fp_el_send_ui",
@@ -2561,7 +2562,6 @@
             117
         ],
         "post_delay": 1000,
-        "max_hit": 1,
         "next": [
             "back_main_screen_and_stop"
         ],
@@ -2645,6 +2645,7 @@
         }
     },
     "fp1_as_m1": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -2652,7 +2653,6 @@
             373
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp1_as_zb1"
         ],
@@ -2662,6 +2662,7 @@
         }
     },
     "fp1_as_m2": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -2669,7 +2670,6 @@
             426
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp1_as_zb1"
         ],
@@ -2679,6 +2679,7 @@
         }
     },
     "fp1_as_m3": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -2686,7 +2687,6 @@
             471
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp1_as_zb1"
         ],
@@ -2696,6 +2696,7 @@
         }
     },
     "fp1_as_m4": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -2703,7 +2704,6 @@
             515
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp1_as_zb1"
         ],
@@ -2713,6 +2713,7 @@
         }
     },
     "fp1_as_m5": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -2720,7 +2721,6 @@
             562
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp1_as_m5_2"
         ],
@@ -2730,6 +2730,7 @@
         }
     },
     "fp1_as_m5_2": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -2737,7 +2738,6 @@
             373
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp1_as_zb1"
         ],
@@ -2917,6 +2917,7 @@
         }
     },
     "fp1_cf_m1": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -2924,7 +2925,6 @@
             373
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp1_cf_zb1"
         ],
@@ -2934,6 +2934,7 @@
         }
     },
     "fp1_cf_m2": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -2941,7 +2942,6 @@
             426
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp1_cf_zb1"
         ],
@@ -2951,6 +2951,7 @@
         }
     },
     "fp1_cf_m3": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -2958,7 +2959,6 @@
             471
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp1_cf_zb1"
         ],
@@ -2968,6 +2968,7 @@
         }
     },
     "fp1_cf_m4": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -2975,7 +2976,6 @@
             515
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp1_cf_zb1"
         ],
@@ -2985,6 +2985,7 @@
         }
     },
     "fp1_cf_m5": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -2992,7 +2993,6 @@
             562
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp1_cf_m5_2"
         ],
@@ -3002,6 +3002,7 @@
         }
     },
     "fp1_cf_m5_2": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -3009,7 +3010,6 @@
             373
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp1_cf_zb1"
         ],
@@ -3274,6 +3274,7 @@
         }
     },
     "fp1_cross_gift": {
+        "max_hit": 1,
         "recognition": "Or",
         "any_of": [
             "fp_el_cross_gift",
@@ -3281,7 +3282,6 @@
         ],
         "pre_delay": 0,
         "post_delay": 1000,
-        "max_hit": 1,
         "next": [
             "fp_org_start_send",
             "fp_org_back_retry",
@@ -3312,6 +3312,7 @@
         }
     },
     "fp2_pick": {
+        "max_hit": 3,
         "recognition": "Or",
         "any_of": [
             "fp_el_gift_select",
@@ -3324,7 +3325,6 @@
             378
         ],
         "post_delay": 1000,
-        "max_hit": 3,
         "next": [
             "fp_org_start_send",
             "fp_org_back_retry",
@@ -3401,6 +3401,7 @@
         }
     },
     "fp2_send_done": {
+        "max_hit": 1,
         "recognition": "Or",
         "any_of": [
             "fp_el_send_ui",
@@ -3413,7 +3414,6 @@
             117
         ],
         "post_delay": 1000,
-        "max_hit": 1,
         "next": [
             "back_main_screen_and_stop"
         ],
@@ -3496,6 +3496,7 @@
         }
     },
     "fp2_as_m1": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -3503,7 +3504,6 @@
             373
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp2_as_zb1"
         ],
@@ -3513,6 +3513,7 @@
         }
     },
     "fp2_as_m2": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -3520,7 +3521,6 @@
             426
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp2_as_zb1"
         ],
@@ -3530,6 +3530,7 @@
         }
     },
     "fp2_as_m3": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -3537,7 +3538,6 @@
             471
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp2_as_zb1"
         ],
@@ -3547,6 +3547,7 @@
         }
     },
     "fp2_as_m4": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -3554,7 +3555,6 @@
             515
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp2_as_zb1"
         ],
@@ -3564,6 +3564,7 @@
         }
     },
     "fp2_as_m5": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -3571,7 +3572,6 @@
             562
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp2_as_m5_2"
         ],
@@ -3581,6 +3581,7 @@
         }
     },
     "fp2_as_m5_2": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -3588,7 +3589,6 @@
             373
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp2_as_zb1"
         ],
@@ -3767,6 +3767,7 @@
         }
     },
     "fp2_cf_m1": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -3774,7 +3775,6 @@
             373
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp2_cf_zb1"
         ],
@@ -3784,6 +3784,7 @@
         }
     },
     "fp2_cf_m2": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -3791,7 +3792,6 @@
             426
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp2_cf_zb1"
         ],
@@ -3801,6 +3801,7 @@
         }
     },
     "fp2_cf_m3": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -3808,7 +3809,6 @@
             471
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp2_cf_zb1"
         ],
@@ -3818,6 +3818,7 @@
         }
     },
     "fp2_cf_m4": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -3825,7 +3826,6 @@
             515
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp2_cf_zb1"
         ],
@@ -3835,6 +3835,7 @@
         }
     },
     "fp2_cf_m5": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -3842,7 +3843,6 @@
             562
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp2_cf_m5_2"
         ],
@@ -3852,6 +3852,7 @@
         }
     },
     "fp2_cf_m5_2": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -3859,7 +3860,6 @@
             373
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp2_cf_zb1"
         ],
@@ -4122,6 +4122,7 @@
         }
     },
     "fp2_cross_gift": {
+        "max_hit": 1,
         "recognition": "Or",
         "any_of": [
             "fp_el_cross_gift",
@@ -4129,7 +4130,6 @@
         ],
         "pre_delay": 0,
         "post_delay": 1000,
-        "max_hit": 1,
         "next": [
             "fp_org_start_send",
             "fp_org_back_retry",
@@ -4159,6 +4159,7 @@
         }
     },
     "fp3_pick": {
+        "max_hit": 3,
         "recognition": "Or",
         "any_of": [
             "fp_el_gift_select",
@@ -4171,7 +4172,6 @@
             380
         ],
         "post_delay": 1000,
-        "max_hit": 3,
         "next": [
             "fp_org_start_send",
             "fp_org_back_retry",
@@ -4246,6 +4246,7 @@
         }
     },
     "fp3_send_done": {
+        "max_hit": 1,
         "recognition": "Or",
         "any_of": [
             "fp_el_send_ui",
@@ -4258,7 +4259,6 @@
             117
         ],
         "post_delay": 1000,
-        "max_hit": 1,
         "next": [
             "back_main_screen_and_stop"
         ],
@@ -4340,6 +4340,7 @@
         }
     },
     "fp3_as_m1": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -4347,7 +4348,6 @@
             373
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp3_as_zb1"
         ],
@@ -4357,6 +4357,7 @@
         }
     },
     "fp3_as_m2": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -4364,7 +4365,6 @@
             426
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp3_as_zb1"
         ],
@@ -4374,6 +4374,7 @@
         }
     },
     "fp3_as_m3": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -4381,7 +4382,6 @@
             471
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp3_as_zb1"
         ],
@@ -4391,6 +4391,7 @@
         }
     },
     "fp3_as_m4": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -4398,7 +4399,6 @@
             515
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp3_as_zb1"
         ],
@@ -4408,6 +4408,7 @@
         }
     },
     "fp3_as_m5": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -4415,7 +4416,6 @@
             562
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp3_as_m5_2"
         ],
@@ -4425,6 +4425,7 @@
         }
     },
     "fp3_as_m5_2": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -4432,7 +4433,6 @@
             373
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp3_as_zb1"
         ],
@@ -4610,6 +4610,7 @@
         }
     },
     "fp3_cf_m1": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -4617,7 +4618,6 @@
             373
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp3_cf_zb1"
         ],
@@ -4627,6 +4627,7 @@
         }
     },
     "fp3_cf_m2": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -4634,7 +4635,6 @@
             426
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp3_cf_zb1"
         ],
@@ -4644,6 +4644,7 @@
         }
     },
     "fp3_cf_m3": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -4651,7 +4652,6 @@
             471
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp3_cf_zb1"
         ],
@@ -4661,6 +4661,7 @@
         }
     },
     "fp3_cf_m4": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -4668,7 +4669,6 @@
             515
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp3_cf_zb1"
         ],
@@ -4678,6 +4678,7 @@
         }
     },
     "fp3_cf_m5": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -4685,7 +4686,6 @@
             562
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp3_cf_m5_2"
         ],
@@ -4695,6 +4695,7 @@
         }
     },
     "fp3_cf_m5_2": {
+        "enabled": false,
         "pre_delay": 0,
         "action": "Click",
         "target": [
@@ -4702,7 +4703,6 @@
             373
         ],
         "post_delay": 500,
-        "enabled": false,
         "next": [
             "fp3_cf_zb1"
         ],
@@ -4963,6 +4963,7 @@
         }
     },
     "fp3_cross_gift": {
+        "max_hit": 1,
         "recognition": "Or",
         "any_of": [
             "fp_el_cross_gift",
@@ -4970,7 +4971,6 @@
         ],
         "pre_delay": 0,
         "post_delay": 1000,
-        "max_hit": 1,
         "next": [
             "fp_org_start_send",
             "fp_org_back_retry",
