@@ -702,7 +702,8 @@
             "[JumpBack]sky_ground_on_column",
             "[JumpBack]sky_ground_to_fight_column",
             "[JumpBack]sky_ground_in_fight",
-            "sky_ground_in_main"
+            "sky_ground_in_main",
+            "[JumpBack]battle_tips"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">右滑选择空柱子</font>"
@@ -742,7 +743,8 @@
             "[JumpBack]sky_ground_on_column",
             "[JumpBack]sky_ground_to_fight_column",
             "[JumpBack]sky_ground_in_fight",
-            "sky_ground_in_main"
+            "sky_ground_in_main",
+            "[JumpBack]battle_tips"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">左滑选择空柱子</font>"
@@ -782,7 +784,8 @@
             "sky_ground_group_encouragement",
             "[JumpBack]sky_ground_on_column",
             "[JumpBack]sky_ground_in_fight",
-            "sky_ground_in_main"
+            "sky_ground_in_main",
+            "[JumpBack]battle_tips"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">下滑选择空柱子</font>"
@@ -822,7 +825,8 @@
             "sky_ground_group_encouragement",
             "[JumpBack]sky_ground_on_column",
             "[JumpBack]sky_ground_in_fight",
-            "sky_ground_in_main"
+            "sky_ground_in_main",
+            "[JumpBack]battle_tips"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">上滑选择空柱子</font>"
