@@ -1,0 +1,12 @@
+{
+    "task": [
+        {
+            "name": "V等级周礼包",
+            "entry": "vip_weekly_gift",
+            "description": "领取充值-V特权中的每周福利礼包;V0账号将自动跳过",
+            "group": [
+                "weekly"
+            ]
+        }
+    ]
+}

@@ -17,12 +17,15 @@
                 "CheckGetCopperRoll",
                 "CheckGetCopperCount",
                 "InitBuyEnergyCount",
+                "CheckBuyEnergyPrice",
                 "CheckBuyEnergyCount",
                 "Shopping",
                 "SwitchAccountFindTargetArea",
                 "CheckIsAndroid",
                 "NodeRecognitionResultRegister",
-                "UseEnergyCheckGear"
+                "UseEnergyCheckGear",
+                "SecretRealmSweepReturnNeeded",
+                "SecretRealmSweepRoomCanReturn"
             ]
         },
         "custom_recognition_param": {
@@ -67,6 +70,9 @@
                     "$ref": "#/$defs/InitBuyEnergyCountParam"
                 },
                 {
+                    "$ref": "#/$defs/CheckBuyEnergyPriceParam"
+                },
+                {
                     "$ref": "#/$defs/CheckBuyEnergyCountParam"
                 },
                 {
@@ -83,6 +89,12 @@
                 },
                 {
                     "$ref": "#/$defs/UseEnergyCheckGear"
+                },
+                {
+                    "$ref": "#/$defs/SecretRealmSweepReturnNeededParam"
+                },
+                {
+                    "$ref": "#/$defs/SecretRealmSweepRoomCanReturnParam"
                 }
             ]
         }
@@ -184,11 +196,53 @@
             "markdownDescription": "检测购买体力初始次数,识别到返回通过",
             "properties": {}
         },
+        "CheckBuyEnergyPriceParam": {
+            "type": "object",
+            "description": "检测购买体力单次所需金币",
+            "markdownDescription": "读取弹窗按钮中的单次金币价格,若超过 max_price 或识别异常则返回通过(触发停止购买),否则失败.",
+            "properties": {
+                "max_price": {
+                    "type": [
+                        "integer",
+                        "string"
+                    ],
+                    "description": "允许单次购买体力的最大金币数",
+                    "default": 40
+                }
+            }
+        },
         "CheckBuyEnergyCountParam": {
             "type": "object",
             "description": "检测购买体力次数",
-            "markdownDescription": "检测购买体力次数,读取固定ROI招财次数,识别失败视为66;第一次识别次数-目前识别次数>=传入次数时通过,否则失败.",
-            "properties": {}
+            "markdownDescription": "检测购买体力是否达到停止条件: 支持 mode=delta(增量次数)、mode=min_remain(剩余次数下限)、mode=price_only(仅按金币上限),识别失败或剩余次数为0时返回通过.",
+            "properties": {
+                "mode": {
+                    "type": "string",
+                    "enum": [
+                        "delta",
+                        "min_remain",
+                        "price_only"
+                    ],
+                    "description": "购买体力停止模式",
+                    "default": "delta"
+                },
+                "count": {
+                    "type": [
+                        "integer",
+                        "string"
+                    ],
+                    "description": "mode=delta 时的本次购买次数上限",
+                    "default": 1
+                },
+                "min_remain": {
+                    "type": [
+                        "integer",
+                        "string"
+                    ],
+                    "description": "mode=min_remain 时的最低剩余购买次数",
+                    "default": 20
+                }
+            }
         },
         "ShoppingParam": {
             "type": "object",
@@ -218,6 +272,16 @@
             "type": "object",
             "description": "刷体力(做装备)检查是否进入对应装备的制作界面",
             "markdownDescription": "如果当前识别和寄存器的结果有双向字串返回通过",
+            "properties": {}
+        },
+        "SecretRealmSweepReturnNeededParam": {
+            "type": "object",
+            "description": "秘境扫荡：按剩余次数和总任务目标自动执行",
+            "properties": {}
+        },
+        "SecretRealmSweepRoomCanReturnParam": {
+            "type": "object",
+            "description": "识别可退出的秘境房间，并避免点击已弹出的退队确认框后面的返回按钮",
             "properties": {}
         }
     }

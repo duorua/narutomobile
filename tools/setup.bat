@@ -70,8 +70,6 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 
-
-cd ..
 echo [信息] 配置项目...
 python tools\ci\configure.py
 if %errorlevel% neq 0 (

@@ -759,7 +759,7 @@
         "timeout": 60000,
         "next": [
             "hundred_ninja_match",
-            "[JumpBack]hundred_ninja_confirm_game_over"
+            "hundred_ninja_confirm_game_over"
         ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">百忍对决战斗结束</font>"

@@ -30,10 +30,17 @@
                     "enabled": false
                 },
                 {
+                    "name": "忍传",
+                    "enabled": false
+                },
+                {
                     "name": "秘境周度宝箱"
                 },
                 {
                     "name": "心悦会员"
+                },
+                {
+                    "name": "V等级周礼包"
                 },
                 {
                     "name": "冒险副本",

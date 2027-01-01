@@ -1,0 +1,104 @@
+{
+    "task": [
+        {
+            "name": "纲手的挑战",
+            "entry": "gangshou_challenge_purchase",
+            "default_check": false,
+            "description": "进入活动,按选项购买声望,领取达标宝箱,再进入兑换商店遍历4-12级一键兑换后退出;次数耗尽、兑换券不足或铜币不足时提前结束",
+            "group": [
+                "event"
+            ],
+            "option": [
+                "购买方式",
+                "购买次数",
+                "开启兑换"
+            ]
+        }
+    ],
+    "option": {
+        "购买方式": {
+            "type": "select",
+            "label": "购买方式",
+            "cases": [
+                {
+                    "name": "买一次",
+                    "pipeline_override": {
+                        "gangshou_buy_loop": {
+                            "expected": "买一次"
+                        }
+                    }
+                },
+                {
+                    "name": "买十次",
+                    "pipeline_override": {
+                        "gangshou_buy_loop": {
+                            "expected": "买十次"
+                        }
+                    }
+                }
+            ],
+            "default_case": "买十次"
+        },
+        "购买次数": {
+            "type": "input",
+            "label": "购买次数",
+            "description": "连续购买的总次数(买一次上限 100,买十次上限 10)",
+            "inputs": [
+                {
+                    "name": "购买次数",
+                    "label": "购买次数",
+                    "description": "输入连续购买的总次数，范围 1-100",
+                    "default": "1",
+                    "pipeline_type": "int",
+                    "verify": "^([1-9]|[1-9][0-9]|100)$"
+                }
+            ],
+            "pipeline_override": {
+                "gangshou_buy_loop": {
+                    "max_hit": "{购买次数}"
+                }
+            }
+        },
+        "开启兑换": {
+            "type": "switch",
+            "label": "开启兑换",
+            "description": "开启后,购买与领奖完成后进入兑换商店,从最低的 4 级材料开始逐级一键兑换;关闭则只做购买和领奖",
+            "cases": [
+                {
+                    "name": "Yes",
+                    "pipeline_override": {
+                        "gangshou_claim_phase": {
+                            "next": [
+                                "gangshou_claim_1",
+                                "gangshou_claim_2",
+                                "gangshou_claim_3",
+                                "gangshou_claim_4",
+                                "gangshou_claim_5",
+                                "gangshou_shop_open",
+                                "gangshou_shop_close_activity",
+                                "gangshou_stop"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "No",
+                    "pipeline_override": {
+                        "gangshou_claim_phase": {
+                            "next": [
+                                "gangshou_claim_1",
+                                "gangshou_claim_2",
+                                "gangshou_claim_3",
+                                "gangshou_claim_4",
+                                "gangshou_claim_5",
+                                "gangshou_shop_close_activity",
+                                "gangshou_stop"
+                            ]
+                        }
+                    }
+                }
+            ],
+            "default_case": "Yes"
+        }
+    }
+}

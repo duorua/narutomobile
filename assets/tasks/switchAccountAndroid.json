@@ -3,7 +3,7 @@
         {
             "name": "切换账号[安卓实机]",
             "entry": "switch_account",
-            "description": "目前横屏切换竖屏会中断任务是正常的,一般是ImageReader报错",
+            "description": "请在游戏内主页开始任务;目前无法处理卡顿导致的授权失败等问题;目前横屏切换竖屏会中断任务是正常的,一般是ImageReader报错",
             "group": [
                 "daily"
             ],

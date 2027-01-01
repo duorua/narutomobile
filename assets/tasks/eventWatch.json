@@ -1,0 +1,65 @@
+{
+    "task": [
+        {
+            "name": "赛事观赛领奖",
+            "entry": "event_watch",
+            "description": "进入忍者大赛赛事中心观看直播累计15分钟并领取全部观赛奖励；已领满、未开播或进度不增长时会自动安全退出",
+            "group": [
+                "event"
+            ],
+            "option": [
+                "观赛最长等待时长",
+                "忍界指引寻找赛事观赛"
+            ]
+        }
+    ],
+    "option": {
+        "观赛最长等待时长": {
+            "type": "select",
+            "description": "观赛挂机的最长等待时长上限（实际按剩余所需分钟数精准等待）",
+            "cases": [
+                {
+                    "name": "20分钟(推荐)",
+                    "pipeline_override": {
+                        "event_watch_in_watch_reward": {
+                            "custom_action_param": {
+                                "max_wait_minutes": 20
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "16分钟",
+                    "pipeline_override": {
+                        "event_watch_in_watch_reward": {
+                            "custom_action_param": {
+                                "max_wait_minutes": 16
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "25分钟",
+                    "pipeline_override": {
+                        "event_watch_in_watch_reward": {
+                            "custom_action_param": {
+                                "max_wait_minutes": 25
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "仅领取不挂机",
+                    "pipeline_override": {
+                        "event_watch_in_watch_reward": {
+                            "custom_action_param": {
+                                "max_wait_minutes": 0
+                            }
+                        }
+                    }
+                }
+            ],
+            "default_case": "20分钟(推荐)"
+        }
+    }
+}

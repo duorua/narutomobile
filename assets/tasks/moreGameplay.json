@@ -3,7 +3,7 @@
         {
             "name": "更多玩法(beta)",
             "entry": "more_gameplay",
-            "description": "需要已经适配的主题或者在决斗场页面开启任务;也可以开启从奖励中心进入;目前适配百忍,绝迹和大蛇丸;键位要训练场默认键位",
+            "description": "需要已经适配的主场景或者在决斗场页面开启任务;也可以开启从奖励中心进入;目前适配百忍,绝迹和大蛇丸;键位要训练场默认键位",
             "group": [
                 "weekly"
             ],
@@ -12,6 +12,8 @@
                 "百忍",
                 "绝迹战场",
                 "大蛇丸试炼",
+                "无差别",
+                "决斗场开大",
                 "更多玩法打满奖励停止",
                 "百忍打满任务停止",
                 "打满奖励停止并领取奖励",
@@ -69,8 +71,6 @@
                         "hundred_ninja_not_open": {
                             "next": [
                                 "more_gameplay_hundred_ninja_gameplay",
-                                "more_gameplay_trace_vanish",
-                                "more_gameplay_orochimaru_trial",
                                 "[JumpBack]swipe_for_select_more_gameplay",
                                 "back_main_screen_and_stop"
                             ]
@@ -87,12 +87,7 @@
             "type": "switch",
             "cases": [
                 {
-                    "name": "Yes",
-                    "pipeline_override": {
-                        "more_gameplay_trace_vanish": {
-                            "enabled": true
-                        }
-                    }
+                    "name": "Yes"
                 },
                 {
                     "name": "No",
@@ -109,17 +104,75 @@
             "type": "switch",
             "cases": [
                 {
-                    "name": "Yes",
+                    "name": "Yes"
+                },
+                {
+                    "name": "No",
                     "pipeline_override": {
                         "more_gameplay_orochimaru_trial": {
-                            "enabled": true
+                            "enabled": false
+                        }
+                    }
+                }
+            ],
+            "default_case": "Yes"
+        },
+        "无差别": {
+            "type": "switch",
+            "cases": [
+                {
+                    "name": "Yes",
+                    "pipeline_override": {
+                        "weekly_win_success": {
+                            "next": [
+                                "weekly_win_success",
+                                "more_gameplay_no_difference_go_fight"
+                            ]
+                        },
+                        "weekly_win_fail": {
+                            "next": [
+                                "weekly_win_fail",
+                                "more_gameplay_no_difference_go_fight"
+                            ]
+                        },
+                        "click_All_skill": {
+                            "next": [
+                                "winner_decided",
+                                "click_All_skill",
+                                "[JumpBack]battle_tips",
+                                "more_gameplay_no_difference_go_fight",
+                                "battle_end",
+                                "more_gameplay_no_difference_check_fight"
+                            ]
+                        },
+                        "weekly_win_substitution": {
+                            "next": [
+                                "[JumpBack]battle_tips",
+                                "weekly_win_substitution",
+                                "more_gameplay_no_difference_check_fight",
+                                "battle_end"
+                            ]
+                        },
+                        "battle_end": {
+                            "on_error": [
+                                "[JumpBack]game_resource_loading",
+                                "more_gameplay_in_no_difference",
+                                "more_gameplay"
+                            ]
+                        },
+                        "winner_decided": {
+                            "on_error": [
+                                "[JumpBack]game_resource_loading",
+                                "more_gameplay_in_no_difference",
+                                "more_gameplay"
+                            ]
                         }
                     }
                 },
                 {
                     "name": "No",
                     "pipeline_override": {
-                        "more_gameplay_orochimaru_trial": {
+                        "more_gameplay_no_difference": {
                             "enabled": false
                         }
                     }
@@ -141,6 +194,12 @@
                             ]
                         },
                         "more_gameplay_in_trace_vanish": {
+                            "action": "DoNothing",
+                            "next": [
+                                "more_gameplay_check_point"
+                            ]
+                        },
+                        "more_gameplay_no_difference_go_fight": {
                             "action": "DoNothing",
                             "next": [
                                 "more_gameplay_check_point"

@@ -135,7 +135,8 @@
                     72,
                     64
                 ],
-                "template": "Team_dash/team_dash_group_help_undone.png"
+                "template": "Team_dash/team_dash_group_help_undone.png",
+                "green_mask": true
             },
             {
                 "recognition": "OCR",
@@ -188,6 +189,7 @@
             64
         ],
         "template": "Team_dash/team_dash_group_help_done.png",
+        "green_mask": true,
         "pre_delay": 0,
         "post_delay": 0,
         "next": "dash_or_exit",
@@ -204,7 +206,7 @@
             91
         ],
         "template": "Team_dash/team_dash_my_help_done.png",
-        "threshold": 0.7,
+        "green_mask": true,
         "pre_delay": 0,
         "post_delay": 0,
         "next": "team_dash_invite_page",
@@ -221,7 +223,8 @@
             83
         ],
         "template": "Team_dash/team_dash_my_help_undone.png",
-        "threshold": 0.95,
+        "green_mask": true,
+        "threshold": 0.93,
         "pre_delay": 0,
         "action": "Click",
         "post_wait_freezes": 500,

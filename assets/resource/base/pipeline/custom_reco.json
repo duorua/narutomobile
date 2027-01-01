@@ -35,7 +35,21 @@
         "recognition": {
             "type": "OCR",
             "param": {
-                "expected": "\\d+"
+                "expected": "\\d+",
+                "replace": [
+                    [
+                        "D",
+                        "0"
+                    ],
+                    [
+                        "o",
+                        "0"
+                    ],
+                    [
+                        "O",
+                        "0"
+                    ]
+                ]
             }
         }
     },

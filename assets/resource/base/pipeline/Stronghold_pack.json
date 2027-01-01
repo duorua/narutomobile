@@ -1,0 +1,439 @@
+{
+    "stronghold_pack": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "stronghold_pack_in_group",
+            "stronghold_pack_in_group_interface",
+            "ninja_guide_returning_player",
+            "ninja_guide_in_ninja_guide",
+            "[JumpBack]open_ninja_guide"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">进入发要塞包子任务</font>"
+        }
+    },
+    "stronghold_pack_in_group_interface": {
+        "recognition": "OCR",
+        "roi": [
+            930,
+            601,
+            118,
+            39
+        ],
+        "expected": "进入组织",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 300,
+            "target": [
+                404,
+                251,
+                491,
+                311
+            ]
+        },
+        "post_delay": 0,
+        "next": [
+            "stronghold_pack_in_group",
+            "stronghold_pack_in_group_interface"
+        ]
+    },
+    "stronghold_pack_in_group": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            37,
+            305,
+            81,
+            69
+        ],
+        "template": "Weekly_win/battle_emoji.png",
+        "green_mask": true,
+        "threshold": 0.8,
+        "pre_delay": 0,
+        "post_delay": 300,
+        "timeout": 5000,
+        "next": "stronghold_pack_find_stronghold_pack",
+        "on_error": "stronghold_pack_not_find_stronghold_pack"
+    },
+    "stronghold_pack_not_find_stronghold_pack": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "back_main_screen_and_stop",
+        "focus": {
+            "Node.Action.Starting": "<font color=\"tomato\">未找到限时点券入口</font>"
+        }
+    },
+    "stronghold_pack_find_stronghold_pack": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            790,
+            372,
+            180,
+            165
+        ],
+        "template": [
+            "Secret_realm_weekly_box/box.png",
+            "Secret_realm_weekly_box/box_waiting.png"
+        ],
+        "method": 10001,
+        "threshold": 0.9,
+        "order_by": "Score",
+        "pre_delay": 0,
+        "action": "Click",
+        "target_offset": [
+            -33,
+            10,
+            0,
+            0
+        ],
+        "post_wait_freezes": {
+            "time": 300,
+            "target": [
+                404,
+                251,
+                491,
+                311
+            ]
+        },
+        "post_delay": 0,
+        "next": [
+            "stronghold_pack_in_pack_interface",
+            "stronghold_pack_direct_done",
+            "stronghold_pack_find_stronghold_pack"
+        ]
+    },
+    "stronghold_pack_in_pack_interface": {
+        "recognition": "OCR",
+        "roi": [
+            550,
+            545,
+            172,
+            69
+        ],
+        "expected": "发放礼包",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "stronghold_pack_to_assign_interface"
+    },
+    "stronghold_pack_direct_done": {
+        "recognition": "OCR",
+        "roi": [
+            671,
+            550,
+            46,
+            37
+        ],
+        "expected": "0/5",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "back_main_screen_and_stop"
+    },
+    "stronghold_pack_to_assign_interface": {
+        "recognition": "OCR",
+        "roi": [
+            550,
+            545,
+            172,
+            69
+        ],
+        "expected": "发放礼包",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 300,
+            "target": [
+                404,
+                251,
+                491,
+                311
+            ]
+        },
+        "post_delay": 0,
+        "next": [
+            "stronghold_pack_in_assign_interface",
+            "stronghold_pack_to_assign_interface"
+        ]
+    },
+    "stronghold_pack_in_assign_interface": {
+        "recognition": "OCR",
+        "roi": [
+            1032,
+            577,
+            150,
+            64
+        ],
+        "expected": "上次分配",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "stronghold_pack_last_assign",
+            "stronghold_pack_to_switch_order"
+        ]
+    },
+    "stronghold_pack_last_assign": {
+        "recognition": "OCR",
+        "roi": [
+            1032,
+            577,
+            150,
+            64
+        ],
+        "expected": "上次分配",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 500,
+            "target": [
+                404,
+                251,
+                491,
+                311
+            ]
+        },
+        "post_delay": 0,
+        "next": [
+            "stronghold_pack_confirm_last_assign",
+            "stronghold_pack_last_assign"
+        ]
+    },
+    "stronghold_pack_confirm_last_assign": {
+        "recognition": "OCR",
+        "roi": [
+            162,
+            204,
+            987,
+            320
+        ],
+        "expected": "确定",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 300,
+            "target": [
+                404,
+                251,
+                491,
+                311
+            ]
+        },
+        "next": [
+            "stronghold_pack_find_stronghold_pack",
+            "stronghold_pack_confirm_last_assign"
+        ]
+    },
+    "stronghold_pack_to_switch_order": {
+        "enabled": false,
+        "max_hit": 10,
+        "recognition": "OCR",
+        "roi": [
+            316,
+            587,
+            133,
+            44
+        ],
+        "expected": "每日",
+        "pre_delay": 0,
+        "action": "Click",
+        "target": [
+            281,
+            601,
+            17,
+            17
+        ],
+        "post_wait_freezes": {
+            "time": 400,
+            "target": [
+                101,
+                357,
+                204,
+                264
+            ]
+        },
+        "post_delay": 0,
+        "next": [
+            "stronghold_pack_switch_order",
+            "stronghold_pack_to_switch_order",
+            "[JumpBack]up_swipe_for_stronghold_pack_switch_order",
+            "[JumpBack]down_swipe_for_stronghold_pack_switch_order"
+        ]
+    },
+    "up_swipe_for_stronghold_pack_switch_order": {
+        "max_hit": 5,
+        "recognition": "OCR",
+        "roi": [
+            135,
+            350,
+            128,
+            39
+        ],
+        "expected": "战力降序",
+        "pre_delay": 0,
+        "action": "Swipe",
+        "begin": [
+            103,
+            555,
+            1,
+            1
+        ],
+        "end": [
+            103,
+            367,
+            1,
+            1
+        ],
+        "post_wait_freezes": {
+            "time": 400,
+            "target": [
+                101,
+                357,
+                204,
+                264
+            ]
+        },
+        "post_delay": 0
+    },
+    "down_swipe_for_stronghold_pack_switch_order": {
+        "max_hit": 5,
+        "recognition": "OCR",
+        "roi": [
+            135,
+            350,
+            128,
+            39
+        ],
+        "expected": "战力升序",
+        "pre_delay": 0,
+        "action": "Swipe",
+        "begin": [
+            103,
+            555,
+            1,
+            1
+        ],
+        "end": [
+            103,
+            367,
+            1,
+            1
+        ],
+        "post_wait_freezes": {
+            "time": 400,
+            "target": [
+                101,
+                357,
+                204,
+                264
+            ]
+        },
+        "post_delay": 0
+    },
+    "stronghold_pack_switch_order": {
+        "max_hit": 10,
+        "recognition": "OCR",
+        "roi": [
+            113,
+            350,
+            170,
+            239
+        ],
+        "expected": "总积分降序",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 400,
+            "target": [
+                101,
+                357,
+                204,
+                264
+            ]
+        },
+        "post_delay": 0,
+        "next": [
+            "stronghold_pack_check_switch_order",
+            "stronghold_pack_to_switch_order"
+        ]
+    },
+    "stronghold_pack_check_switch_order": {
+        "recognition": "OCR",
+        "roi": [
+            93,
+            594,
+            177,
+            34
+        ],
+        "expected": "总积分降序",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "stronghold_pack_add_assign"
+    },
+    "stronghold_pack_add_assign": {
+        "recognition": "ColorMatch",
+        "roi": [
+            1128,
+            200,
+            71,
+            367
+        ],
+        "method": 4,
+        "lower": [
+            2,
+            83,
+            125
+        ],
+        "upper": [
+            22,
+            178,
+            208
+        ],
+        "connected": true,
+        "count": 200,
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 0,
+        "next": [
+            "stronghold_pack_add_assign",
+            "stronghold_pack_add_assign_done"
+        ]
+    },
+    "stronghold_pack_add_assign_done": {
+        "recognition": "OCR",
+        "roi": [
+            775,
+            589,
+            44,
+            39
+        ],
+        "expected": "5/5",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "stronghold_pack_confirm_assign"
+    },
+    "stronghold_pack_confirm_assign": {
+        "recognition": "OCR",
+        "roi": [
+            888,
+            587,
+            79,
+            49
+        ],
+        "expected": "确定",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_wait_freezes": {
+            "time": 300,
+            "target": [
+                404,
+                251,
+                491,
+                311
+            ]
+        },
+        "post_delay": 0,
+        "next": [
+            "stronghold_pack_find_stronghold_pack",
+            "stronghold_pack_confirm_assign"
+        ]
+    }
+}

@@ -106,7 +106,15 @@
         ],
         "pre_delay": 0,
         "action": "Click",
-        "post_delay": 0,
+        "post_wait_freezes": {
+            "time": 300,
+            "target": [
+                46,
+                49,
+                106,
+                670
+            ]
+        },
         "next": [
             "champion_gift_in_champion_gift",
             "champion_gift_to_champion_gift"

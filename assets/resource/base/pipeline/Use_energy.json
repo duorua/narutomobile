@@ -398,6 +398,7 @@
             "use_energy_ez_sweep"
         ],
         "on_error": [
+            "use_energy_title",
             "use_energy_failed"
         ],
         "focus": {
@@ -412,5 +413,29 @@
         "focus": {
             "Node.Action.Starting": "<font color=\"tomato\">扫荡结果无法确认，任务中断，不能判定体力已刷完</font>"
         }
+    },
+    "use_energy_title": {
+        "recognition": "OCR",
+        "roi": [
+            311,
+            503,
+            621,
+            138
+        ],
+        "expected": "前往查看",
+        "pre_delay": 0,
+        "action": "Click",
+        "target": [
+            740,
+            562,
+            106,
+            51
+        ],
+        "post_wait_freezes": 500,
+        "post_delay": 0,
+        "next": [
+            "use_energy_title",
+            "back_main_screen_and_stop"
+        ]
     }
 }

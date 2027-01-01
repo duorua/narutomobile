@@ -8,14 +8,17 @@
 ```bash
 git submodule update --init Android/MaaFwApp
 python tools/prepare_android_pi.py
-python Android/MaaFwApp/scripts/setup_maa_framework.py --abi arm64-v8a --tag v5.15.0
+python Android/MaaFwApp/scripts/setup_maa_framework.py --abi arm64-v8a --tag v6.1.0-rc.1
 python Android/MaaFwApp/scripts/build_agent_bundle.py --out Android/agent-dist \
+    --core-tag 3.13.15-maafw6.1.0-rc.1 \
     --requirements requirements.txt \
-    --exclude ruff --exclude pillow --exclude win32-setctime --exclude colorama --exclude jeepney \
+    --exclude ruff --exclude pillow --exclude opencv-python --exclude win32-setctime --exclude colorama --exclude jeepney \
     --require pillow==11.0.0 --extra-index-url https://chaquo.com/pypi-13.1/
 ```
 
-`prepare_android_pi.py` 会顺带拉 OCR（`tools/ci/configure.py`），没有模型识别会空转。
+Android 公开包和内部验证包都使用 NCNN CPU。MaaFwApp 从 `Android/profile.yaml` 的 `inference: ncnn` 选择后端。脚本从 MaaCommonAssets 的固定提交下载 PP-OCRv6 small 的模型和字典，逐文件校验后放入 `Android/pi-root/resource/base/model/ocr/`。
+
+桌面端仍使用原有的 ONNX 下载流程。
 
 在 `Android/MaaFwApp/local.properties` 里写（子模块自己的，不进 git）：
 
@@ -37,7 +40,7 @@ python tools/prepare_android_pi.py
 # 正式包：本地 release 默认支持 arm64-v8a + x86_64；发版 CI 只产出 arm64-v8a 的 APK
 # 本地只打单架构时，在 local.properties 里写 build.releaseAbi=<abi>，
 # 并把 MaaFramework / agent 也只铺该 ABI（--abi <abi>）
-python Android/MaaFwApp/scripts/setup_maa_framework.py --tag v5.15.0
+python Android/MaaFwApp/scripts/setup_maa_framework.py --tag v6.1.0-rc.1
 ./Android/MaaFwApp/gradlew.bat -p Android/MaaFwApp :app:assembleRelease
 ```
 

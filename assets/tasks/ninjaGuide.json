@@ -44,7 +44,6 @@
             ],
             "default_case": "开"
         },
-
         "忍界指引寻找组织": {
             "type": "select",
             "description": "这个选项不需要选择,开启从奖励中心进入之后会改变进入方式",
@@ -219,7 +218,7 @@
                                 "train_road_entry",
                                 "train_road_award",
                                 "train_road_sweeping",
-                                "[JumpBack]ninja_guide_to_funtion_retry"
+                                "ninja_guide_to_funtion_retry"
                             ]
                         },
                         "ninja_guide_returning_player_find_funtion_entry": {
@@ -276,6 +275,8 @@
                         },
                         "ninja_guide_to_funtion_entry": {
                             "next": [
+                                "secret_realm_ticket_insufficient",
+                                "secret_realm_sweep_lobby",
                                 "secret_realm_create_room",
                                 "ninja_guide_to_funtion_entry"
                             ]
@@ -302,6 +303,8 @@
                         },
                         "ninja_guide_returning_player_to_funtion_entry": {
                             "next": [
+                                "secret_realm_ticket_insufficient",
+                                "secret_realm_sweep_lobby",
                                 "secret_realm_create_room",
                                 "ninja_guide_returning_player_to_funtion_entry"
                             ]
@@ -341,7 +344,8 @@
                         "ninja_guide_to_funtion_entry": {
                             "next": [
                                 "secret_realm_weekly_box_create_room",
-                                "secret_realm_weekly_box_ac_entry_undone"
+                                "secret_realm_weekly_box_ac_entry_undone",
+                                "ninja_guide_to_funtion_entry"
                             ]
                         },
                         "ninja_guide_returning_player_find_funtion_entry": {
@@ -780,6 +784,64 @@
             ],
             "default_case": "开"
         },
+        "忍界指引寻找组织(发要塞包)": {
+            "type": "select",
+            "description": "开启后通过忍界指引自动进入组织界面。",
+            "cases": [
+                {
+                    "name": "开",
+                    "pipeline_override": {
+                        "ninja_guide_find_funtion_entry": {
+                            "roi": [
+                                120,
+                                68,
+                                98,
+                                585
+                            ],
+                            "expected": [
+                                "组织"
+                            ]
+                        },
+                        "ninja_guide_in_funtion_entry": {
+                            "expected": [
+                                "组织"
+                            ]
+                        },
+                        "ninja_guide_to_funtion_entry": {
+                            "next": [
+                                "stronghold_pack_in_group_interface",
+                                "no_group",
+                                "ninja_guide_to_funtion_entry"
+                            ]
+                        },
+                        "ninja_guide_returning_player_find_funtion_entry": {
+                            "roi": [
+                                306,
+                                100,
+                                83,
+                                558
+                            ],
+                            "expected": [
+                                "组织"
+                            ]
+                        },
+                        "ninja_guide_returning_player_in_funtion_entry": {
+                            "expected": [
+                                "组织"
+                            ]
+                        },
+                        "ninja_guide_returning_player_to_funtion_entry": {
+                            "next": [
+                                "stronghold_pack_in_group_interface",
+                                "no_group",
+                                "ninja_guide_returning_player_to_funtion_entry"
+                            ]
+                        }
+                    }
+                }
+            ],
+            "default_case": "开"
+        },
         "忍界指引寻找冠军送礼": {
             "type": "select",
             "description": "这个选项不需要选择",
@@ -836,6 +898,134 @@
                         "ninja_guide_returning_player_to_funtion_entry": {
                             "next": [
                                 "champion_gift_to_event_center",
+                                "ninja_guide_returning_player_to_funtion_entry"
+                            ]
+                        }
+                    }
+                }
+            ],
+            "default_case": "开"
+        },
+        "忍界指引寻找赛事竞猜币": {
+            "type": "select",
+            "description": "这个选项不需要选择",
+            "cases": [
+                {
+                    "name": "开",
+                    "pipeline_override": {
+                        "ninja_guide_find_funtion_entry": {
+                            "expected": [
+                                "忍者大赛"
+                            ],
+                            "replace": [
+                                [
+                                    "丑",
+                                    "忍"
+                                ],
+                                [
+                                    "双",
+                                    "忍"
+                                ]
+                            ]
+                        },
+                        "ninja_guide_in_funtion_entry": {
+                            "expected": [
+                                "忍者大赛"
+                            ],
+                            "replace": [
+                                [
+                                    "丑",
+                                    "忍"
+                                ],
+                                [
+                                    "双",
+                                    "忍"
+                                ]
+                            ]
+                        },
+                        "ninja_guide_to_funtion_entry": {
+                            "next": [
+                                "betting_coin_to_event_center",
+                                "ninja_guide_to_funtion_entry"
+                            ]
+                        },
+                        "ninja_guide_returning_player_find_funtion_entry": {
+                            "expected": [
+                                "忍者大赛"
+                            ]
+                        },
+                        "ninja_guide_returning_player_in_funtion_entry": {
+                            "expected": [
+                                "忍者大赛"
+                            ]
+                        },
+                        "ninja_guide_returning_player_to_funtion_entry": {
+                            "next": [
+                                "betting_coin_to_event_center",
+                                "ninja_guide_returning_player_to_funtion_entry"
+                            ]
+                        }
+                    }
+                }
+            ],
+            "default_case": "开"
+        },
+        "忍界指引寻找赛事观赛": {
+            "type": "select",
+            "description": "这个选项不需要选择",
+            "cases": [
+                {
+                    "name": "开",
+                    "pipeline_override": {
+                        "ninja_guide_find_funtion_entry": {
+                            "expected": [
+                                "忍者大赛"
+                            ],
+                            "replace": [
+                                [
+                                    "丑",
+                                    "忍"
+                                ],
+                                [
+                                    "双",
+                                    "忍"
+                                ]
+                            ]
+                        },
+                        "ninja_guide_in_funtion_entry": {
+                            "expected": [
+                                "忍者大赛"
+                            ],
+                            "replace": [
+                                [
+                                    "丑",
+                                    "忍"
+                                ],
+                                [
+                                    "双",
+                                    "忍"
+                                ]
+                            ]
+                        },
+                        "ninja_guide_to_funtion_entry": {
+                            "next": [
+                                "event_watch_to_event_center",
+                                "ninja_guide_to_funtion_entry"
+                            ]
+                        },
+                        "ninja_guide_returning_player_find_funtion_entry": {
+                            "expected": [
+                                "忍者大赛"
+                            ]
+                        },
+                        "ninja_guide_returning_player_in_funtion_entry": {
+                            "expected": [
+                                "忍者大赛"
+                            ]
+                        },
+                        "ninja_guide_returning_player_to_funtion_entry": {
+                            "next": [
+                                "event_watch_to_event_center",
                                 "ninja_guide_returning_player_to_funtion_entry"
                             ]
                         }

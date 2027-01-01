@@ -1,4 +1,9 @@
 {
+    "weekly_win_before_main_task": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "weekly_win"
+    },
     "weekly_win": {
         "pre_delay": 0,
         "post_delay": 0,
@@ -244,6 +249,8 @@
             "weekly_win_success",
             "[JumpBack]weekly_win_rank_up",
             "[JumpBack]loading_page",
+            "[JumpBack]battle_again",
+            "[JumpBack]weekly_win_yamanaka_ino",
             "win_counter"
         ],
         "focus": {
@@ -265,6 +272,10 @@
         "post_delay": 0,
         "next": [
             "go_to_war_again",
+            "[JumpBack]weekly_win_rank_up",
+            "[JumpBack]loading_page",
+            "[JumpBack]battle_again",
+            "[JumpBack]weekly_win_yamanaka_ino",
             "weekly_win_stop"
         ]
     },
@@ -305,7 +316,13 @@
     "weekly_win_stop": {
         "pre_delay": 0,
         "post_delay": 0,
-        "next": "back_main_screen_and_stop",
+        "next": [
+            "[JumpBack]weekly_win_rank_up",
+            "[JumpBack]loading_page",
+            "[JumpBack]battle_again",
+            "[JumpBack]weekly_win_yamanaka_ino",
+            "back_main_screen_and_stop"
+        ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">决斗场任务结束</font>"
         }
@@ -422,12 +439,38 @@
         "action": "Click",
         "repeat": 2,
         "post_delay": 500,
+        "timeout": 10000,
         "next": [
             "weekly_win_preset_confirm",
             "weekly_win_switch_preset"
         ],
+        "on_error": [
+            "weekly_win_switch_preset_fallback"
+        ],
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">切换预设:选择预设页签</font>"
+        }
+    },
+    "weekly_win_switch_preset_fallback": {
+        "recognition": "OCR",
+        "roi": [
+            802,
+            92,
+            462,
+            60
+        ],
+        "expected": [
+            "1"
+        ],
+        "pre_delay": 0,
+        "action": "Click",
+        "repeat": 2,
+        "post_delay": 500,
+        "next": [
+            "weekly_win_preset_confirm"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">切换预设:下标无效,按名称首个匹配重试</font>"
         }
     },
     "weekly_win_preset_confirm": {
@@ -520,6 +563,32 @@
         "inverse": true,
         "pre_delay": 0,
         "post_delay": 0
+    },
+    "weekly_win_yamanaka_ino": {
+        "recognition": "OCR",
+        "roi": [
+            377,
+            382,
+            637,
+            39
+        ],
+        "expected": [
+            "最高延迟",
+            "平均延迟",
+            "卡顿次数"
+        ],
+        "pre_delay": 0,
+        "action": "Click",
+        "target": [
+            674,
+            63,
+            54,
+            39
+        ],
+        "post_delay": 300,
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DarkGoldenRod\">出井野了</font>"
+        }
     },
     "weekly_win_fail": {
         "recognition": "TemplateMatch",
@@ -1281,5 +1350,171 @@
         "focus": {
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">匹配首胜任务未完成</font>"
         }
+    },
+    "weekly_win_set_match_bot": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "set_match_bot_enter",
+            "[JumpBack]back_main_screen_before_task"
+        ],
+        "focus": {
+            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">开始周胜任务</font>"
+        }
+    },
+    "set_match_bot_enter": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            14,
+            113,
+            98,
+            74
+        ],
+        "template": "SharedNode/settings.png",
+        "green_mask": true,
+        "method": 10001,
+        "threshold": 0.95,
+        "pre_delay": 0,
+        "action": "Click",
+        "target_offset": [
+            24,
+            7,
+            -29,
+            -32
+        ],
+        "post_wait_freezes": 300,
+        "post_delay": 0,
+        "next": [
+            "set_match_bot_in_set",
+            "set_match_bot_enter"
+        ]
+    },
+    "set_match_bot_in_set": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            133,
+            382,
+            229,
+            145
+        ],
+        "template": "Switch_account/emo.png",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "set_match_bot_to_advance_set",
+            "set_match_bot_in_advance_set"
+        ]
+    },
+    "set_match_bot_to_advance_set": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            133,
+            382,
+            229,
+            145
+        ],
+        "template": "Switch_account/emo.png",
+        "pre_delay": 0,
+        "action": "Click",
+        "target_offset": [
+            18,
+            -135,
+            -42,
+            -2
+        ],
+        "post_delay": 300,
+        "next": [
+            "set_match_bot_in_advance_set",
+            "set_match_bot_to_advance_set"
+        ]
+    },
+    "set_match_bot_in_advance_set": {
+        "recognition": "OCR",
+        "roi": [
+            341,
+            217,
+            140,
+            271
+        ],
+        "expected": "音量",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "set_match_bot_advance_set_down_below",
+            "[JumpBack]swipe_for_set_match_bot_advance_set_down_below"
+        ]
+    },
+    "swipe_for_set_match_bot_advance_set_down_below": {
+        "max_hit": 10,
+        "recognition": "TemplateMatch",
+        "roi": [
+            133,
+            382,
+            229,
+            145
+        ],
+        "template": "Switch_account/emo.png",
+        "pre_delay": 0,
+        "action": "Swipe",
+        "begin": [
+            1101,
+            513,
+            10,
+            10
+        ],
+        "end": [
+            1113,
+            187,
+            10,
+            10
+        ],
+        "duration": 200,
+        "post_delay": 400
+    },
+    "set_match_bot_advance_set_down_below": {
+        "recognition": "OCR",
+        "roi": [
+            325,
+            567,
+            397,
+            51
+        ],
+        "expected": "跨平台匹配",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "set_match_bot_advance_set_check",
+            "set_match_bot_advance_set_not_check"
+        ]
+    },
+    "set_match_bot_advance_set_check": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            1019,
+            280,
+            61,
+            54
+        ],
+        "template": "Use_energy_forge_gear/check.png",
+        "pre_delay": 0,
+        "action": "Click",
+        "post_delay": 500,
+        "next": [
+            "set_match_bot_advance_set_not_check",
+            "set_match_bot_advance_set_check"
+        ]
+    },
+    "set_match_bot_advance_set_not_check": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            1019,
+            280,
+            61,
+            54
+        ],
+        "template": "Use_energy_forge_gear/not_check.png",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "weekly_win"
     }
 }
