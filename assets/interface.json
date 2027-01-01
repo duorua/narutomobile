@@ -112,6 +112,7 @@
         "tasks/switchAccountAndroid.json",
         "tasks/exitNaruto.json",
         "tasks/stronghold.json",
+        "tasks/strongholdPack.json",
         "tasks/skyGround.json",
         "tasks/moreGameplay.json",
         "tasks/rebelNinja.json",

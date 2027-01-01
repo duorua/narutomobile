@@ -3,6 +3,7 @@
         {
             "name": "轻松季(beta)",
             "entry": "easy_season",
+            "description": "通常可以完成招财,免费招募,排行榜,月签到,体力赠送任务",
             "group": [
                 "event"
             ],

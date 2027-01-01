@@ -121,7 +121,7 @@
         },
         "情报社出错跳过": {
             "type": "switch",
-            "description": "会尽力保证跳出卡死界面,跳过之后将不会报错",
+            "description": "会尽力保证跳出卡死界面,跳过之后将不会报错;情报社多次尝试无法打开时候会报错",
             "cases": [
                 {
                     "name": "No"
@@ -130,6 +130,7 @@
                     "name": "Yes",
                     "pipeline_override": {
                         "click_club_icon": {
+                            "max_hit": 10,
                             "next": [
                                 "check_surf_post",
                                 "[JumpBack]surf_post",

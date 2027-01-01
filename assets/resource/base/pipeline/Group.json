@@ -541,25 +541,6 @@
             "Node.Action.Starting": "<font color=\"DeepSkyBlue\">前往追击晓组织</font>"
         }
     },
-    "pursuit_dawn_organization_done": {
-        "recognition": "TemplateMatch",
-        "roi": [
-            98,
-            162,
-            137,
-            205
-        ],
-        "template": "Group/dawn_organization_done.png",
-        "threshold": 0.95,
-        "pre_delay": 0,
-        "post_delay": 0,
-        "next": [
-            "back_main_screen_and_stop"
-        ],
-        "focus": {
-            "Node.Action.Starting": "<font color=\"DeepSkyBlue\">追击晓组织已完成</font>"
-        }
-    },
     "pursuit_dawn_organization_award": {
         "recognition": "TemplateMatch",
         "roi": [
