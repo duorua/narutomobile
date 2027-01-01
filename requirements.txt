@@ -16,7 +16,7 @@ loguru==0.7.3
     #   notify-py
 maaagentbinary==1.0.1
     # via maafw
-maafw==5.16.1
+maafw==6.1.0rc1
     # via maaautonaruto
 nodeenv==1.10.0
     # via pyright

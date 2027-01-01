@@ -84,7 +84,7 @@ dev = [
 requires-dist = [
     { name = "json-with-comments", specifier = ">=1.2.10" },
     { name = "loguru", specifier = ">=0.7.3" },
-    { name = "maafw", specifier = "==5.16.1" },
+    { name = "maafw", specifier = "==6.1.0rc1" },
     { name = "notify-py", specifier = ">=0.3.2" },
     { name = "opencv-python", specifier = ">=5.0.0.93" },
     { name = "pillow", specifier = ">=12.0.0" },
@@ -100,7 +100,7 @@ dev = [
 
 [[package]]
 name = "maafw"
-version = "5.16.1"
+version = "6.1.0rc1"
 source = { registry = "https://mirrors.cloud.tencent.com/pypi/simple" }
 dependencies = [
     { name = "maaagentbinary" },
@@ -108,12 +108,12 @@ dependencies = [
     { name = "strenum" },
 ]
 wheels = [
-    { url = "https://mirrors.cloud.tencent.com/pypi/packages/e1/45/f1ec971246c0a9c883cc6e10dbeb7fe54ca9bec27fa33ec0cf51c0f2971d/maafw-5.16.1-py3-none-macosx_13_0_arm64.whl", hash = "sha256:c8d8411d7a9b2f60310427c65b886964335df8cb667e1bf923ed79ee0a77c776" },
-    { url = "https://mirrors.cloud.tencent.com/pypi/packages/79/58/c2a13e670772a5fde85af8fefb3558674524d00f74c19e35bb4a6ea0a72c/maafw-5.16.1-py3-none-macosx_13_0_x86_64.whl", hash = "sha256:f9a26f3744ebb511ada411cc323821806191bc7e72fa6256df6eae2a919a7b94" },
-    { url = "https://mirrors.cloud.tencent.com/pypi/packages/2b/17/f5d29978c968c8119ec20708eb0f79e0f848238d42fa575729052744bb0a/maafw-5.16.1-py3-none-manylinux2014_aarch64.whl", hash = "sha256:8c0683470a977b093eaf07d6e146326befaf8684a7d5f6502d8d36b402a03f50" },
-    { url = "https://mirrors.cloud.tencent.com/pypi/packages/d0/fd/4ea23a41817328a03c1026e1e0286940b83d1e78392dc6cba27c802b8612/maafw-5.16.1-py3-none-manylinux2014_x86_64.whl", hash = "sha256:f76bdb15c4e60fe98287e90cea6a701e2380775e91aac5822aa85ac53f0684ca" },
-    { url = "https://mirrors.cloud.tencent.com/pypi/packages/0d/78/661b155b1acfeafd76355a2854af825278640f65267c1513405ddc93ba6b/maafw-5.16.1-py3-none-win_amd64.whl", hash = "sha256:9efea4b3f50cab0bcea713bf4a8dc0a1e5e01136e3c84a0d22031ee6e4afb1b4" },
-    { url = "https://mirrors.cloud.tencent.com/pypi/packages/ed/a7/f698399bc0355ab804668263095cdb58135420c02565508d4189b79cd50d/maafw-5.16.1-py3-none-win_arm64.whl", hash = "sha256:97d27c5230ece3df0eb3ad50444ef1a3e45e5e1d30f7c256a6a0c2611e8fa95a" },
+    { url = "https://mirrors.cloud.tencent.com/pypi/packages/be/02/b38cd209a2392909f41a829166606986911a6fe0f8b0e8c0bbdd51b195b9/maafw-6.1.0rc1-py3-none-macosx_13_0_arm64.whl", hash = "sha256:c40e77323356dd961eb92720813968ce238d8d4505982fd9368b8e4235c9c4e2" },
+    { url = "https://mirrors.cloud.tencent.com/pypi/packages/f8/07/1bb008924c6046ef2abf16bd06a5427ed25aa90c46a618bb1f18aabe83c2/maafw-6.1.0rc1-py3-none-macosx_13_0_x86_64.whl", hash = "sha256:84b4caa6ace13d31a5d0911bf8a8306a4142ff7a980d62e86a7f19d00a0df16c" },
+    { url = "https://mirrors.cloud.tencent.com/pypi/packages/07/12/157aa853434a57b75caec37ea25a13e74161d5a60453e99fc95843514470/maafw-6.1.0rc1-py3-none-manylinux2014_aarch64.whl", hash = "sha256:38c7e01ddab2dee9c08e2ea58b6117561d67bba7172d8eb1ced616f971e6c4ed" },
+    { url = "https://mirrors.cloud.tencent.com/pypi/packages/12/df/64c3847eda45e9a7be845f2b64768140ddee5d9ff7ed6484337ff307504a/maafw-6.1.0rc1-py3-none-manylinux2014_x86_64.whl", hash = "sha256:46ac2752d0b7a47d651a98a4f61708d38c94a784390f8ac35166fa06b471e65d" },
+    { url = "https://mirrors.cloud.tencent.com/pypi/packages/0c/3c/e34649d3a2cc30499d56dd52741b9568629f8f2c391b681abdea4fe49ba4/maafw-6.1.0rc1-py3-none-win_amd64.whl", hash = "sha256:3b8d33d7b6995ba9be0ed46a5fcebe7469f93563081a70ee796f72c3748f71dd" },
+    { url = "https://mirrors.cloud.tencent.com/pypi/packages/dd/de/b0667284541a667be17e490be189531f53250cb2bfdff28e7f31a1a4a771/maafw-6.1.0rc1-py3-none-win_arm64.whl", hash = "sha256:6ed4bd079c7ebcfa9109e0490a7cf9b31e3176ee3b42437ddc17e199856bc00d" },
 ]
 
 [[package]]

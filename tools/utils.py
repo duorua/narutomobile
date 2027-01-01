@@ -1,4 +1,5 @@
 import os
+import re
 from pathlib import Path
 from urllib import request
 
@@ -13,6 +14,16 @@ def get_maafw_version():
                 return line.split("==", 1)[1].split(";")[0].strip()
 
     raise ValueError(f"MaaFramework not found in {requirements_path}")
+
+
+def get_maafw_release_tag():
+    version = get_maafw_version()
+    prerelease = re.fullmatch(r"(\d+\.\d+\.\d+)(a|b|rc)(\d+)", version)
+    if prerelease:
+        stages = {"a": "alpha", "b": "beta", "rc": "rc"}
+        base, stage, number = prerelease.groups()
+        version = f"{base}-{stages[stage]}.{number}"
+    return f"v{version}"
 
 
 def get_proxy_url():
