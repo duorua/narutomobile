@@ -183,8 +183,8 @@ def install_mfa():
         release_info = release_info[0]
         version = release_info["tag_name"]
 
-    suffix = ".zip" if arch.startswith("win-") else ".tar.gz"
-    archive_name = f"MFAAvalonia-{version}-{arch}{suffix}"
+    extension = "zip" if arch.startswith("win-") else "tar.gz"
+    archive_name = f"MFAAvalonia-{version}-{arch}.{extension}"
     cache_path = TEMP_DIR / archive_name
     if not cache_path.exists():
         download_mfa_release(version, archive_name, cache_path)

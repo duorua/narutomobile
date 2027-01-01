@@ -3,6 +3,7 @@
         {
             "name": "轻松助手",
             "entry": "easy_helper",
+            "description": "通常可以完成招财,免费招募,排行榜,月签到,体力赠送,小队任务",
             "group": [
                 "event"
             ],

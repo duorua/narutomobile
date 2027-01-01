@@ -193,11 +193,11 @@
         },
         "post_delay": 0,
         "next": [
-            "stronghold_pack_confrim_last_assign",
+            "stronghold_pack_confirm_last_assign",
             "stronghold_pack_last_assign"
         ]
     },
-    "stronghold_pack_confrim_last_assign": {
+    "stronghold_pack_confirm_last_assign": {
         "recognition": "OCR",
         "roi": [
             162,
@@ -219,7 +219,7 @@
         },
         "next": [
             "stronghold_pack_find_stronghold_pack",
-            "stronghold_pack_confrim_last_assign"
+            "stronghold_pack_confirm_last_assign"
         ]
     },
     "stronghold_pack_to_switch_order": {
