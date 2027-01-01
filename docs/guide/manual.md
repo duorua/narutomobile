@@ -18,6 +18,39 @@
 3. 关闭模拟器的后台保活和网络桥接功能，这些功能可能导致连接异常或者点击错位。
 4. 部分模拟器更新后可能自动重新开启上述功能，更新后请重新检查。
 
+### ModAVD
+
+桌面版 MAN 使用 MaaFramework 6.0.0 及以上版本时，可通过 `EmulatorExtras` 使用 ModAVD 原生多点触控。先在管理器中启动目标实例，再在 MAN 选择「连接模拟器」并刷新设备。
+
+#### Windows 自动连接
+
+选择与实例编号对应的 `emu-<编号>-ModAVD`，将「连接设置」中的触控模式和捕获模式都设为 `Default`。详见 [ModAVD 连接指南](https://modavd.github.io/guide/maafw)。
+
+#### Linux x64 手动连接
+
+> [!IMPORTANT]
+> Linux 上的 Android 17 Preview 37.1.11 与 ModAVDExtras 1.0.2 无法建立原生连接。使用该引擎时，请直接按第 2 步填写普通 ADB 连接，触控选 `MaaTouch`，捕获选 `Encode`，跳过原生配置。`AdbShell` 无法执行「丰饶之间」的多指连招。
+
+1. 确认 ModAVD 目录下有 `extras/libmodavd_extras.so`。若安装包未附带该文件，可从 [ModAVDExtras 官方发布页](https://github.com/ModAVD/ModAVDExtras/releases) 获取对应平台的库。
+2. 打开设备旁的 ADB 编辑器，选择 ModAVD 目录下的 `sdk/platform-tools/adb`，从管理器复制目标实例的 ADB 地址。
+3. 在「ADB 配置」中填入以下 JSON，将 `/opt/ModAVD` 改为实际包含 `extras` 目录的绝对路径。
+
+   ```json
+   { "extras": { "modavd": { "enable": true, "path": "/opt/ModAVD" } } }
+   ```
+
+4. 保存后将触控模式设为 `EmulatorExtras`，捕获模式先选 `Encode`，再重新连接。若引擎支持共享画面，也可将捕获模式改为 `EmulatorExtras`。切换到其他模拟器时，请将两种模式恢复为 `Default`。
+
+#### 可选的命令行检查
+
+在已部署 Python 环境的 Linux 版 MAN 目录中运行以下命令，替换安装路径和实例 ADB 地址。库放在其他目录时，可用 `--lib` 指定可信的动态库文件。
+
+```bash
+.venv/bin/python check_modavd.py /opt/ModAVD 127.0.0.1:20011
+```
+
+脚本仅检查原生输入连接和一次 `Encode` 截图，成功后输出可粘贴到「ADB 配置」的 JSON。它不会运行任务或发送触控事件。首次使用时，请在空白测试应用中确认实际落点。
+
 ## 启动软件
 
 1. 运行`MFAAvalonia.exe`，学习软件入门指引教程。
