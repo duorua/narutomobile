@@ -1,0 +1,111 @@
+{
+    "task": [
+        {
+            "name": "发要塞包",
+            "entry": "stronghold_pack",
+            "default_check": false,
+            "description": "测试功能;目前只适配只占领一个要塞的情况;不支持跨服要塞;你需要非常小心,MaaAutoNaruto不会对任何损失负责",
+            "group": [
+                "weekly"
+            ],
+            "option": [
+                "分配方式",
+                "忍界指引寻找组织(发要塞包)"
+            ]
+        }
+    ],
+    "option": {
+        "分配方式": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "上次分配"
+                },
+                {
+                    "name": "按排序发",
+                    "description": "选择对应排序的前五名成员分配",
+                    "option": [
+                        "按排序发要塞包"
+                    ],
+                    "pipeline_override": {
+                        "stronghold_pack_last_assign": {
+                            "enabled": false
+                        },
+                        "stronghold_pack_to_switch_order": {
+                            "enabled": true
+                        }
+                    }
+                }
+            ],
+            "default_case": "上次分配"
+        },
+        "按排序发要塞包": {
+            "type": "select",
+            "description": "选择对应排序的前五名成员分配",
+            "cases": [
+                {
+                    "name": "总积分降序"
+                },
+                {
+                    "name": "要塞积分降序",
+                    "pipeline_override": {
+                        "stronghold_pack_switch_order": {
+                            "expected": "要塞积分降序"
+                        },
+                        "stronghold_pack_check_switch_order": {
+                            "expected": "要塞积分降序"
+                        }
+                    }
+                },
+                {
+                    "name": "战力降序",
+                    "pipeline_override": {
+                        "stronghold_pack_switch_order": {
+                            "expected": "战力降序"
+                        },
+                        "stronghold_pack_check_switch_order": {
+                            "expected": "战力降序"
+                        }
+                    }
+                },
+                {
+                    "name": "战力升序",
+                    "description": "根本没有这种分配方式",
+                    "pipeline_override": {
+                        "stronghold_pack_switch_order": {
+                            "expected": "战力升序"
+                        },
+                        "stronghold_pack_check_switch_order": {
+                            "expected": "战力升序"
+                        }
+                    }
+                },
+                {
+                    "name": "总积分升序",
+                    "pipeline_override": {
+                        "description": "根本没有这种分配方式",
+                        "stronghold_pack_switch_order": {
+                            "expected": "总积分升序"
+                        },
+                        "stronghold_pack_check_switch_order": {
+                            "expected": "总积分升序"
+                        }
+                    }
+                },
+                {
+                    "name": "要塞积分升序",
+                    "pipeline_override": {
+                        "description": "根本没有这种分配方式",
+                        "stronghold_pack_switch_order": {
+                            "expected": "要塞积分升序"
+                        },
+                        "stronghold_pack_check_switch_order": {
+                            "expected": "要塞积分升序"
+                        }
+                    }
+                }
+            ]
+        },
+        "default_case": "总积分降序"
+    }
+}
