@@ -4,6 +4,8 @@
 
 assets: pi-root
 
+inference: ncnn
+
 include:
   - interface.json
   - resource/**
