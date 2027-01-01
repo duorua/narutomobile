@@ -41,7 +41,6 @@
         },
         "按排序发要塞包": {
             "type": "select",
-            "description": "选择对应排序的前五名成员分配",
             "cases": [
                 {
                     "name": "总积分降序"
@@ -82,8 +81,8 @@
                 },
                 {
                     "name": "总积分升序",
+                    "description": "根本没有这种分配方式",
                     "pipeline_override": {
-                        "description": "根本没有这种分配方式",
                         "stronghold_pack_switch_order": {
                             "expected": "总积分升序"
                         },
@@ -94,8 +93,8 @@
                 },
                 {
                     "name": "要塞积分升序",
+                    "description": "根本没有这种分配方式",
                     "pipeline_override": {
-                        "description": "根本没有这种分配方式",
                         "stronghold_pack_switch_order": {
                             "expected": "要塞积分升序"
                         },
@@ -104,8 +103,8 @@
                         }
                     }
                 }
-            ]
-        },
-        "default_case": "总积分降序"
+            ],
+            "default_case": "总积分降序"
+        }
     }
 }
