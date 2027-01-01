@@ -204,7 +204,7 @@ def install_mfa():
                 print("文件大小仍然小于50MB，下载失败，退出安装")
                 sys.exit(1)
 
-    if suffix == ".zip":
+    if extension == "zip":
         shutil.unpack_archive(cache_path, args.install_dir)
     else:
         shutil.unpack_archive(cache_path, args.install_dir, filter="data")
