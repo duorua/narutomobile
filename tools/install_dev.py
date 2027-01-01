@@ -7,19 +7,18 @@ import subprocess
 import sys
 import urllib.request as request
 from pathlib import Path
-from zipfile import ZipFile
 
-sys.path.insert(0, Path(__file__).parent.__str__())
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, (Path(__file__).parent / "ci").__str__())
 
-from ci.install import (
+from tools.ci.install import (
     install_agent,
     install_maafw,
     install_resource,
 )
-from utils import download
+from tools.utils import download
 
-DEFAULT_MFA_VERSION = "v2.16.6"
+DEFAULT_MFA_VERSION = "v2.17.1"
 GHPROXY_URL = "https://gh-proxy.natsuu.top/"
 
 parser = argparse.ArgumentParser(description="Install MaaFramework to install directory")
@@ -184,12 +183,13 @@ def install_mfa():
         release_info = release_info[0]
         version = release_info["tag_name"]
 
-    archive_name = f"MFAAvalonia-{version}-{arch}.zip"
+    suffix = ".zip" if arch.startswith("win-") else ".tar.gz"
+    archive_name = f"MFAAvalonia-{version}-{arch}{suffix}"
     cache_path = TEMP_DIR / archive_name
     if not cache_path.exists():
         download_mfa_release(version, archive_name, cache_path)
     else:
-        print(f"MFAAvalonia-{version}-{arch}.zip already exists.")
+        print(f"{archive_name} already exists.")
         size = cache_path.stat().st_size
         MB = 1024 * 1024
         if size < 50 * MB:
@@ -204,8 +204,10 @@ def install_mfa():
                 print("文件大小仍然小于50MB，下载失败，退出安装")
                 sys.exit(1)
 
-    with ZipFile(cache_path, "r") as zip_ref:
-        zip_ref.extractall(args.install_dir)
+    if suffix == ".zip":
+        shutil.unpack_archive(cache_path, args.install_dir)
+    else:
+        shutil.unpack_archive(cache_path, args.install_dir, filter="data")
 
 
 def main():

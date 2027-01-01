@@ -348,11 +348,16 @@ def get_digit_count(context: Context, image: ndarray, roi: list[int], default=No
 
 def cleanup_maafw_bak_logs(keep_count: int, target_debug_dir: Path = debug_dir) -> datetime | None:
     """
-    清理旧的 maafw.bak.*.log 文件,保留最新的 keep_count 个。
+    清理 MaaFramework 5 的 .log 和 6 的 .log.gz 备份，合计保留最新的 keep_count 个。
     返回最旧备份日志的时间作为后续日志/图片清理的基准;
     无法确定最旧日志时返回 None,调用方应跳过日志/图片清理。
     """
-    log_files = list(target_debug_dir.glob("maafw.bak.*.log"))
+    log_files = [
+        path
+        for pattern in ("maafw.bak.*.log", "maafw.bak.*.log.gz")
+        for path in target_debug_dir.glob(pattern)
+        if path.is_file() and not path.is_symlink()
+    ]
     print(f"[日志清理] ({target_debug_dir}) 找到日志总数: {len(log_files)}")
     if not log_files:
         print("[日志清理] 无符合格式的日志,无法确定最旧日志,跳过日志/图片清理")
