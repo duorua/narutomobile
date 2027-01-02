@@ -88,7 +88,42 @@
             0
         ],
         "post_wait_freezes": {
-            "time": 300,
+            "time": 500,
+            "target": [
+                404,
+                251,
+                491,
+                311
+            ]
+        },
+        "post_delay": 0,
+        "next": [
+            "stronghold_pack_wait_assign",
+            "stronghold_pack_all_assign",
+            "stronghold_pack_in_pack_interface",
+            "stronghold_pack_direct_done",
+            "stronghold_pack_find_stronghold_pack"
+        ]
+    },
+    "stronghold_pack_wait_assign": {
+        "recognition": "OCR",
+        "roi": [
+            252,
+            395,
+            795,
+            108
+        ],
+        "expected": "待分配",
+        "pre_delay": 0,
+        "action": "Click",
+        "target_offset": [
+            33,
+            -46,
+            -54,
+            -10
+        ],
+        "post_wait_freezes": {
+            "time": 600,
             "target": [
                 404,
                 251,
@@ -99,9 +134,22 @@
         "post_delay": 0,
         "next": [
             "stronghold_pack_in_pack_interface",
-            "stronghold_pack_direct_done",
-            "stronghold_pack_find_stronghold_pack"
+            "stronghold_pack_wait_assign",
+            "stronghold_pack_all_assign"
         ]
+    },
+    "stronghold_pack_all_assign": {
+        "recognition": "OCR",
+        "roi": [
+            252,
+            395,
+            795,
+            108
+        ],
+        "expected": "已分配",
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": "back_main_screen_and_stop"
     },
     "stronghold_pack_in_pack_interface": {
         "recognition": "OCR",
@@ -158,12 +206,12 @@
     "stronghold_pack_in_assign_interface": {
         "recognition": "OCR",
         "roi": [
-            1032,
-            577,
-            150,
-            64
+            316,
+            587,
+            133,
+            44
         ],
-        "expected": "上次分配",
+        "expected": "每日",
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
@@ -413,10 +461,10 @@
     "stronghold_pack_confirm_assign": {
         "recognition": "OCR",
         "roi": [
-            888,
-            587,
-            79,
-            49
+            824,
+            582,
+            392,
+            53
         ],
         "expected": "确定",
         "pre_delay": 0,
@@ -432,6 +480,8 @@
         },
         "post_delay": 0,
         "next": [
+            "stronghold_pack_wait_assign",
+            "stronghold_pack_all_assign",
             "stronghold_pack_find_stronghold_pack",
             "stronghold_pack_confirm_assign"
         ]
