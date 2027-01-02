@@ -202,15 +202,7 @@
                                 "[JumpBack]refuse_info",
                                 "[JumpBack]agree_log_in",
                                 "before_game",
-                                "[JumpBack]start_up_check_has_x",
-                                "[JumpBack]close_friend_rank",
-                                "[JumpBack]splash_screen",
-                                "[JumpBack]close_before_game_notice",
-                                "[JumpBack]im_come_back",
-                                "[JumpBack]im_come_back_award",
-                                "[JumpBack]weekly_sign",
-                                "[JumpBack]close_chat",
-                                "check_main_screen_and_stop"
+                                "before_game_check_main_screen"
                             ]
                         },
                         "start_up_switch_social_media_account": {
