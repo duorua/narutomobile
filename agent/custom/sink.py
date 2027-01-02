@@ -1,16 +1,33 @@
 """
-分辨率检查器
+任务事件监听器
 
 在任务开始时检查模拟器分辨率是否为 16:9,如果不是则停止任务并输出警告。
-
-Copy from M9A
+任务取消时保存最近采样的控制器缓存截图。
 """
 
+from dataclasses import dataclass
+from time import monotonic
+
 from maa.agent.agent_server import AgentServer
+from maa.context import Context, ContextEventSink
 from maa.event_sink import NotificationType
 from maa.tasker import Tasker, TaskerEventSink
-from utils.logger import logger
+from numpy import ndarray
+from PIL import Image
+from utils import get_format_timestamp
+from utils.logger import log_dir, logger
 from utils.utils import is_android
+
+SCREENSHOT_SAMPLE_INTERVAL = 1.0
+
+
+@dataclass
+class _StopScreenshot:
+    last_sample: float = float("-inf")
+    image: ndarray | None = None
+
+
+_active_screenshots: dict[int, _StopScreenshot] = {}
 
 # 目标宽高比：16:9
 TARGET_RATIO = 16.0 / 9.0
@@ -125,3 +142,68 @@ class AspectRatioChecker(TaskerEventSink):
             tasker.post_stop()
         else:
             logger.debug(f"分辨率检查通过: {width}x{height} (16:9)")
+
+
+@AgentServer.tasker_sink()
+class StopScreenshotSink(TaskerEventSink):
+    """在原任务取消时保存已采样的缓存截图。"""
+
+    def on_tasker_task(
+        self,
+        tasker: Tasker,
+        noti_type: NotificationType,
+        detail: TaskerEventSink.TaskerTaskDetail,
+    ) -> None:
+        if noti_type not in (
+            NotificationType.Succeeded,
+            NotificationType.Failed,
+            NotificationType.Cancelled,
+        ):
+            return
+
+        screenshot = _active_screenshots.pop(detail.task_id, None)
+        if noti_type != NotificationType.Cancelled or screenshot is None or screenshot.image is None:
+            return
+
+        try:
+            image = screenshot.image
+            if image.ndim == 3 and image.shape[2] == 3:
+                image = image[:, :, ::-1]  # BGR 转 RGB
+
+            log_dir.mkdir(parents=True, exist_ok=True)
+            path = log_dir / f"{get_format_timestamp()}.stop.{detail.task_id}.png"
+            Image.fromarray(image).save(path)
+            logger.info(f"任务取消时保存最近采样的缓存截图: {path}")
+        except Exception as e:
+            logger.warning(f"任务取消时保存截图失败 - task_id: {detail.task_id}: {e}")
+
+
+@AgentServer.context_sink()
+class StopScreenshotSampler(ContextEventSink):
+    def on_node_next_list(
+        self,
+        context: Context,
+        noti_type: NotificationType,
+        detail: ContextEventSink.NodeNextListDetail,
+    ) -> None:
+        if noti_type != NotificationType.Starting or detail.parent_task_id:
+            return
+
+        # Tasker.Starting 中的反向 RPC 可能让 Agent 先处理首轮 NextList。
+        screenshot = _active_screenshots.get(detail.task_id)
+        if screenshot is None:
+            screenshot = _StopScreenshot()
+            _active_screenshots[detail.task_id] = screenshot
+
+        now = monotonic()
+        if now - screenshot.last_sample < SCREENSHOT_SAMPLE_INTERVAL:
+            return
+
+        # 框架正在等待 Context 回调，可读取控制器缓存；DirectHit 可能沿用上一帧。
+        screenshot.last_sample = now
+        try:
+            image = context.tasker.controller.cached_image
+            if image.size:
+                screenshot.image = image
+        except Exception as e:
+            logger.debug(f"停止截图采样失败 - task_id: {detail.task_id}: {e}")
