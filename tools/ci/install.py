@@ -152,6 +152,8 @@ def install_chores():
         install_path / "resource" / "logo.ico",
     )
 
+    shutil.copy2(working_dir / "tools" / "check_modavd.py", install_path)
+
     if platform.system() == "Linux":
         shutil.copy2(
             working_dir / "tools" / "deploy_python_env_linux.sh",

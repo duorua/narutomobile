@@ -8,17 +8,17 @@ import sys
 import urllib.request as request
 from pathlib import Path
 
-sys.path.insert(0, Path(__file__).parent.__str__())
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, (Path(__file__).parent / "ci").__str__())
 
-from ci.install import (
+from tools.ci.install import (
     install_agent,
     install_maafw,
     install_resource,
 )
-from utils import download
+from tools.utils import download
 
-DEFAULT_MFA_VERSION = "v2.17.0"
+DEFAULT_MFA_VERSION = "v2.17.1"
 GHPROXY_URL = "https://gh-proxy.natsuu.top/"
 
 parser = argparse.ArgumentParser(description="Install MaaFramework to install directory")
@@ -204,10 +204,10 @@ def install_mfa():
                 print("文件大小仍然小于50MB，下载失败，退出安装")
                 sys.exit(1)
 
-    if extension == "tar.gz":
-        shutil.unpack_archive(cache_path, args.install_dir, filter="data")
-    else:
+    if extension == "zip":
         shutil.unpack_archive(cache_path, args.install_dir)
+    else:
+        shutil.unpack_archive(cache_path, args.install_dir, filter="data")
 
 
 def main():
