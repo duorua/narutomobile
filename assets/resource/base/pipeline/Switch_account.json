@@ -365,6 +365,12 @@
         "expected": [
             "添加账号"
         ],
+        "replace": [
+            [
+                "忝",
+                "添"
+            ]
+        ],
         "pre_delay": 0,
         "post_delay": 0,
         "next": [
