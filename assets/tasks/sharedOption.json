@@ -162,6 +162,12 @@
                                 "[JumpBack]stronghold_match_win",
                                 "stronghold_finished"
                             ]
+                        },
+                        "rich_room_in_fight": {
+                            "next": [
+                                "[JumpBack]rich_room_serial_clicker",
+                                "rich_room_not_in_fight"
+                            ]
                         }
                     }
                 }

@@ -410,6 +410,27 @@
         "post_delay": 0,
         "next": "serial_clicker_skill_1"
     },
+    "rich_room_serial_clicker": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            560,
+            0,
+            156,
+            89
+        ],
+        "template": "auto_battle/challenge.png",
+        "green_mask": true,
+        "pre_delay": 0,
+        "action": "Click",
+        "target": [
+            1099,
+            548,
+            92,
+            92
+        ],
+        "post_delay": 0,
+        "next": "serial_clicker_skill_1"
+    },
     "serial_clicker_skill_1": {
         "pre_delay": 0,
         "action": "Click",

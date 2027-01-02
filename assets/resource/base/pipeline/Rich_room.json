@@ -602,7 +602,6 @@
         ],
         "template": "auto_battle/challenge.png",
         "green_mask": true,
-        "threshold": 0.7,
         "pre_delay": 0,
         "action": "MultiSwipe",
         "swipes": [
