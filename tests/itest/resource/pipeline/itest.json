@@ -1,0 +1,147 @@
+{
+    "itest_gap_entry": {
+        "max_hit": 8,
+        "recognition": "DirectHit",
+        "pre_delay": 0,
+        "post_delay": 1000,
+        "next": [
+            "itest_gap_entry",
+            "itest_pause"
+        ]
+    },
+    "itest_pause": {
+        "recognition": "DirectHit",
+        "pre_delay": 0,
+        "post_delay": 25000,
+        "next": ["itest_resume"]
+    },
+    "itest_resume": {
+        "recognition": "DirectHit",
+        "pre_delay": 0,
+        "post_delay": 500,
+        "next": ["itest_resume"]
+    },
+    "itest_rate_entry": {
+        "recognition": "ColorMatch",
+        "roi": [
+            0,
+            0,
+            10,
+            10
+        ],
+        "method": 4,
+        "lower": [
+            0,
+            0,
+            0
+        ],
+        "upper": [
+            1,
+            1,
+            1
+        ],
+        "count": 1,
+        "pre_delay": 0,
+        "post_delay": 0,
+        "timeout": 50000,
+        "rate_limit": 5000
+    },
+    "itest_entry": {
+        "recognition": "DirectHit",
+        "pre_delay": 0,
+        "action": "DoNothing",
+        "post_delay": 0,
+        "next": [
+            "itest_entry"
+        ]
+    },
+    "itest_dynamic_entry": {
+        "max_hit": 38,
+        "recognition": "DirectHit",
+        "pre_delay": 0,
+        "action": "DoNothing",
+        "post_delay": 1000,
+        "next": [
+            "itest_dynamic_entry",
+            "itest_finish"
+        ]
+    },
+    "itest_finish": {
+        "recognition": "DirectHit",
+        "pre_delay": 0,
+        "action": "DoNothing",
+        "post_delay": 0
+    },
+    "itest_poll_entry": {
+        "recognition": "DirectHit",
+        "pre_delay": 0,
+        "action": "DoNothing",
+        "post_delay": 0,
+        "timeout": 60000,
+        "next": [
+            "itest_poll_wait"
+        ],
+        "on_error": [
+            "itest_poll_entry"
+        ]
+    },
+    "itest_poll_wait": {
+        "recognition": "ColorMatch",
+        "roi": [
+            0,
+            0,
+            10,
+            10
+        ],
+        "method": 4,
+        "lower": [
+            0,
+            0,
+            0
+        ],
+        "upper": [
+            1,
+            1,
+            1
+        ],
+        "pre_delay": 0,
+        "post_delay": 0
+    },
+    "itest_slow_entry": {
+        "recognition": "DirectHit",
+        "pre_delay": 0,
+        "action": "DoNothing",
+        "post_delay": 5000,
+        "next": [
+            "itest_slow_entry"
+        ]
+    },
+    "itest_color_entry": {
+        "max_hit": 38,
+        "recognition": "ColorMatch",
+        "roi": [
+            100,
+            100,
+            20,
+            20
+        ],
+        "method": 4,
+        "lower": [
+            100,
+            100,
+            100
+        ],
+        "upper": [
+            200,
+            200,
+            200
+        ],
+        "pre_delay": 0,
+        "action": "DoNothing",
+        "post_delay": 1000,
+        "next": [
+            "itest_color_entry",
+            "itest_finish"
+        ]
+    }
+}
